@@ -1,6 +1,6 @@
 # Resume Engineering Playground
 
-**Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The tested application checkpoint is `a935089`. Later documentation commits include this handoff. Preserve those commits.
+**Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The first verified challenge archive is `a935089`. Use the latest main for the additional reload fix, tests and handoff.
 
 ## Get running
 

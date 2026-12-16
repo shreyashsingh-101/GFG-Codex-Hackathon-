@@ -442,3 +442,104 @@ test("filter case studies, deep link and restore a repair", async ({
     page.getByRole("link", { name: "JavaScript 1/10 solved" }),
   ).toHaveAttribute("aria-current", "page");
 });
+test("a repair survives navigation in the same task as submit", async ({
+  page,
+}) => {
+  await page.goto("/#DEBUG-008");
+  await page.getByRole("radio", { name: "fee ?? 9" }).check();
+  // Hold a competing write open in another tab through the navigation.
+  const other = await page.context().newPage();
+  await other.goto("/orbit/static");
+  await other.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("playground");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction("progress", "readwrite");
+          const store = tx.objectStore("progress");
+          const end = performance.now() + 1200;
+          function hold() {
+            store.get("v1").onsuccess = () => {
+              resolve();
+              if (performance.now() < end) hold();
+            };
+          }
+          tx.oncomplete = () => db.close();
+          hold();
+        };
+      }),
+  );
+  const loaded = page.waitForEvent("load");
+  await page.getByRole("button", { name: "Check fix" }).evaluate((button) => {
+    (button as HTMLButtonElement).click();
+    window.location.reload();
+  });
+  await loaded;
+  await expect(page.locator("main > small")).toContainText("Demonstrated");
+  await expect(page.getByRole("radio", { name: "fee ?? 9" })).toBeChecked();
+});
+
+test("legacy progress survives a burst of attempts and repeated reloads", async ({
+  page,
+}) => {
+  await page.goto("/orbit/static");
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const r = indexedDB.open("playground", 1);
+        r.onupgradeneeded = () =>
+          r.result
+            .createObjectStore("progress")
+            .put({ passed: ["DEBUG-001"] }, "v1");
+        r.onsuccess = () => {
+          r.result.close();
+          resolve();
+        };
+        r.onerror = () => reject(r.error);
+      }),
+  );
+  await page.goto("/#DEBUG-008");
+  await page.getByRole("button", { name: "Check fix" }).evaluate((button) => {
+    for (let i = 0; i < 33; i++) (button as HTMLButtonElement).click();
+  });
+  await page.goto("/#Progress");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.reload();
+    await expect(
+      page.getByText("Checks attempted 33", { exact: false }),
+    ).toBeVisible();
+    await expect(page.getByText(`1 of ${catalogue.length}`)).toBeVisible();
+  }
+});
+
+test("restoring a pending receipt cannot count a committed attempt twice", async ({
+  page,
+}) => {
+  await page.goto("/#DEBUG-008");
+  await page.getByRole("radio", { name: "fee ?? 9" }).check();
+  await page.getByRole("button", { name: "Check fix" }).evaluate((button) => {
+    (button as HTMLButtonElement).click();
+    sessionStorage.setItem(
+      "test-pending",
+      sessionStorage.getItem("playground:pending")!,
+    );
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(() => sessionStorage.getItem("playground:pending")),
+    )
+    .toBeNull();
+  await page.evaluate(() => {
+    const copy = sessionStorage.getItem("test-pending")!;
+    if (!JSON.parse(copy)?.length) throw new Error("Missing pending attempt");
+    sessionStorage.setItem("playground:pending", copy);
+  });
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Demonstrated");
+  await page.goto("/#Progress");
+  await expect(
+    page.getByText("Checks attempted 1", { exact: false }),
+  ).toBeVisible();
+});

@@ -9,7 +9,7 @@
 | Review     | docs/evidence/VERIFICATION.md, SECURITY.md, 2cfadf4, 0c85296                      | Self-review, lint, accessibility, concurrency and regression corrections.                                                          |
 | Document   | AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/AUTHORING.md, CONTRIBUTING.md    | Setup, author workflow, modelling assumptions and handover.                                                                        |
 | Ship       | docs/RELEASE.md, docs/evidence/home.png                                           | Local runnable alpha and smoke-test procedure. Public ship pending.                                                                |
-| Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local runner and evidence automation. Remote CI pending.                                                                           |
+| Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local and hosted CI. See C5 and the verification record for hosted results.                                                        |
 
 ## Local 0.1.0 iteration
 

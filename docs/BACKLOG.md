@@ -5,7 +5,7 @@ See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_
 | ID  | Priority | Depends     | Acceptance                                                                                                | Status                                                    |
 | --- | -------- | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | M0  | P0       | none        | Baseline and scope recorded                                                                               | Local baseline done, external research blocked            |
-| M1  | P0       | M0          | Strict app, catalogue, storage, CI                                                                        | Local checks pass, hosted run pending                     |
+| M1  | P0       | M0          | Strict app, catalogue, storage, CI                                                                        | Local checks pass, see C5 for hosted checks               |
 | M2  | P0       | M1          | Predict and replay event loop, persist success                                                            | Verified 8e945a4 and regression suite                     |
 | M3  | P0       | M2          | Bounded deterministic adapters and graph tests                                                            | Verified 92c7d58 and subsequent coverage gates            |
 | M4  | P1       | M3          | 12 lessons and six behaviour checks                                                                       | Implemented via aa86668 and tested                        |

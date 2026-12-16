@@ -61,6 +61,10 @@ All 50 repairs keep the Debugging domain for routing and progress. A category id
 
 The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. The release catalogue contains 65 activities. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
 
+### Recovery on reload
+
+Before queuing an IndexedDB write, save its random operation ID, activity ID, numeric settings and outcome in sessionStorage for the current tab. Retain up to 128 pending writes. A readwrite transaction merges them into the shared v1 snapshot and updates the latest 256 operation receipts under a separate key. On completion remove only the acknowledged entries. Loading replays validated pending operations and ignores recent duplicates, including the case where a transaction commits just before its tab reloads. This handles interrupted callbacks without changing the database version. No source text or identifiers shared across sites are recorded.
+
 # Threat model and reporting
 
 Protect browser-local progress, server resources and the integrity of displayed results. A visitor can tamper with local storage and self-award checks. Do not use these records for credentials. Site data removal loses local progress.
@@ -81,7 +85,7 @@ Protect browser-local progress, server resources and the integrity of displayed 
 | Review     | docs/evidence/VERIFICATION.md, SECURITY.md, 2cfadf4, 0c85296                      | Self-review, lint, accessibility, concurrency and regression corrections.                                                          |
 | Document   | AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/AUTHORING.md, CONTRIBUTING.md    | Setup, author workflow, modelling assumptions and handover.                                                                        |
 | Ship       | docs/RELEASE.md, docs/evidence/home.png                                           | Local runnable alpha and smoke-test procedure. Public ship pending.                                                                |
-| Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local runner and evidence automation. Remote CI pending.                                                                           |
+| Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local and hosted CI. See C5 and the verification record for hosted results.                                                        |
 
 ## Local 0.1.0 iteration
 
@@ -172,6 +176,12 @@ The participant authorised the push. The initial fast-forward moved main from 44
 ### Hosted checks
 
 [First hosted run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49872225793) on 7d21229 passed frozen installation, code checks, evidence validation, production audit, build and Chromium installation. The E2E step exited 1. The proxy denied both runner and job log downloads. Check annotations contained no failing assertion. Added Playwright's GitHub reporter alongside list output to surface failures directly in the Checks API. Updated checkout, setup-node and pnpm setup after confirming Node 24 runtime declarations. The system Chromium used locally was 156. The Playwright-managed browser download was blocked locally by the network policy.
+
+### Immediate reload regression
+
+[Second hosted run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49873097886) reported 34 passes, including every challenge group, and one failed reload check. A failed prediction came back as New. Reproduced on the old production build by holding a competing IndexedDB write open in a second tab and reloading in the same task as a correct repair submission. DEBUG-008 reverted to Exploring. An experimental early-commit implementation passed the simple reload test but failed the contention test three times. Discarded it. The retained fix uses temporary pending records and transactional duplicate detection. New regression coverage includes a slow competing tab, 33 submissions with an existing v1 pass and the replay of an already committed attempt.
+
+The revised production build passed 15/15 focused Chromium checks (five persistence scenarios, each repeated three times). All three fresh focused Vitest runs passed 51/51 each. The full static and Vitest gate passed. Refer to the [Verify runs](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) by SHA for the hosted result on the final source.
 
 # Challenge verification • 0.2.0
 
@@ -280,6 +290,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
 - Automated accessibility checks sample Chromium screens. Full screen-reader, Safari, Firefox, touch-device and hosted streaming behaviour remain unverified. No independent penetration testing or external review. Production requires host-level abuse limits.
 - Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
+- Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the persistent store.
 
 # Participant checklist and judging map
 
@@ -386,3 +397,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:29:33.493Z · Ship / C4 — Git and GitHub confirmed main 7d21229. A fresh clone passed evidence validation, a frozen install from the shared store and 51 focused checks. Compared branch totals to the clean archive log and corrected the pre-review count.
 
 - 2026-12-16T18:32:36.158Z · Automate / C5 — Run 49872225793 passed through browser installation and failed in E2E. Both log downloads returned Forbidden and the job annotations contained only the exit code and Node 20 action warning. Verified Node 24 action metadata. The local Playwright CDN request was denied, so continued with system Chromium.
+
+- 2026-12-16T18:35:49.931Z · Review / C5 — Hosted annotations in 49873097886 identified one failed E2E check. A wrong prediction showed New instead of Needs practice after immediate reload. All 15 challenge groups passed.
+
+- 2026-12-16T18:39:00.627Z · Test / C5 — Reproduced the lost repair on a935089 with a competing tab. Early commit failed under contention 3/3. A session-scoped recovery list and transactional receipts passed 15/15 focused runs, the 95-test quality gate, build and all three repeated challenge runs.

@@ -52,3 +52,9 @@ The participant authorised the push. The initial fast-forward moved main from 44
 ### Hosted checks
 
 [First hosted run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49872225793) on 7d21229 passed frozen installation, code checks, evidence validation, production audit, build and Chromium installation. The E2E step exited 1. The proxy denied both runner and job log downloads. Check annotations contained no failing assertion. Added Playwright's GitHub reporter alongside list output to surface failures directly in the Checks API. Updated checkout, setup-node and pnpm setup after confirming Node 24 runtime declarations. The system Chromium used locally was 156. The Playwright-managed browser download was blocked locally by the network policy.
+
+### Immediate reload regression
+
+[Second hosted run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49873097886) reported 34 passes, including every challenge group, and one failed reload check. A failed prediction came back as New. Reproduced on the old production build by holding a competing IndexedDB write open in a second tab and reloading in the same task as a correct repair submission. DEBUG-008 reverted to Exploring. An experimental early-commit implementation passed the simple reload test but failed the contention test three times. Discarded it. The retained fix uses temporary pending records and transactional duplicate detection. New regression coverage includes a slow competing tab, 33 submissions with an existing v1 pass and the replay of an already committed attempt.
+
+The revised production build passed 15/15 focused Chromium checks (five persistence scenarios, each repeated three times). All three fresh focused Vitest runs passed 51/51 each. The full static and Vitest gate passed. Refer to the [Verify runs](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) by SHA for the hosted result on the final source.
