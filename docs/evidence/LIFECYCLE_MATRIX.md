@@ -23,3 +23,7 @@ A second review reopened build and test after the alpha. The participant asked t
 | da122a5             | Flash-sale policy fix, per-condition feedback and navigable graph                                       |
 | 56f3b77             | Measured typing and correlated simulated paths                                                          |
 | 6ac45bd and 339d3b1 | Archive automation, evidence link checking, dark-mode keyboard and timeout checks, explicit Node import |
+
+## 0.2.0 challenge expansion
+
+The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT_SPEC.md and decision 8. C1 (d97ebca) introduced shared case fixtures. C2 (50f3c86) filled all tracks and added the test key. C3 (a935089) added category views and a production browser matrix to the existing E2E command. C4 covers archive verification, the [per-case report](CHALLENGE_VERIFICATION.md) and [handoff](../../HANDOFF.md). Remote Actions and public hosting require separate verification.

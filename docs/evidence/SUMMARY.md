@@ -8,7 +8,9 @@ Don't just learn the code. Understand the system.
 
 Beginners and working engineers can finish isolated tutorials without understanding why a UI change alters database load. Our hypothesis is that predicting outcomes, inspecting traces and repairing a common synthetic shop will improve transfer. No interviews or learning outcomes yet. Validate by asking learners to predict how doubling traffic changes a debounced search, then explain the difference using their trace.
 
-Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), six repairs (stale closure, effect loop, search race, hydration, invalidation, overload) and three matched experiments (search, slow catalogue, flash sale). Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
+Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), 50 repairs (the original six and 44 participant-requested additions) and three matched experiments (search, slow catalogue, flash sale). Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
+
+The participant revised the initial six-case scope for 0.2.0. Each category has ten repairs. Use JavaScript, React, Next.js, System Design and Full-Stack, the five visible labs. Require a minimum of three checks per case and a reproducible cross-machine handoff.
 
 ## Market scan • provisional
 
@@ -18,13 +20,13 @@ Public positioning from prior knowledge, pending source checks. [Scrimba](https:
 
 Start at JS-001 and compare a prediction with browser callbacks. Correct an out-of-order result in DEBUG-003 under both schedules. Use the measured mean key interval in EXP-001 to explain a change in database traffic. Compare early and complete content in EXP-002. Confirm inventory invariants and tail latency in EXP-003. Validate progress with guided and independent checks across reloads. Verify the production build and source ZIP before sharing. Gate additional content on verified release outcomes and preparation for public use.
 
-# Architecture at 0.1.0
+# Architecture at 0.2.0
 
 The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
 
 ## Registration and checking
 
-content/define.ts builds version 1 records. content/index.ts joins them with pure adapters. Zod validates shape, numeric bounds and HTTPS references. A depth-first traversal fails on missing adapters, missing prerequisites, cycles or duplicate IDs. Adapter names select the evaluator as well as computation. Controls are ordered integer tuples. tests/catalogue.test.ts locks the release inventory and exercises every adapter with defaults, extrema, expected answers and working configurations. The knowledge map links direct dependencies. The first unmet item with all prerequisites passed is recommended. Checks are self-assessment and can be repeated after viewing results.
+content/define.ts builds version 1 records. content/index.ts joins them with pure adapters. Zod validates shape, numeric bounds and HTTPS references. A depth-first traversal fails on missing adapters, missing prerequisites, cycles or duplicate IDs. Adapter names select the evaluator as well as computation. Controls are ordered integer tuples. The catalogue and challenge suites lock the release inventory and exercise every adapter with defaults, extrema, expected answers and working configurations. The knowledge map links direct dependencies. The first unmet item with all prerequisites passed is recommended. Checks are self-assessment and can be repeated after viewing results.
 
 components/Lab.tsx validates controls and memoizes execution. Adapters are synchronous and finite. They return ordered rows, metrics, optional illustrative code and either an expected answer or a behavioural verdict. Playback operates on those rows with a disposable timeout, seek, step, pause and reset. There is no arbitrary runtime to suspend. Trace version 1 uses run-local sequence numbers, source, descriptions, typed payloads, optional correlations and at most 300 rows. A run key describes its inputs within a view. Illustrations use ordinal steps, simulations virtual milliseconds. Observed fetch calls use performance.now relative to the page, separate from simulated clocks. React commit effects and the inventory read have independent displays.
 
@@ -52,6 +54,12 @@ JS-001 tokenises one to eight supported statements into operations and literal l
 EXP-001 samples five consecutive forward input events for the word orbit. With permission from the learner's button click, the mean of four gaps is rounded to milliseconds and capped at 500. Only that scalar enters the simulator. The selected seed determines shopper arrival order. Each simulated input correlates to its network and cache or database stage using shopper and key indices. The graph shows dispatch through scheduling. Database completion is an analytic timestamp in the payload. Browser measurements are never plotted on this virtual axis.
 
 EXP-003 and DEBUG-006 share burst admission and FIFO batch timing. The first applies inventory writes. The second reports served reads without purchases. Named conditions are evaluated independently. The UI displays all failed conditions after each check. Reset clears replay and local attempt controls but retains earned checks.
+
+## Challenge library in 0.2.0
+
+All 50 repairs keep the Debugging domain for routing and progress. A category identifies the relevant lab. The six original entries keep their engine and indices. The other 44 use content/challenges/case.ts. Each pairs three reviewed functions with at least three named input and expected-output fixtures. Evaluation executes the selected function on fresh input copies. Trace payloads show each example, expected output, actual output and verdict. These bounded models are illustrative. They never interpret learner code. The trace labels describe examples in fixture order, without claiming measured framework timings.
+
+The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. The release catalogue contains 65 activities. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
 
 # Threat model and reporting
 
@@ -88,6 +96,10 @@ A second review reopened build and test after the alpha. The participant asked t
 | 56f3b77             | Measured typing and correlated simulated paths                                                          |
 | 6ac45bd and 339d3b1 | Archive automation, evidence link checking, dark-mode keyboard and timeout checks, explicit Node import |
 
+## 0.2.0 challenge expansion
+
+The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT_SPEC.md and decision 8. C1 (d97ebca) introduced shared case fixtures. C2 (50f3c86) filled all tracks and added the test key. C3 (a935089) added category views and a production browser matrix to the existing E2E command. C4 covers archive verification, the [per-case report](CHALLENGE_VERIFICATION.md) and [handoff](../../HANDOFF.md). Remote Actions and public hosting require separate verification.
+
 # Model and capability matrix
 
 The environment describes Codex as based on GPT-6. Exact serving build and actual effort were not exposed. No model switches or manual effort selections claimed. These are recommended levels only. Session summaries replace unavailable raw transcripts.
@@ -103,6 +115,8 @@ The environment describes Codex as based on GPT-6. Exact serving build and actua
 No external agents, GitHub review, deployment integration, paid APIs, usage statistics or remote workflow outcomes claimed.
 
 The cloud-02 continuation used the same disclosed model family and unknown effort. High effort would suit the scheduler, safe worker protocol, clock separation and independently derived tests. Medium effort would suit the graph and setup guides. Terminal commands, local Git, multi-file editing, headless Chromium, screenshot inspection and framework package documentation supported these decisions. See the second pass in LIFECYCLE_MATRIX.md and VERIFICATION.md. No model or effort change claimed.
+
+Cloud-03 used GPT-6 as described by the Codex environment. Reasoning effort was not exposed. No model switch is claimed. C1–C2 used repository inspection, multi-file edits and terminal tests for policy evaluation. High effort would suit the outcome review. C3 used production Chromium, axe, screenshot inspection and regression tests. C4 used Git, release tooling and documentation generation for handoff. Medium effort would suit that packaging work. See SESSION_LOG.jsonl and CHALLENGE_VERIFICATION.md.
 
 # Verification record • 2026-12-16 UTC
 
@@ -143,9 +157,102 @@ After the startup fix in 2908ad8, the production build and all seven browser jou
 
 `CHROMIUM=/usr/bin/chromium pnpm release:verify` completed on Linux, Node 24.22.3 and pnpm 11.25.0. The fresh Git ZIP passed integrity testing, frozen installation with the shared store, peer and dependency checks, evidence validation, formatting, lint, type checking and production build. Six Vitest files passed all 44 tests. The engine-only coverage report shows 450/451 lines (99.77%) and 393/402 branches (97.76%). Playwright passed 19/19 journeys in 44.1 seconds, including timeout recovery and a dark-theme keyboard and axe check. No remote CI execution claimed. See the selected command output in docs/evidence/artifacts/339d3b1.txt. The documentation and screen captures accompanying the local release follow the tested code revision.
 
-# 0.1.0 • local runnable release
+## 0.2.0 • cloud-03
 
-First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. This release adds the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixes reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
+- Scope review. Five labs, ten cases each. Kept all six original IDs. New fixtures check concrete behaviour on synthetic data. The test key is separate from the evaluator. A self-review moved difficulty and control presentation into the definitions and clarified the multi-sample React state exercise. The cases model engineering decisions. Independent educational review remains open.
+- Setup. The first local pnpm run reported ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY. The resumed session used a different home from the installed package store. Restoring the matching store home and running a frozen offline install succeeded. New machines should start with the committed lockfile and a fresh install.
+- Tests. Repeated the focused suite in three independent invocations after review. Each passed all 51 tests. The production UI suite passed before review and on the revised archive. [Per-case verification](CHALLENGE_VERIFICATION.md) records the 150 browser checks from that archive, with a separate 360 px replay test. The keyboard filter and restored repair test also ran axe on the listing and radio choices. Inspected [the library](cases.png) and [a failed checkout](repair.png). No third-party accessibility certification is implied.
+- Release. `pnpm release:verify` on a935089 passed a fresh source export using the shared dependency store. The audit returned no known vulnerabilities. Formatting, ESLint, strict TypeScript, all 95 Vitest tests, production build and all 35 Chromium tests passed. Engine coverage was 450/451 lines and 394/402 branches. This scope excludes UI and content definitions. See [selected output](artifacts/a935089.txt). The documentation checkpoint updates the handoff, evidence summary and its validator.
+- Security self-review. Bounded pure implementations, cloned inputs and React text rendering keep the new cases free of learner source execution. A targeted history scan for common credential patterns returned no matching files. Repository visibility was private when checked. No permission to change visibility, deploy or submit was inferred.
+
+# Challenge verification • 0.2.0
+
+Application checkpoint a935089, Linux, 2026-12-16 UTC. The five categories follow the learning labs. Cases are synthetic Orbit Shop incidents and practical interview questions. The names describe the symptom, leaving the solution for the learner.
+
+**Logic.** Three separate verbose Vitest runs, each with 50 case tests and one inventory check. Every case starts broken. The checks compare selectable variants against an explicit answer key, reject invalid controls and verify repeatability. DEBUG-006 samples infrastructure settings including three valid designs. Each of the 44 new cases evaluates at least three fixtures per implementation.
+
+**Browser.** Each cell is one complete Chromium journey in the production build from the exported source. Each starts with a failed check, selects a working repair, verifies the explanation and final trace, checks document width, resets and verifies failure again. The test rotates accepted choices when available. These are viewport sizes on one browser engine. Logic reports successful runs out of three.
+
+See [selected runner output](artifacts/a935089.txt), [logic checks](../../tests/challenges.test.ts), [browser checks](../../tests/challenge-matrix.spec.ts) and [reproduction](../../HANDOFF.md).
+
+## JavaScript
+
+| ID        | Incident                        | Logic | 1440 px | 820 px | 375 px |
+| --------- | ------------------------------- | ----- | ------- | ------ | ------ |
+| DEBUG-007 | The $100 bargain                | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-008 | The disappearing zero           | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-009 | Duplicate warehouse scans       | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-010 | Quantity with a suffix          | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-011 | All buttons open the last item  | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-012 | Parallel delivery estimates     | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-013 | Partial recommendations         | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-014 | The cart total is off by a cent | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-015 | Editing a saved quote           | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-016 | A noisy autosave timer          | 3/3   | Pass    | Pass   | Pass   |
+
+## React
+
+| ID        | Incident                              | Logic | 1440 px | 820 px | 375 px |
+| --------- | ------------------------------------- | ----- | ------- | ------ | ------ |
+| DEBUG-001 | The stale closure                     | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-002 | The infinite effect loop              | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-017 | The note that moved to another row    | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-018 | Lost adjustments in one click         | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-019 | A price chart that never refreshes    | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-020 | Chat panel reconnects on every render | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-021 | The frozen order subtotal             | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-022 | A draft leaks across customers        | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-023 | The zero beside the basket            | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-024 | Typing stalls on every parent update  | 3/3   | Pass    | Pass   | Pass   |
+
+## Next.js
+
+| ID        | Incident                             | Logic | 1440 px | 820 px | 375 px |
+| --------- | ------------------------------------ | ----- | ------- | ------ | ------ |
+| DEBUG-004 | The hydration mismatch               | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-025 | Shipping the whole product page      | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-026 | The product waterfall                | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-027 | A spinner hides the whole catalogue  | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-028 | Missing repeated filters             | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-029 | A static page that never refreshes   | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-030 | An invalid client prop               | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-031 | Broken product path segments         | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-032 | A missing SKU returns a success page | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-033 | Search results bleed across locales  | 3/3   | Pass    | Pass   | Pass   |
+
+## System Design
+
+| ID        | Incident                        | Logic | 1440 px | 820 px | 375 px |
+| --------- | ------------------------------- | ----- | ------- | ------ | ------ |
+| DEBUG-005 | The stale cache                 | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-006 | The overloaded service          | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-034 | Stampede after expiry           | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-035 | Minute-edge traffic spike       | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-036 | The database connection ceiling | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-037 | The retry storm                 | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-038 | Queue overflow after lunch      | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-039 | A misleading latency dashboard  | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-040 | Capacity during a zone outage   | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-041 | A hot key falls out of cache    | 3/3   | Pass    | Pass   | Pass   |
+
+## Full-Stack
+
+| ID        | Incident                               | Logic | 1440 px | 820 px | 375 px |
+| --------- | -------------------------------------- | ----- | ------- | ------ | ------ |
+| DEBUG-003 | The search race condition              | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-042 | The double checkout                    | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-043 | The optimistic cart rolls back too far | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-044 | Live stock moves backwards             | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-045 | The last unit sells twice              | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-046 | Catalogue pagination repeats a product | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-047 | The N plus one product grid            | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-048 | The wrong cart version wins            | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-049 | Clearing a phone number fails          | 3/3   | Pass    | Pass   | Pass   |
+| DEBUG-050 | A cancelled order ships                | 3/3   | Pass    | Pass   | Pass   |
+
+# 0.2.0 • runnable source release
+
+Adds 44 interview-style repairs, bringing the library to ten per lab. Browse, filter and follow progress by category. The original 12 lessons, six repairs and three experiments keep their IDs and saved choices. Total progress now uses 65 items, so the percentage can decrease after upgrading. See [handoff](../HANDOFF.md) and [per-case verification](evidence/CHALLENGE_VERIFICATION.md). Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The earlier 0.1.0 release added the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixed reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
 
 From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm release:verify`. It creates a uniquely named sibling folder, tests the ZIP, prints its SHA-256 digest and runs the full sequence inside the extracted tree. Provide an installed Playwright browser or set CHROMIUM to a compatible system executable. The script requires a writable parent. Downloaded ZIPs contain source, not Git metadata. For those, follow the manual instructions below.
 
@@ -164,7 +271,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
 - Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
 - Automated accessibility checks sample Chromium screens. Full screen-reader, Safari, Firefox, touch-device and hosted streaming behaviour remain unverified. No independent penetration testing or external review. Production requires host-level abuse limits.
-- No external push, deployment, GitHub Actions run, PR, scheduled automation or submission performed. Do not expand until release and eligibility checks are complete.
+- GitHub source transfer was requested. Confirm visibility and remote CI separately. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
 
 # Participant checklist and judging map
 
@@ -191,7 +298,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
 - [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
-- [ ] Authorise and verify public repository, run hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
+- [ ] Verify public repository visibility and inspect hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.
 
 # Session checkpoints
@@ -263,3 +370,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:22:18.000Z · Build / C3 — Starting from three green logic runs
 
 - 2026-12-16T18:25:20.243Z · Review / C3 — 95 Vitest checks and 35 Playwright tests passed including 150 repair runs. Restored matching pnpm store home after a no-TTY install refusal. Inspected screenshots and moved control layout and difficulty into definitions. Repeated the three logic runs after review.
+
+- 2026-12-16T18:25:49.462Z · Document / C4 — Archive created from a935089. GitHub main is an ancestor and the dry run accepted a fast-forward.
+
+- 2026-12-16T18:28:07.565Z · Ship / C4 — Clean archive passed audit, 95 unit and integration tests, build and 35 Playwright tests. Verified 150 distinct case and viewport pairs against logs. GitHub visibility PRIVATE.

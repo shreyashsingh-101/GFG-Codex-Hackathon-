@@ -11,3 +11,14 @@ To add ordinary content after the scope gate opens, append a define call to the 
 ## Contract checks
 
 When introducing a new adapter, register the implementation and its positional upper bounds in content/index.ts. These limits protect the replay budget independently of the labels. Test select values by looking up their visible text, especially for binary choices. Preserve the numeric semantics of saved controls. The sale policy example uses a nonzero default for the unsafe mode. For multi-condition tasks pass named assertions to assess in engines/core.ts. Test failed conditions individually as well as alternative valid designs.
+
+## Add a repair case
+
+See DEBUG-008 in [javascript.ts](../content/challenges/javascript.ts). It covers a free quote, missing quote and positive charge. Its independent answer selector lives in [solutions.ts](../tests/solutions.ts).
+
+1. Append a typed call to the relevant array in content/challenges. Supply the next unique number, difficulty, title, prerequisite, incident and objective. Include units, timing ties and initial state when they affect the outcome.
+2. Provide at least three named examples with small JSON inputs and independently calculated expected values. Use scalar or ordered array results. Comparison uses JSON representation, so avoid object-order dependence, undefined, cycles and non-finite values.
+3. Give three labelled pure functions with bounded work. Index zero must reproduce the defect. Add two progressive hints, a mechanism-focused explanation and a relevant primary source. Never reorder previously released variants.
+4. Record accepted indices in tests/solutions.ts, update the explicit count assertions in both challenge suites for an authorised inventory change and rerun the commands in HANDOFF.md. Confirm the wrong policy fails on a meaningful edge case. Inspect reset, the trace and progress at all three widths. Update the release matrix.
+
+Examples DEBUG-049 and DEBUG-050 use this same path for partial updates and terminal order states. They require no custom route or rendering branch.

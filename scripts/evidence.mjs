@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 const read = (p) => readFileSync(p, "utf8").trim();
 const markdown = [
   "AGENTS.md",
+  "HANDOFF.md",
   "README.md",
   "CONTRIBUTING.md",
   "SECURITY.md",
@@ -16,7 +17,7 @@ const markdown = [
 ];
 for (const file of markdown) {
   for (const [, url] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
-    if (url.startsWith("https://")) {
+    if (url.startsWith("https://") || url.startsWith("http://localhost:")) {
       new URL(url);
       continue;
     }
@@ -81,6 +82,7 @@ const files = [
   base + "LIFECYCLE_MATRIX.md",
   base + "MODEL_USAGE.md",
   base + "VERIFICATION.md",
+  base + "CHALLENGE_VERIFICATION.md",
   "docs/RELEASE.md",
   "docs/KNOWN_ISSUES.md",
   base + "SUBMISSION.md",

@@ -29,3 +29,15 @@ See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_
 | R6  | P0       | Test a clean source archive, record local evidence, update handover and provide ZIP.                    |
 
 R1–R5 implemented and verified. See [lifecycle records](evidence/LIFECYCLE_MATRIX.md) and [test review](evidence/VERIFICATION.md). R6 outcome is recorded in PROJECT_STATE.md. G1–G4 remain external deliverables.
+
+## 0.2.0 participant-requested challenge expansion
+
+| ID  | Priority | Depends | Acceptance                                                                                           | Status                                                         |
+| --- | -------- | ------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| C1  | P0       | R6      | Preserve six IDs, add bounded fixtures and first two tracks                                          | Done d97ebca                                                   |
+| C2  | P0       | C1      | Ten cases in each of five labs with independent answer expectations                                  | Done 50f3c86                                                   |
+| C3  | P0       | C2      | Filter, restore, test all 50 three times, inspect keyboard paths and layout                          | Done a935089, [matrix](evidence/CHALLENGE_VERIFICATION.md)     |
+| C4  | P0       | C3      | Rebuild cleanly, provide completed and remaining tasks and transfer source                           | [Handoff](../HANDOFF.md) and [current state](PROJECT_STATE.md) |
+| C5  | P1       | C4      | Confirm remote workflow, screen-reader behaviour, cross-browser results and current external sources | Open, requires additional access                               |
+
+The participant explicitly approved this expansion and GitHub push. G1–G4 still apply to public delivery and submission. The original M4 describes the initial milestone.

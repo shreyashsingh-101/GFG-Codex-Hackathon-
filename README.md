@@ -2,11 +2,13 @@
 
 **Don't just learn the code. Understand the system.**
 
-Why would changing a React handler reduce database load? Follow a search in a synthetic shop, compare the same workload with different policies and test a fix. Twelve foundations, six debugging scenarios and three full-stack design exercises share a prerequisite map, step-through traces and local checks.
+Why would changing a React handler reduce database load? Follow a search in a synthetic shop, compare the same workload with different policies and test a fix. Twelve foundations, 50 debugging challenges and three full-stack design exercises share a prerequisite map, step-through traces and local checks.
 
 ![Workspace with the search experiment and progress panel](docs/evidence/home.png)
 
-## Run version 0.1.0 locally
+[Continue on another machine](HANDOFF.md) · [50-case verification matrix](docs/evidence/CHALLENGE_VERIFICATION.md)
+
+## Run version 0.2.0 locally
 
 Use Node 24 and pnpm 11.25.0 (install with npm install -g pnpm@11.25.0 if needed). From the repository root run
 
@@ -18,11 +20,11 @@ pnpm dev
 Open the address printed by Next. No account, secrets, paid service or database required. For production use `pnpm build` then `pnpm start`. See [release notes](docs/RELEASE.md).
 
 1. Start JavaScript → Event loop. Predict console order before stepping. In the editor, schedule four logs to produce DABC using all three scheduling categories.
-2. Open Debug challenges → The search race condition. Inspect both arrivals, repair and check.
+2. Open Debug challenges. Each of JavaScript, React, Next.js, System Design and Full-Stack has ten cases. Try Full-Stack → The search race condition. Inspect both arrivals, repair and check.
 3. Launch the featured experiment. Change debounce to 300 ms, coalesce duplicate reads and compare with direct requests. Try “orbit” below the simulation one letter at a time for real fetch calls. Apply your measured typing interval and inspect one keystroke across layers.
 4. Change server versus client reads, parallelism and progressive delivery in the catalogue experiment. Open the live example and compare its measured read times with the model.
 
-[Search lab screenshot](docs/evidence/search.png) · [Knowledge map screenshot](docs/evidence/map.png)
+[Challenge library](docs/evidence/cases.png) · [Double checkout trace](docs/evidence/repair.png) · [Search lab screenshot](docs/evidence/search.png) · [Knowledge map screenshot](docs/evidence/map.png)
 
 ## Engineering
 

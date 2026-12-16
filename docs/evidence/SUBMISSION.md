@@ -23,5 +23,5 @@
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
 - [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
-- [ ] Authorise and verify public repository, run hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
+- [ ] Verify public repository visibility and inspect hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.

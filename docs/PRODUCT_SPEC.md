@@ -4,7 +4,9 @@ Don't just learn the code. Understand the system.
 
 Beginners and working engineers can finish isolated tutorials without understanding why a UI change alters database load. Our hypothesis is that predicting outcomes, inspecting traces and repairing a common synthetic shop will improve transfer. No interviews or learning outcomes yet. Validate by asking learners to predict how doubling traffic changes a debounced search, then explain the difference using their trace.
 
-Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), six repairs (stale closure, effect loop, search race, hydration, invalidation, overload) and three matched experiments (search, slow catalogue, flash sale). Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
+Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), 50 repairs (the original six and 44 participant-requested additions) and three matched experiments (search, slow catalogue, flash sale). Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
+
+The participant revised the initial six-case scope for 0.2.0. Each category has ten repairs. Use JavaScript, React, Next.js, System Design and Full-Stack, the five visible labs. Require a minimum of three checks per case and a reproducible cross-machine handoff.
 
 ## Market scan • provisional
 

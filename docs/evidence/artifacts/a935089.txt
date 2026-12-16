@@ -1,0 +1,329 @@
+Selected output, 2026-12-16 UTC. Only the relevant lines are included.
+
+Logic run 1
+ ✓ tests/challenges.test.ts > DEBUG-001 checks the broken starter and every implementation 5ms
+ ✓ tests/challenges.test.ts > DEBUG-002 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-003 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-004 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-005 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-006 checks the broken starter and every implementation 8ms
+ ✓ tests/challenges.test.ts > DEBUG-007 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-008 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-009 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-010 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-011 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-012 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-013 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-014 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-015 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-016 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-017 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-018 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-019 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-020 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-021 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-022 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-023 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-024 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-025 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-026 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-027 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-028 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-029 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-030 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-031 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-032 checks the broken starter and every implementation 11ms
+ ✓ tests/challenges.test.ts > DEBUG-033 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-034 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-035 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-036 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-037 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-038 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-039 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-040 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-041 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-042 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-043 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-044 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-045 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-046 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-047 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-048 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-049 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-050 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > contains exactly ten unique challenges in each lab 1ms
+      Tests  51 passed (51)
+   Start at  18:25:16
+
+Logic run 2
+ ✓ tests/challenges.test.ts > DEBUG-001 checks the broken starter and every implementation 8ms
+ ✓ tests/challenges.test.ts > DEBUG-002 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-003 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-004 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-005 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-006 checks the broken starter and every implementation 45ms
+ ✓ tests/challenges.test.ts > DEBUG-007 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-008 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-009 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-010 checks the broken starter and every implementation 4ms
+ ✓ tests/challenges.test.ts > DEBUG-011 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-012 checks the broken starter and every implementation 3ms
+ ✓ tests/challenges.test.ts > DEBUG-013 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-014 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-015 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-016 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-017 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-018 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-019 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-020 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-021 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-022 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-023 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-024 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-025 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-026 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-027 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-028 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-029 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-030 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-031 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-032 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-033 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-034 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-035 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-036 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-037 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-038 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-039 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-040 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-041 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-042 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-043 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-044 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-045 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-046 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-047 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-048 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-049 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-050 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > contains exactly ten unique challenges in each lab 1ms
+      Tests  51 passed (51)
+   Start at  18:25:17
+
+Logic run 3
+ ✓ tests/challenges.test.ts > DEBUG-001 checks the broken starter and every implementation 5ms
+ ✓ tests/challenges.test.ts > DEBUG-002 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-003 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-004 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-005 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-006 checks the broken starter and every implementation 8ms
+ ✓ tests/challenges.test.ts > DEBUG-007 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-008 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-009 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-010 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-011 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-012 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-013 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-014 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-015 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-016 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-017 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-018 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-019 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-020 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-021 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-022 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-023 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-024 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-025 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-026 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-027 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-028 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-029 checks the broken starter and every implementation 13ms
+ ✓ tests/challenges.test.ts > DEBUG-030 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-031 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-032 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-033 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-034 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-035 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-036 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-037 checks the broken starter and every implementation 0ms
+ ✓ tests/challenges.test.ts > DEBUG-038 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-039 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-040 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-041 checks the broken starter and every implementation 2ms
+ ✓ tests/challenges.test.ts > DEBUG-042 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-043 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-044 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-045 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-046 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-047 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-048 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-049 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > DEBUG-050 checks the broken starter and every implementation 1ms
+ ✓ tests/challenges.test.ts > contains exactly ten unique challenges in each lab 1ms
+      Tests  51 passed (51)
+   Start at  18:25:18
+
+Clean archive run
+a93508975b6e4f9e00f4fe0d27380794c2b52adc
+a2760e331ea36e234f2c2ae3fb253b4f35251161b64856d33d327410442c69da  ../playground-release-Oct7w8MS/engineering-playground-0.2.0.zip
+No known vulnerabilities found
+All matched files use Prettier code style!
+ Test Files  7 passed (7)
+      Tests  95 passed (95)
+Branches     : 98.01% ( 396/404 )
+Lines        : 99.77% ( 450/451 )
+✓ Compiled successfully in 9.7s
+MATRIX 1440 DEBUG-007 PASS
+MATRIX 1440 DEBUG-008 PASS
+MATRIX 1440 DEBUG-009 PASS
+MATRIX 1440 DEBUG-010 PASS
+MATRIX 1440 DEBUG-011 PASS
+MATRIX 1440 DEBUG-012 PASS
+MATRIX 1440 DEBUG-013 PASS
+MATRIX 1440 DEBUG-014 PASS
+MATRIX 1440 DEBUG-015 PASS
+MATRIX 1440 DEBUG-016 PASS
+MATRIX 1440 DEBUG-001 PASS
+MATRIX 1440 DEBUG-002 PASS
+MATRIX 1440 DEBUG-017 PASS
+MATRIX 1440 DEBUG-018 PASS
+MATRIX 1440 DEBUG-019 PASS
+MATRIX 1440 DEBUG-020 PASS
+MATRIX 1440 DEBUG-021 PASS
+MATRIX 1440 DEBUG-022 PASS
+MATRIX 1440 DEBUG-023 PASS
+MATRIX 1440 DEBUG-024 PASS
+MATRIX 1440 DEBUG-004 PASS
+MATRIX 1440 DEBUG-025 PASS
+MATRIX 1440 DEBUG-026 PASS
+MATRIX 1440 DEBUG-027 PASS
+MATRIX 1440 DEBUG-028 PASS
+MATRIX 1440 DEBUG-029 PASS
+MATRIX 1440 DEBUG-030 PASS
+MATRIX 1440 DEBUG-031 PASS
+MATRIX 1440 DEBUG-032 PASS
+MATRIX 1440 DEBUG-033 PASS
+MATRIX 1440 DEBUG-005 PASS
+MATRIX 1440 DEBUG-006 PASS
+MATRIX 1440 DEBUG-034 PASS
+MATRIX 1440 DEBUG-035 PASS
+MATRIX 1440 DEBUG-036 PASS
+MATRIX 1440 DEBUG-037 PASS
+MATRIX 1440 DEBUG-038 PASS
+MATRIX 1440 DEBUG-039 PASS
+MATRIX 1440 DEBUG-040 PASS
+MATRIX 1440 DEBUG-041 PASS
+MATRIX 1440 DEBUG-003 PASS
+MATRIX 1440 DEBUG-042 PASS
+MATRIX 1440 DEBUG-043 PASS
+MATRIX 1440 DEBUG-044 PASS
+MATRIX 1440 DEBUG-045 PASS
+MATRIX 1440 DEBUG-046 PASS
+MATRIX 1440 DEBUG-047 PASS
+MATRIX 1440 DEBUG-048 PASS
+MATRIX 1440 DEBUG-049 PASS
+MATRIX 1440 DEBUG-050 PASS
+MATRIX 820 DEBUG-007 PASS
+MATRIX 820 DEBUG-008 PASS
+MATRIX 820 DEBUG-009 PASS
+MATRIX 820 DEBUG-010 PASS
+MATRIX 820 DEBUG-011 PASS
+MATRIX 820 DEBUG-012 PASS
+MATRIX 820 DEBUG-013 PASS
+MATRIX 820 DEBUG-014 PASS
+MATRIX 820 DEBUG-015 PASS
+MATRIX 820 DEBUG-016 PASS
+MATRIX 820 DEBUG-001 PASS
+MATRIX 820 DEBUG-002 PASS
+MATRIX 820 DEBUG-017 PASS
+MATRIX 820 DEBUG-018 PASS
+MATRIX 820 DEBUG-019 PASS
+MATRIX 820 DEBUG-020 PASS
+MATRIX 820 DEBUG-021 PASS
+MATRIX 820 DEBUG-022 PASS
+MATRIX 820 DEBUG-023 PASS
+MATRIX 820 DEBUG-024 PASS
+MATRIX 820 DEBUG-004 PASS
+MATRIX 820 DEBUG-025 PASS
+MATRIX 820 DEBUG-026 PASS
+MATRIX 820 DEBUG-027 PASS
+MATRIX 820 DEBUG-028 PASS
+MATRIX 820 DEBUG-029 PASS
+MATRIX 820 DEBUG-030 PASS
+MATRIX 820 DEBUG-031 PASS
+MATRIX 820 DEBUG-032 PASS
+MATRIX 820 DEBUG-033 PASS
+MATRIX 820 DEBUG-005 PASS
+MATRIX 820 DEBUG-006 PASS
+MATRIX 820 DEBUG-034 PASS
+MATRIX 820 DEBUG-035 PASS
+MATRIX 820 DEBUG-036 PASS
+MATRIX 820 DEBUG-037 PASS
+MATRIX 820 DEBUG-038 PASS
+MATRIX 820 DEBUG-039 PASS
+MATRIX 820 DEBUG-040 PASS
+MATRIX 820 DEBUG-041 PASS
+MATRIX 820 DEBUG-003 PASS
+MATRIX 820 DEBUG-042 PASS
+MATRIX 820 DEBUG-043 PASS
+MATRIX 820 DEBUG-044 PASS
+MATRIX 820 DEBUG-045 PASS
+MATRIX 820 DEBUG-046 PASS
+MATRIX 820 DEBUG-047 PASS
+MATRIX 820 DEBUG-048 PASS
+MATRIX 820 DEBUG-049 PASS
+MATRIX 820 DEBUG-050 PASS
+MATRIX 375 DEBUG-007 PASS
+MATRIX 375 DEBUG-008 PASS
+MATRIX 375 DEBUG-009 PASS
+MATRIX 375 DEBUG-010 PASS
+MATRIX 375 DEBUG-011 PASS
+MATRIX 375 DEBUG-012 PASS
+MATRIX 375 DEBUG-013 PASS
+MATRIX 375 DEBUG-014 PASS
+MATRIX 375 DEBUG-015 PASS
+MATRIX 375 DEBUG-016 PASS
+MATRIX 375 DEBUG-001 PASS
+MATRIX 375 DEBUG-002 PASS
+MATRIX 375 DEBUG-017 PASS
+MATRIX 375 DEBUG-018 PASS
+MATRIX 375 DEBUG-019 PASS
+MATRIX 375 DEBUG-020 PASS
+MATRIX 375 DEBUG-021 PASS
+MATRIX 375 DEBUG-022 PASS
+MATRIX 375 DEBUG-023 PASS
+MATRIX 375 DEBUG-024 PASS
+MATRIX 375 DEBUG-004 PASS
+MATRIX 375 DEBUG-025 PASS
+MATRIX 375 DEBUG-026 PASS
+MATRIX 375 DEBUG-027 PASS
+MATRIX 375 DEBUG-028 PASS
+MATRIX 375 DEBUG-029 PASS
+MATRIX 375 DEBUG-030 PASS
+MATRIX 375 DEBUG-031 PASS
+MATRIX 375 DEBUG-032 PASS
+MATRIX 375 DEBUG-033 PASS
+MATRIX 375 DEBUG-005 PASS
+MATRIX 375 DEBUG-006 PASS
+MATRIX 375 DEBUG-034 PASS
+MATRIX 375 DEBUG-035 PASS
+MATRIX 375 DEBUG-036 PASS
+MATRIX 375 DEBUG-037 PASS
+MATRIX 375 DEBUG-038 PASS
+MATRIX 375 DEBUG-039 PASS
+MATRIX 375 DEBUG-040 PASS
+MATRIX 375 DEBUG-041 PASS
+MATRIX 375 DEBUG-003 PASS
+MATRIX 375 DEBUG-042 PASS
+MATRIX 375 DEBUG-043 PASS
+MATRIX 375 DEBUG-044 PASS
+MATRIX 375 DEBUG-045 PASS
+MATRIX 375 DEBUG-046 PASS
+MATRIX 375 DEBUG-047 PASS
+MATRIX 375 DEBUG-048 PASS
+MATRIX 375 DEBUG-049 PASS
+MATRIX 375 DEBUG-050 PASS
+  35 passed (1.4m)
+Verified ../playground-release-Oct7w8MS/engineering-playground-0.2.0.zip
