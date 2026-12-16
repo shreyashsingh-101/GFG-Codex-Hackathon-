@@ -46,5 +46,19 @@ export function load(db: IDBDatabase) {
 export function save(db: IDBDatabase, p: Progress, fail: () => void) {
   const t = db.transaction("progress", "readwrite");
   t.onabort = fail;
-  t.objectStore("progress").put(p, "v1");
+  // Read inside the same serialized transaction so stale tabs cannot erase other wins.
+  const store = t.objectStore("progress");
+  const read = store.get("v1");
+  read.onsuccess = () => {
+    const prior: Progress = read.result ?? empty;
+    const current = p.recent[0];
+    store.put(
+      {
+        passed: [...new Set([...prior.passed, ...p.passed])],
+        recent: [current, ...prior.recent.filter((i) => i !== current)],
+        values: { ...prior.values, [current]: p.values[current] },
+      },
+      "v1",
+    );
+  };
 }
