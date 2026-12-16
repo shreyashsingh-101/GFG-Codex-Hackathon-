@@ -10,3 +10,15 @@
 | Document   | AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/AUTHORING.md, CONTRIBUTING.md    | Setup, author workflow, modelling assumptions and handover.                                                                        |
 | Ship       | docs/RELEASE.md, docs/evidence/home.png                                           | Local runnable alpha and smoke-test procedure. Public ship pending.                                                                |
 | Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local runner and evidence automation. Remote CI pending.                                                                           |
+
+## Local 0.1.0 iteration
+
+A second review reopened build and test after the alpha. The participant asked to keep iterating through the remaining local scope. The following checkpoints extend the original matrix.
+
+| Commit  | Outcomes                                                                          |
+| ------- | --------------------------------------------------------------------------------- |
+| f9171be | Control contracts, nested scheduling, progress migration and independent evidence |
+| 2a2ba18 | Controlled schedule editor, worker and actual React observations                  |
+| 82d9f00 | Live server and client reads, static generation and incremental regeneration      |
+| da122a5 | Flash-sale policy fix, per-condition feedback and navigable graph                 |
+| 56f3b77 | Measured typing and correlated simulated paths                                    |

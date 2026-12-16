@@ -63,6 +63,18 @@ Protect browser-local progress, server resources and the integrity of displayed 
 | Ship       | docs/RELEASE.md, docs/evidence/home.png                                           | Local runnable alpha and smoke-test procedure. Public ship pending.                                                                |
 | Automate   | .github/workflows/ci.yml, scripts/evidence.mjs, scripts/log.mjs                   | Local runner and evidence automation. Remote CI pending.                                                                           |
 
+## Local 0.1.0 iteration
+
+A second review reopened build and test after the alpha. The participant asked to keep iterating through the remaining local scope. The following checkpoints extend the original matrix.
+
+| Commit  | Outcomes                                                                          |
+| ------- | --------------------------------------------------------------------------------- |
+| f9171be | Control contracts, nested scheduling, progress migration and independent evidence |
+| 2a2ba18 | Controlled schedule editor, worker and actual React observations                  |
+| 82d9f00 | Live server and client reads, static generation and incremental regeneration      |
+| da122a5 | Flash-sale policy fix, per-condition feedback and navigable graph                 |
+| 56f3b77 | Measured typing and correlated simulated paths                                    |
+
 # Model and capability matrix
 
 The environment describes Codex as based on GPT-6. Exact serving build and actual effort were not exposed. No model switches or manual effort selections claimed. These are recommended levels only. Session summaries replace unavailable raw transcripts.
@@ -76,6 +88,8 @@ The environment describes Codex as based on GPT-6. Exact serving build and actua
 | M6 Document, Ship and Automate | GPT-6 / unknown                   | Low for formatting, medium for packaging, high for final evidence verification | Local Git archives, production build, CI authoring and Markdown generation.                              | docs/RELEASE.md and SESSION_LOG.jsonl |
 
 No external agents, GitHub review, deployment integration, paid APIs, usage statistics or remote workflow outcomes claimed.
+
+The cloud-02 continuation used the same disclosed model family and unknown effort. High effort would suit the scheduler, safe worker protocol, clock separation and independently derived tests. Medium effort would suit the graph and setup guides. Terminal commands, local Git, multi-file editing, headless Chromium, screenshot inspection and framework package documentation supported these decisions. See the second pass in LIFECYCLE_MATRIX.md and VERIFICATION.md. No model or effort change claimed.
 
 # Verification record • 2026-12-16 UTC
 
@@ -201,3 +215,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:44:58.288Z · Build / R5 — Starting from verified inventory and graph changes. Network access policy still has no explicit web additions.
 
 - 2026-12-16T17:46:07.267Z · Test / R5 — Seeded shoppers can arrive before shopper zero. First test assumed otherwise. Checked every correlated arrival with exactly one DB lookup, four shared reads and distinct clock domains. 44 Vitest and three focused browser checks passed. Audit and peer checks clean. Reviewed installed license families.
+
+- 2026-12-16T17:46:07.384Z · Plan / R6 — Start from tested 21 activities and run all browser checks and offline documentation validation
+
+- 2026-12-16T17:46:57.485Z · Automate / R6 — Added pnpm release:verify, internal link checks and installed-license inventory. Added browser checks for worker timeout and dark theme keyboard navigation.

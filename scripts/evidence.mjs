@@ -1,7 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import process from "node:process";
 import assert from "node:assert/strict";
 const read = (p) => readFileSync(p, "utf8").trim();
+const markdown = [
+  "AGENTS.md",
+  "README.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  ...readdirSync("docs", { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".md") && !f.endsWith("SUMMARY.md"))
+    .map((f) => "docs/" + f),
+];
+for (const file of markdown) {
+  for (const [, url] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
+    if (url.startsWith("https://")) {
+      new URL(url);
+      continue;
+    }
+    assert(
+      existsSync(resolve(dirname(file), url.split("#")[0])),
+      "Broken link in " + file + " to " + url,
+    );
+  }
+}
 const base = "docs/evidence/";
 const entries = read(base + "SESSION_LOG.jsonl")
   .split("\n")
@@ -46,7 +69,10 @@ for (const stage of [
   "Ship",
   "Automate",
 ])
-  assert(index.includes(stage), "Missing " + stage);
+  assert(
+    index.includes(stage) && entries.some((row) => row.stage === stage),
+    "Missing " + stage,
+  );
 const files = [
   "docs/PRODUCT_SPEC.md",
   "docs/ARCHITECTURE.md",

@@ -365,3 +365,40 @@ test("apply real typing cadence and follow one input through all simulated layer
     page.getByRole("heading", { name: /Schedule lookup orbit/ }),
   ).toBeVisible();
 });
+test("slow worker can be stopped and a later run succeeds", async ({
+  page,
+}) => {
+  await page.route(
+    "**/schedule.js",
+    (route) =>
+      route.fulfill({
+        contentType: "application/javascript",
+        body: "self.onmessage = () => {}",
+      }),
+    { times: 1 },
+  );
+  await page.goto("/#JS-001");
+  await page.getByText("Run in worker").click();
+  await expect(page.locator("main").getByRole("alert")).toContainText(
+    "timed out",
+  );
+  await page.getByText("Run in worker").click();
+  await expect(page.getByText("Observed output · ADCB")).toBeVisible();
+});
+test("dark mobile navigation opens and dismisses from keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByText("Your progress")).toBeVisible();
+  await page.getByLabel("Toggle theme").click();
+  const button = page.getByRole("button", { name: "Navigation" });
+  await button.press("Enter");
+  await expect(page.getByRole("link", { name: "Overview" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+});
