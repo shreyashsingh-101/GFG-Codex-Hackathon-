@@ -1,3 +1,4 @@
+import { SaleFlow } from "./Flow";
 import { Diagram } from "./Diagram";
 import { Measure, Search } from "./Observed";
 import { useEffect, useState, useMemo } from "react";
@@ -97,6 +98,7 @@ export function Lab({
               ) : (
                 <div className="flex gap-3">
                   <input
+                    aria-label={c.label}
                     type="range"
                     min={0}
                     max={c.max}
@@ -169,7 +171,10 @@ export function Lab({
               : "ordered steps"}
           </small>
           <h2>Execution trace</h2>
-          <div className="flex gap-2 flex-wrap">
+          {item.adapter === "sale" && (
+            <SaleFlow result={result} values={values} />
+          )}
+          <div className="flex gap-2 flex-wrap my-3">
             <button
               className="primary"
               onClick={() => {
@@ -255,7 +260,8 @@ export function Lab({
                 .reverse()
                 .map((r) => (
                   <div key={r.id} className="log">
-                    {r.time} · {r.source} → {r.description}
+                    {r.time} · {r.source}{" "}
+                    {r.correlation && " #" + r.correlation} → {r.description}
                   </div>
                 ))}
             </>

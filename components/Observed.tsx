@@ -1,3 +1,4 @@
+import { trace, type EventRow } from "../engines/core";
 import { memo, useState, useEffect, useRef } from "react";
 function Child({ product, work }: { product: { name: string }; work: number }) {
   const output = useRef<HTMLSpanElement>(null);
@@ -15,7 +16,13 @@ function Child({ product, work }: { product: { name: string }; work: number }) {
 }
 const Stable = memo(Child),
   hat = { name: "Hat" };
-export function Measure({ stable, work }: { stable: boolean; work: number }) {
+export const Measure = memo(function Measure({
+  stable,
+  work,
+}: {
+  stable: boolean;
+  work: number;
+}) {
   const [n, set] = useState(0);
   return (
     <section>
@@ -32,17 +39,23 @@ export function Measure({ stable, work }: { stable: boolean; work: number }) {
       <Stable product={stable ? hat : { ...hat }} work={work} />
     </section>
   );
-}
+});
 export function Search({ delay }: { delay: number }) {
+  const run = useRef(trace("live", "observed"));
   const [query, set] = useState(""),
-    [log, record] = useState<string[]>([]),
+    [log, record] = useState<EventRow[]>([]),
     [result, show] = useState(""),
     [failed, fail] = useState(false);
   useEffect(() => {
     if (!query) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
-      record((l) => [...l.slice(-19), query]);
+      if (run.current.rows.length === 300)
+        run.current = trace("live", "observed");
+      run.current.add(performance.now(), "Browser", "GET " + query, {
+        prefix: query,
+      });
+      record(run.current.rows.slice(-20));
       try {
         const r = await fetch("/api/products?prefix=" + query, {
           signal: controller.signal,
@@ -91,13 +104,17 @@ export function Search({ delay }: { delay: number }) {
             : "Ready"}
       </p>
       <p>
-        Last {log.length} calls · {log.join(" → ")}
+        Page clock · last {log.length} calls ·{" "}
+        {log
+          .map((r) => Math.round(r.time) + " ms " + r.description)
+          .join(" → ")}
       </p>
       <button
         onClick={() => {
           set("");
           fail(false);
           show("");
+          run.current = trace("live", "observed");
           record([]);
         }}
       >

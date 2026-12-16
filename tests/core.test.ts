@@ -27,3 +27,7 @@ it("bounds replay", () => {
   expect(t.rows).toHaveLength(300);
   expect(() => t.add(0, "x", "bad")).toThrow();
 });
+it("rejects ambiguous numeric predictions and non-finite times", () => {
+  expect(evaluate({ rows: [], metrics: {}, answer: "12" }, "1,2")).toBe(false);
+  expect(() => trace("bad").add(NaN, "bad", "bad")).toThrow();
+});

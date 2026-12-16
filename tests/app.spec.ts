@@ -74,6 +74,7 @@ test("mobile repair, theme and map", async ({ page }) => {
 test("measured React commits and streamed server example", async ({ page }) => {
   await page.goto("/#REACT-003");
   await page.getByRole("combobox").selectOption("1");
+  await page.getByText("Finish", { exact: true }).click();
   await page.getByText(/Update parent/).click();
   await expect(page.getByText(/commits 2/)).toHaveCount(1);
   await expect(page.getByText(/commits 1/)).toHaveCount(1);
@@ -114,7 +115,7 @@ test("all lessons render and replay on a narrow screen", async ({ page }) => {
       await page.evaluate(() => document.documentElement.scrollWidth),
       item.id,
     ).toBeLessThanOrEqual(360);
-    if (["EXP-001", "DEBUG-006", "REACT-003"].includes(item.id))
+    if (["EXP-001", "DEBUG-006", "REACT-003", "EXP-003"].includes(item.id))
       expect
         .soft(
           (await new AxeBuilder({ page }).analyze()).violations.map(
@@ -124,4 +125,23 @@ test("all lessons render and replay on a narrow screen", async ({ page }) => {
         )
         .toEqual([]);
   }
+});
+test("production response headers and store failure fallback", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "indexedDB", {
+      get() {
+        throw new Error("blocked");
+      },
+    });
+  });
+  const response = await page.goto("/#JS-001");
+  expect(response?.headers()["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
+  await expect(page.getByText(/Storage unavailable/)).toBeVisible();
+  await page.getByPlaceholder("Your prediction").fill("A D C B");
+  await page.getByText("Check answer").press("Enter");
+  await expect(page.getByRole("status")).toContainText("Passed");
 });

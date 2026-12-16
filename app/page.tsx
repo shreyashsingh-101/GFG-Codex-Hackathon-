@@ -205,6 +205,7 @@ export default function Page() {
         <header>
           <button
             className="mobile"
+            aria-expanded={menu}
             aria-label="Navigation"
             onClick={() => toggle(!menu)}
           >
@@ -294,7 +295,11 @@ export default function Page() {
                               ][i]
                             }
                           </p>
-                          <progress max={items.length} value={n} />
+                          <progress
+                            aria-label={d + " progress"}
+                            max={items.length}
+                            value={n}
+                          />
                           <small>
                             {n} / {items.length} lessons
                           </small>
@@ -320,6 +325,18 @@ export default function Page() {
               {progress ? (
                 <>
                   {ring}
+                  <h2 className="mt-6">Skills demonstrated</h2>
+                  <p>
+                    {p.passed.map((id) => byId(id)?.title).join(" · ") ||
+                      "Pass a check to record a skill."}
+                  </p>
+                  <h2>Needs practice</h2>
+                  <p>
+                    {p.recent
+                      .filter((id) => !passed(id))
+                      .map((id) => byId(id)?.title)
+                      .join(" · ") || "No unfinished attempts yet."}
+                  </p>
                   <h2 className="mt-6">Recently explored</h2>
                 </>
               ) : map ? (

@@ -412,3 +412,25 @@ section h2 {
   color: var(--green);
   border-radius: 5px;
 }
+.flow {
+  text-align: center;
+}
+.flow > div {
+  background: var(--mint);
+  border-radius: 10px;
+  padding: 10px;
+}
+.flow span {
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.flow h3 {
+  margin-bottom: 12px;
+}
+.flow .batches {
+  background: var(--bg);
+  max-height: 160px;
+  overflow: auto;
+  text-align: left;
+}

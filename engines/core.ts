@@ -60,13 +60,13 @@ export type EventRow = {
   run: string;
   sequence: number;
   time: number;
-  clock: "virtual";
+  clock: "virtual" | "monotonic";
   source: string;
   type: string;
   description: string;
   payload: Metrics;
   correlation?: string;
-  origin: "illustrative" | "simulated";
+  origin: "illustrative" | "simulated" | "observed" | "measured" | "derived";
 };
 export function trace(
   run: string,
@@ -80,7 +80,8 @@ export function trace(
     payload: Metrics = {},
     correlation?: string,
   ) {
-    if (time < (rows.at(-1)?.time ?? 0)) throw Error("Time reversal");
+    if (!Number.isFinite(time) || time < (rows.at(-1)?.time ?? 0))
+      throw Error("Time reversal");
     if (rows.length < 300)
       rows.push({
         version: 1,
@@ -88,7 +89,10 @@ export function trace(
         run,
         sequence: rows.length,
         time,
-        clock: "virtual",
+        clock:
+          origin === "observed" || origin === "measured"
+            ? "monotonic"
+            : "virtual",
         source,
         type: "step",
         description,
@@ -118,11 +122,13 @@ export function execute(item: Lesson, values: number[], adapter: Adapter) {
   return adapter(values);
 }
 export function evaluate(result: Result, input: string) {
+  if (result.pass !== undefined) return result.pass;
+  const answer = input.trim().toLowerCase();
+  const expected = result.answer.toLowerCase();
   return (
-    result.pass ??
-    (input.trim().length > 0 &&
-      result.answer.toLowerCase().replaceAll(/[,\s]/g, "") ===
-        input.toLowerCase().replaceAll(/[,\s]/g, ""))
+    !!answer &&
+    (/^[a-d]{4}$/.test(expected) ? answer.replaceAll(/[,\s]/g, "") : answer) ===
+      expected
   );
 }
 export function recommend(all: Lesson[], passed: string[]) {

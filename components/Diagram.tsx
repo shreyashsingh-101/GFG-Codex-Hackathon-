@@ -22,7 +22,7 @@ export function Diagram({
   return (
     <>
       <h3>Simulated timeline</h3>
-      <p>0 – {max} ms · Select a step to inspect</p>
+      <p>0 – {rows.at(-1)!.time} ms · Run to inspect steps</p>
       {names.map((n) => (
         <div className="lane" key={n}>
           <b>{n}</b>
@@ -35,7 +35,10 @@ export function Diagram({
                     x={(r.time / max) * 250}
                     y={step === i ? 0 : 4}
                     height={step === i ? 22 : 14}
-                    width={step === i ? 8 : 4}
+                    width={Math.max(
+                      step === i ? 8 : 4,
+                      (Number(r.payload.Duration ?? 0) / max) * 250,
+                    )}
                     fill={step === i ? "#f28a28" : "currentColor"}
                   >
                     <title>
@@ -53,6 +56,7 @@ export function Diagram({
             <div key={k}>
               {k} · {m[k]}
               <progress
+                aria-label={k}
                 value={Number(m[k])}
                 max={Math.max(1, Number(m[a]), Number(m[b]))}
               />
