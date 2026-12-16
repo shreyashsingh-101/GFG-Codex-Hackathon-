@@ -217,3 +217,71 @@ test("observes React batching, functional updates and actual cleanup order", asy
     "Unsubscribe from product 1",
   ]);
 });
+test("server flushes a Suspense fallback before inventory HTML, blocking mode waits", async ({
+  baseURL,
+}) => {
+  const response = await fetch(
+    baseURL + "/orbit?products=0&stock=800&progressive=1",
+  );
+  expect(response.status).toBe(200);
+  const reader = response.body!.getReader();
+  const decoder = new TextDecoder();
+  let html = "",
+    early = false;
+  while (true) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    html += decoder.decode(chunk.value, { stream: true });
+    if (html.includes("Checking stock") && !html.includes("25 in stock"))
+      early = true;
+  }
+  expect(early).toBe(true);
+  expect(html).toContain("25 in stock");
+  const blocking = await (
+    await fetch(
+      baseURL + "/orbit?products=10&stock=20&progressive=0&parallel=0",
+    )
+  ).text();
+  expect(blocking).toContain("25 in stock");
+  expect(blocking).not.toContain("Checking stock");
+});
+test("catalogue controls reach live client reads, with retry and bounded inputs", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/#EXP-002");
+  await page.getByLabel("Render", { exact: false }).first().selectOption("1");
+  const url = await page
+    .getByRole("link", { name: /Open live Next/ })
+    .getAttribute("href");
+  expect(url).toContain("client=1");
+  await page.route("**/api/catalogue*", (r) => r.abort(), { times: 1 });
+  await page.goto(url!);
+  await page.getByText("Retry reads").click();
+  await expect(page.getByText(/25 in stock · browser fetch/)).toBeVisible();
+  await expect(
+    page.getByText(
+      /Orbit hat · browser fetch|Orbit hat · \$12 · browser fetch/,
+    ),
+  ).toBeVisible();
+  expect(
+    (await request.get("/api/catalogue?resource=stock&ms=901")).status(),
+  ).toBe(400);
+  await page.getByText(/Return to the lab/).click();
+  await expect(
+    page.getByRole("heading", { name: "Why is my website slow?" }),
+  ).toBeVisible();
+});
+test("static and revalidated route artifacts hydrate independently", async ({
+  page,
+}) => {
+  for (const path of ["static", "revalidate"]) {
+    await page.goto("/orbit/" + path);
+    const text = await page.getByText(/^Generated at/).innerText();
+    await page.reload();
+    if (path === "static")
+      await expect(page.getByText(/^Generated at/)).toHaveText(text);
+    await page.getByText(/Add hat/).click();
+    await expect(page.getByText(/Client total \$12/)).toBeVisible();
+  }
+});

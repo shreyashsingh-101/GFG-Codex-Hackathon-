@@ -1,3 +1,4 @@
+import { orbitLink } from "../engines/orbit";
 import dynamic from "next/dynamic";
 const LoopEditor = dynamic(
   () => import("./LoopEditor").then((m) => m.LoopEditor),
@@ -317,8 +318,18 @@ export function Lab({
           <Measure key={values.join()} stable={!!values[1]} work={values[2]} />
         )}
         {(item.domain === "Next.js" || item.adapter === "catalogue") && (
-          <a className="link" target="_blank" rel="noreferrer" href="/orbit">
-            Open live server stream and client cart ↗
+          <a
+            className="link"
+            target="_blank"
+            rel="noreferrer"
+            href={
+              orbitLink(item.adapter, values) +
+              (orbitLink(item.adapter, values).includes("?") ? "&" : "?") +
+              "from=" +
+              item.id
+            }
+          >
+            Open live Next.js example ↗
           </a>
         )}
       </div>
