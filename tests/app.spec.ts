@@ -340,3 +340,28 @@ test("range values remain on one line", async ({ page }) => {
       ),
   ).toBe(true);
 });
+test("apply real typing cadence and follow one input through all simulated layers", async ({
+  page,
+}) => {
+  await page.goto("/#EXP-001");
+  const field = page.getByPlaceholder("orbit");
+  await field.pressSequentially("orbit", { delay: 60 });
+  const apply = page.getByRole("button", { name: /Use \d+ ms in simulation/ });
+  const interval = (await apply.innerText()).split(" ")[1];
+  await apply.click();
+  await expect(
+    page.getByRole("slider", { name: "Key interval (ms)" }),
+  ).toHaveValue(interval);
+  await page.getByText("Finish", { exact: true }).click();
+  const path = page.locator(".path");
+  await path.getByText(/React ·/).click();
+  await expect(
+    page.getByRole("heading", { name: /Input “orbit”/ }),
+  ).toBeVisible();
+  await path.getByText(/Network ·/).click();
+  await expect(page.getByRole("heading", { name: /GET orbit/ })).toBeVisible();
+  await path.getByText(/DB ·/).click();
+  await expect(
+    page.getByRole("heading", { name: /Schedule lookup orbit/ }),
+  ).toBeVisible();
+});

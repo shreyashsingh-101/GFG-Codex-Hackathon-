@@ -85,3 +85,31 @@ it("supports bounded stepping and seed reset", () => {
   expect(sim.pending).toBe(0);
   expect(sim.random()).toBe(first);
 });
+import { typingInterval } from "../engines/typing";
+it("maps a complete observed word to a bounded virtual input and correlates the final key", () => {
+  expect(typingInterval([1, 2])).toBeUndefined();
+  expect(typingInterval([0, 2, 1, 5, 6])).toBeUndefined();
+  expect(typingInterval([0, 10, 50, 700, 3000])).toEqual({
+    average: 750,
+    interval: 500,
+  });
+  const { interval } = typingInterval([10, 130, 190, 240, 410])!;
+  expect(interval).toBe(100);
+  const result = shop.search([5, interval, 150, 20, 1, 10]);
+  // Seeded start times mean shopper 0 need not reach the cache first.
+  const arrivals = result.rows.filter((r) => r.source === "Network");
+  expect(arrivals).toHaveLength(5);
+  for (const [i, request] of arrivals.entries()) {
+    const path = result.rows.filter(
+      (r) => r.correlation === request.correlation,
+    );
+    expect(path.map((r) => r.source)).toEqual([
+      "React",
+      "Network",
+      i === 0 ? "DB" : "Cache",
+    ]);
+    expect(path[1].time - path[0].time).toBe(150);
+    expect(path[2].time - path[1].time).toBe(20);
+  }
+  expect(result.metrics.Requests).toBe(5);
+});

@@ -1,3 +1,4 @@
+import { RequestPath } from "./RequestPath";
 import { orbitLink } from "../engines/orbit";
 import dynamic from "next/dynamic";
 const LoopEditor = dynamic(
@@ -257,7 +258,13 @@ export function Lab({
             <Diagram result={result} adapter={item.adapter} step={step} />
           )}
           {!row ? (
-            <p>Make a prediction, then run or step through the trace.</p>
+            <p>
+              {debug
+                ? "Run the starter to reproduce the issue. Change the policy, then check your fix."
+                : exp
+                  ? "Run to follow each event or finish to inspect the totals."
+                  : "Make a prediction, then run or step through the trace."}
+            </p>
           ) : (
             <>
               <input
@@ -282,6 +289,16 @@ export function Lab({
                   </div>
                 ))}
               </dl>
+              {item.adapter === "search" && (
+                <RequestPath
+                  rows={result.rows}
+                  current={row}
+                  jump={(i) => {
+                    play(false);
+                    seek(i);
+                  }}
+                />
+              )}
               {step === last && (
                 <>
                   <h3>Final results</h3>
@@ -321,7 +338,18 @@ export function Lab({
         )}
         {item.adapter === "effects" && <Effects />}
         {item.adapter === "search" && (
-          <Search key={values[2]} delay={values[2]} />
+          <Search
+            key={values[2]}
+            delay={values[2]}
+            apply={(ms) => {
+              change(values.with(1, ms));
+              document
+                .querySelector<HTMLInputElement>(
+                  'input[aria-label="Key interval (ms)"]',
+                )
+                ?.focus();
+            }}
+          />
         )}
         {item.adapter === "memo" && (
           <Measure key={values.join()} stable={!!values[1]} work={values[2]} />

@@ -197,3 +197,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:41:38.382Z · Review / R4 — Observed wrapping numeric values, long traces and a flat map. Overload uses purchase wording for reads. Sale level can clear without a consistency guarantee beyond the sampled batch.
 
 - 2026-12-16T17:44:58.049Z · Test / R4 — Reproduced Atomic selling 30 with stock of 25 and missing overload Served. Kept numeric engine contracts and corrected labels, separated burst service from inventory. All 43 unit/integration tests and 16 browser journeys passed including label-specific stock, map keyboard navigation and one-line mobile values.
+
+- 2026-12-16T17:44:58.288Z · Build / R5 — Starting from verified inventory and graph changes. Network access policy still has no explicit web additions.
+
+- 2026-12-16T17:46:07.267Z · Test / R5 — Seeded shoppers can arrive before shopper zero. First test assumed otherwise. Checked every correlated arrival with exactly one DB lookup, four shared reads and distinct clock domains. 44 Vitest and three focused browser checks passed. Audit and peer checks clean. Reviewed installed license families.

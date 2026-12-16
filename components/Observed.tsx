@@ -1,3 +1,4 @@
+import { typingInterval } from "../engines/typing";
 import { trace, type EventRow } from "../engines/core";
 import { memo, useState, useEffect, useRef } from "react";
 function Child({ product, work }: { product: { name: string }; work: number }) {
@@ -40,7 +41,15 @@ export const Measure = memo(function Measure({
     </section>
   );
 });
-export function Search({ delay }: { delay: number }) {
+export function Search({
+  delay,
+  apply,
+}: {
+  delay: number;
+  apply: (ms: number) => void;
+}) {
+  const [times, stamp] = useState<number[]>([]);
+  const sample = typingInterval(times);
   const run = useRef(trace("live", "observed"));
   const [query, set] = useState(""),
     [log, record] = useState<EventRow[]>([]),
@@ -89,6 +98,15 @@ export function Search({ delay }: { delay: number }) {
           onChange={(e) => {
             const v = e.target.value.toLowerCase();
             if ("orbit".startsWith(v)) {
+              const now = performance.now();
+              stamp(
+                v.length === 1
+                  ? [now]
+                  : v.length === query.length + 1 &&
+                      times.length === query.length
+                    ? [...times, now]
+                    : [],
+              );
               set(v);
               show("");
               fail(false);
@@ -96,6 +114,19 @@ export function Search({ delay }: { delay: number }) {
           }}
         />
       </label>
+      {sample && (
+        <div className="sample">
+          <b>Observed mean key interval · {sample.average} ms</b>
+          <p>
+            Apply the rounded mean to every simulated shopper. The control is
+            limited to 500 ms. No browser timestamps enter the simulated
+            timeline.
+          </p>
+          <button className="primary" onClick={() => apply(sample.interval)}>
+            Use {sample.interval} ms in simulation
+          </button>
+        </div>
+      )}
       <p role="status">
         {failed
           ? "Could not fetch. Clear and retry."
@@ -114,6 +145,7 @@ export function Search({ delay }: { delay: number }) {
           set("");
           fail(false);
           show("");
+          stamp([]);
           run.current = trace("live", "observed");
           record([]);
         }}

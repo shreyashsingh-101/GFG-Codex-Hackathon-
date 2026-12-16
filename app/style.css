@@ -553,3 +553,14 @@ a.stat[aria-current] {
     scroll-padding-top: 74px;
   }
 }
+.path,
+.sample {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.path p:last-child {
+  margin: 12px 0 0;
+}
