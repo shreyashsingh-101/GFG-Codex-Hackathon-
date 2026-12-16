@@ -1,0 +1,133 @@
+import { z } from "zod";
+const name = z.string().min(1);
+export const control = z
+  .object({
+    label: name,
+    start: z.number().int().nonnegative(),
+    max: z.number().int().positive().max(2000),
+    options: z.array(name).optional(),
+  })
+  .refine(
+    (c) => c.start <= c.max && (!c.options || c.options.length === c.max + 1),
+  );
+export type Control = z.infer<typeof control>;
+export const schema = z.object({
+  version: z.literal(1),
+  id: name.regex(/^[A-Z]+-\d{3}$/),
+  title: name,
+  domain: name,
+  topic: name,
+  difficulty: z.enum(["Starter", "Intermediate"]),
+  minutes: z.number().positive(),
+  requires: z.array(name),
+  description: name,
+  objective: name,
+  modes: z
+    .array(z.enum(["Understand", "Experiment", "Break and Fix", "Build"]))
+    .min(1),
+  adapter: name,
+  views: z.array(name),
+  controls: z.array(control),
+  question: name,
+  hints: z.array(name).min(1),
+  solution: name,
+  related: z.array(name).optional(),
+  technology: name,
+  reference: z.url().startsWith("https://"),
+});
+export type Lesson = z.infer<typeof schema>;
+export function validate(items: unknown[], adapters: Record<string, Adapter>) {
+  const all = items.map((x) => schema.parse(x)),
+    map = new Map(all.map((i) => [i.id, i]));
+  if (map.size !== all.length) throw Error("Duplicate ID");
+  const done = new Set<string>();
+  function visit(id: string, path: string[]) {
+    if (path.includes(id)) throw Error("Cycle " + id);
+    if (done.has(id)) return;
+    const item = map.get(id);
+    if (!item || !Object.hasOwn(adapters, item.adapter))
+      throw Error("Missing definition or adapter " + id);
+    item.requires.forEach((p) => visit(p, [...path, id]));
+    done.add(id);
+  }
+  all.forEach((i) => visit(i.id, []));
+  return all;
+}
+export type Metrics = Record<string, number | string>;
+export type EventRow = {
+  version: 1;
+  id: string;
+  run: string;
+  sequence: number;
+  time: number;
+  clock: "virtual";
+  source: string;
+  type: string;
+  description: string;
+  payload: Metrics;
+  correlation?: string;
+  origin: "illustrative" | "simulated";
+};
+export function trace(
+  run: string,
+  origin: EventRow["origin"] = "illustrative",
+) {
+  const rows: EventRow[] = [];
+  function add(
+    time: number,
+    source: string,
+    description: string,
+    payload: Metrics = {},
+    correlation?: string,
+  ) {
+    if (time < (rows.at(-1)?.time ?? 0)) throw Error("Time reversal");
+    if (rows.length < 300)
+      rows.push({
+        version: 1,
+        id: run + "-" + rows.length,
+        run,
+        sequence: rows.length,
+        time,
+        clock: "virtual",
+        source,
+        type: "step",
+        description,
+        payload,
+        correlation,
+        origin,
+      });
+  }
+  return { rows, add };
+}
+export type Result = {
+  rows: EventRow[];
+  metrics: Metrics;
+  answer: string;
+  code?: string;
+  pass?: boolean;
+};
+export type Adapter = (values: number[]) => Result;
+export function execute(item: Lesson, values: number[], adapter: Adapter) {
+  if (
+    values.length !== item.controls.length ||
+    values.some(
+      (v, i) => !Number.isInteger(v) || v < 0 || v > item.controls[i].max,
+    )
+  )
+    throw Error("Check control ranges");
+  return adapter(values);
+}
+export function evaluate(result: Result, input: string) {
+  return (
+    result.pass ??
+    (input.trim().length > 0 &&
+      result.answer.toLowerCase().replaceAll(/[,\s]/g, "") ===
+        input.toLowerCase().replaceAll(/[,\s]/g, ""))
+  );
+}
+export function recommend(all: Lesson[], passed: string[]) {
+  return all.find(
+    (i) =>
+      !passed.includes(i.id) && i.requires.every((p) => passed.includes(p)),
+  );
+}

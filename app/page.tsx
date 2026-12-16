@@ -1,0 +1,383 @@
+"use client";
+import { useState, useEffect, useSyncExternalStore } from "react";
+import {
+  Layers,
+  LayoutDashboard,
+  BookOpen,
+  Bug,
+  Waypoints,
+  ChartNoAxesColumn,
+  FlaskConical,
+  ArrowRight,
+  Moon,
+  Sun,
+  Menu,
+  ChevronRight,
+  Boxes,
+  Atom,
+  Server,
+  Braces,
+  CircleCheck,
+  PanelLeft,
+} from "lucide-react";
+import { open, load, save, empty, type Progress } from "../components/store";
+import { Lab } from "../components/Lab";
+import { catalogue } from "../content";
+import { recommend } from "../engines/core";
+const nav = [
+  "Overview",
+  "Lessons",
+  "Full-Stack",
+  "Debugging",
+  "Knowledge map",
+  "Progress",
+];
+const icons = [
+  LayoutDashboard,
+  BookOpen,
+  FlaskConical,
+  Bug,
+  Waypoints,
+  ChartNoAxesColumn,
+  Braces,
+  Atom,
+  Boxes,
+  Server,
+];
+const domains = [...new Set(catalogue.map((i) => i.domain))].filter(
+  (d) => !nav.includes(d),
+);
+const pages = [...nav, ...domains];
+const byId = (id: string) => catalogue.find((i) => i.id === id);
+const hash = () => location.hash.slice(1).replaceAll("%20", " ") || nav[0];
+function subscribe(f: () => void) {
+  window.addEventListener("hashchange", f);
+  return () => window.removeEventListener("hashchange", f);
+}
+export default function Page() {
+  const page = useSyncExternalStore(subscribe, hash, () => nav[0]),
+    item = byId(page);
+  const [dark, theme] = useState(false),
+    [menu, toggle] = useState(false),
+    [query, search] = useState(""),
+    [level, filter] = useState(""),
+    [p, set] = useState(empty),
+    [db, connect] = useState<IDBDatabase>(),
+    [loaded, ready] = useState(false),
+    [error, warn] = useState(false);
+  useEffect(() => {
+    let gone = false;
+    let conn: IDBDatabase | undefined;
+    open()
+      .then(async (d) => {
+        conn = d;
+        if (gone) return d.close();
+        const data = await load(d);
+        if (!gone) {
+          set(data);
+          connect(d);
+          ready(true);
+        }
+      })
+      .catch(() => {
+        warn(true);
+        ready(true);
+      });
+    return () => {
+      gone = true;
+      conn?.close();
+    };
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector("main")?.focus();
+  }, [page]);
+  function update(data: Progress) {
+    set(data);
+    if (db)
+      try {
+        save(db, data, () => warn(true));
+      } catch {
+        warn(true);
+      }
+  }
+  const passed = (id: string) => p.passed.includes(id);
+  const next = recommend(catalogue, p.passed) ?? catalogue[0],
+    latest = byId(p.recent[0]) ?? next,
+    feature = byId("EXP-001") ?? next;
+  const group = (d: string) => catalogue.filter((i) => i.domain === d);
+  const home = page === nav[0],
+    progress = page === "Progress",
+    map = page === "Knowledge map";
+  const list = (
+    progress
+      ? p.recent.map((id) => byId(id)!)
+      : map
+        ? catalogue
+        : page === "Lessons"
+          ? catalogue.filter((i) => domains.includes(i.domain))
+          : group(page)
+  ).filter(
+    (i) =>
+      progress ||
+      map ||
+      ((!level || level === i.difficulty) &&
+        (i.title + " " + i.domain + " " + i.id)
+          .toLowerCase()
+          .includes(query.toLowerCase())),
+  );
+  const ring = (
+    <section>
+      <h2>Your progress</h2>
+      <div className="flex items-center gap-5 my-5">
+        <div
+          className="ring"
+          style={{
+            backgroundImage:
+              "conic-gradient(var(--green) " +
+              (p.passed.length / catalogue.length) * 360 +
+              "deg,var(--border) 0)",
+          }}
+        >
+          <b>{Math.round((p.passed.length / catalogue.length) * 100)}%</b>
+        </div>
+        <div>
+          <strong>
+            {p.passed.length} of {catalogue.length}
+          </strong>
+          <p>Checks passed</p>
+        </div>
+      </div>
+      {["Lessons", "Debugging", "Full-Stack"].map((d) => {
+        const set = catalogue.filter((i) =>
+          d === "Lessons" ? domains.includes(i.domain) : i.domain === d,
+        );
+        return (
+          <div className="stat" key={d}>
+            {d}
+            <b>
+              {set.filter((i) => passed(i.id)).length} / {set.length}
+            </b>
+          </div>
+        );
+      })}
+    </section>
+  );
+  return (
+    <div className={dark ? "dark shell" : "shell"}>
+      <aside className={menu ? "open" : ""}>
+        <a className="brand" href="#Overview" onClick={() => toggle(false)}>
+          <Layers />
+          Engineering
+          <br />
+          Playground
+        </a>
+        <nav>
+          {pages.map((d, i) => {
+            const Icon = icons[i] ?? BookOpen;
+            return (
+              <div key={d}>
+                {i === 6 && <small>Learning labs</small>}
+                <a
+                  href={"#" + d}
+                  aria-current={
+                    (item?.domain ?? page) === d ? "page" : undefined
+                  }
+                  onClick={() => {
+                    toggle(false);
+                    search("");
+                    filter("");
+                  }}
+                >
+                  <Icon />
+                  {i === 2
+                    ? "Full-Stack Lab"
+                    : i === 3
+                      ? "Debug challenges"
+                      : d}
+                </a>
+              </div>
+            );
+          })}
+        </nav>
+      </aside>
+      <div className="body">
+        <header>
+          <button
+            className="mobile"
+            aria-label="Navigation"
+            onClick={() => toggle(!menu)}
+          >
+            <Menu />
+          </button>
+          <PanelLeft className="desktop" /> Workspace <ChevronRight />{" "}
+          <b>{item?.domain ?? page}</b>
+          <button
+            className="ml-auto"
+            aria-label="Toggle theme"
+            onClick={() => theme(!dark)}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </header>
+        <main tabIndex={-1}>
+          {error && (
+            <p role="alert">
+              Storage unavailable. Changes may only last this session.
+            </p>
+          )}
+          {!loaded ? (
+            <p>Loading workspace…</p>
+          ) : item ? (
+            <Lab
+              item={item}
+              key={item.id}
+              initial={p.values[item.id]}
+              passed={passed(item.id)}
+              update={(v, ok) =>
+                update({
+                  recent: [item.id, ...p.recent.filter((x) => x !== item.id)],
+                  values: { ...p.values, [item.id]: v },
+                  passed:
+                    ok && !passed(item.id) ? [...p.passed, item.id] : p.passed,
+                })
+              }
+            />
+          ) : home ? (
+            <>
+              <h1>Engineering Playground</h1>
+              <p>Don&apos;t just learn the code. Understand the system.</p>
+              <div className="hero">
+                <small>
+                  <FlaskConical />
+                  Featured experiment
+                </small>
+                <h2>{feature.title}</h2>
+                <p>
+                  {feature.id === "EXP-001"
+                    ? "Trace a keystroke from React to the database and see how debouncing changes server load."
+                    : feature.objective}
+                </p>
+                <a className="primary" href={"#" + feature.id}>
+                  Launch experiment <ArrowRight />
+                </a>
+              </div>
+              <div className="homegrid">
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <h2>Learning labs</h2>
+                    <a className="link" href="#Lessons">
+                      All lessons →
+                    </a>
+                  </div>
+                  <div className="cards">
+                    {domains.map((d, i) => {
+                      const Icon = icons[i + 6] ?? BookOpen;
+                      const items = group(d),
+                        n = items.filter((i) => passed(i.id)).length;
+                      return (
+                        <a className="card" key={d} href={"#" + d}>
+                          <div className="flex items-center justify-between">
+                            <span className={"badge b" + i}>
+                              <Icon />
+                            </span>
+                            <ChevronRight />
+                          </div>
+                          <h3>{d}</h3>
+                          <p>
+                            {
+                              [
+                                "Execution, scope & async",
+                                "State, effects & rendering",
+                                "Boundaries & data fetching",
+                                "Caching, traffic & scaling",
+                              ][i]
+                            }
+                          </p>
+                          <progress max={items.length} value={n} />
+                          <small>
+                            {n} / {items.length} lessons
+                          </small>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div>
+                  {ring}
+                  <a className="card mt-4" href={"#" + latest.id}>
+                    <small>
+                      {p.recent.length ? "Continue learning" : "Start learning"}
+                    </small>
+                    <h3>{latest.title} →</h3>
+                  </a>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <h1>{page}</h1>
+              {progress ? (
+                <>
+                  {ring}
+                  <h2 className="mt-6">Recently explored</h2>
+                </>
+              ) : map ? (
+                <p>
+                  Follow the prerequisite links. A check marks a demonstrated
+                  skill.
+                </p>
+              ) : (
+                <div className="flex gap-3">
+                  <input
+                    type="search"
+                    aria-label="Search"
+                    placeholder="Search topics"
+                    value={query}
+                    onChange={(e) => search(e.target.value)}
+                  />
+                  <select
+                    aria-label="Difficulty"
+                    value={level}
+                    onChange={(e) => filter(e.target.value)}
+                  >
+                    <option value="">All levels</option>
+                    <option>Starter</option>
+                    <option>Intermediate</option>
+                  </select>
+                </div>
+              )}
+              {(progress || page === "Lessons") && (
+                <a className="link" href={"#" + next.id}>
+                  {p.passed.length === catalogue.length
+                    ? "Review"
+                    : "Next practice"}{" "}
+                  · {next.title} →
+                </a>
+              )}
+              {!list.length && <p>No matching activities.</p>}
+              {list.map((i) => (
+                <section className="mt-4" key={i.id}>
+                  <a href={"#" + i.id}>
+                    <small>
+                      {i.id} · {i.difficulty} · {i.minutes} min
+                    </small>
+                    <h2>
+                      {passed(i.id) && <CircleCheck />} {i.title} →
+                    </h2>
+                  </a>
+                  <p>{i.objective}</p>
+                  {i.requires.map((r) => (
+                    <a key={r} className="link mr-4" href={"#" + r}>
+                      Requires {byId(r)?.title} {passed(r) && "✓"}
+                    </a>
+                  ))}
+                </section>
+              ))}
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}

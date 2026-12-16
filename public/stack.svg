@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" fill="none">
+<defs>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#85d5ad" opacity=".35"/></pattern>
+<linearGradient id="g" x2="1" y2="1"><stop stop-color="#c1ffa1"/><stop offset="1" stop-color="#36cf91"/></linearGradient>
+<g id="plate" stroke="#90edba" stroke-linejoin="round"><path fill="#165747" d="M-106 0v17L0 71l106-54V0"/><path fill="#22705a" d="M-106 0 0-54 106 0 0 54Z"/><path d="M0 54v17M-92 14l16 8m4 2 6 3m130-3 25-13" stroke-width="4"/></g>
+<g id="node"><circle r="9" fill="#143e33" stroke="#8feeaf"/><circle r="4" fill="#c4ff8c"/></g></defs>
+<path fill="url(#dots)" d="M0 0h460v300H0z"/>
+<g stroke="#7de6ab" opacity=".75"><path d="M0 230l133-68 147 76 180-92M40 70l76 39v32l74 38m80-50 128-65 62 32M70 300l202-103 188 96M0 160l180 90v50M240 0l120 61v79l100 50M74 0l180 92" stroke-dasharray="5 4"/><path d="M40 196l107 55 250-127 63 32M35 133l101 52m161-7 103 52v70"/></g>
+<use href="#plate" x="240" y="193"/><use href="#plate" x="240" y="139"/><use href="#plate" x="240" y="85"/>
+<path fill="url(#g)" stroke="#d8ffba" d="M134 85 240 31 346 85 240 139Z"/>
+<path d="M229 65l-30 4 8 16m44 20 30-4-8-16m-9-21-48 42" stroke="#104938" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#node" x="40" y="196"/><use href="#node" x="116" y="108"/><use href="#node" x="398" y="64"/><use href="#node" x="400" y="230"/><use href="#node" x="147" y="251"/>
+</svg>

@@ -1,0 +1,3 @@
+# Register an activity
+
+See JS-001 in content/index.ts and its matching tests/core.test.ts. Use define with the next stable ID, a title, registered adapter key, prerequisite IDs, concept explanation, ordered controls (range or choice), measurable objective, escalating hints, explanation and HTTPS documentation. Never reuse an ID or change control order without migrating stored values. Reuse an adapter with the same inputs and objective. For new behaviour, supply a pure Adapter in engines that returns bounded ordered trace rows, final metrics and an expected prediction or behavioural pass flag. Register it beside loop. Test defaults, limits and an alternate outcome. Check keyboard access, replay and reset before shipping.

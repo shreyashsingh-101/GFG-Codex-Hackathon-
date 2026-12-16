@@ -1,0 +1,259 @@
+import { useEffect, useState } from "react";
+import {
+  Play,
+  Pause,
+  StepForward,
+  RotateCcw,
+  Lightbulb,
+  Check,
+} from "lucide-react";
+import { adapters } from "../content";
+import { type Lesson, evaluate, execute } from "../engines/core";
+export function Lab({
+  item,
+  initial,
+  update,
+  passed,
+}: {
+  item: Lesson;
+  initial?: number[];
+  update: (v: number[], pass: boolean) => void;
+  passed: boolean;
+}) {
+  const defaults = item.controls.map((c) => c.start);
+  const [values, set] = useState(initial ?? defaults),
+    [answer, input] = useState(""),
+    [feedback, say] = useState(""),
+    [hints, hint] = useState(0),
+    [step, seek] = useState(-1),
+    [playing, play] = useState(false);
+  const adapter = adapters[item.adapter],
+    result = execute(item, values, adapter);
+  const last = result.rows.length - 1,
+    active = playing && step < last;
+  useEffect(() => {
+    if (active) {
+      const t = setTimeout(() => seek((s) => s + 1), 550);
+      return () => clearTimeout(t);
+    }
+  }, [active, step]);
+  const debug = item.domain === "Debugging",
+    exp = item.domain === "Full-Stack",
+    row = result.rows[step];
+  function change(v: number[]) {
+    set(v);
+    input("");
+    say("");
+    play(false);
+    seek(-1);
+    update(v, false);
+  }
+  return (
+    <>
+      <small>
+        {item.id} / {item.difficulty} / {item.minutes} min{" "}
+        {passed ? " · Passed" : ""}
+      </small>
+      <h1>{item.title}</h1>
+      <p>{item.description}</p>
+      <div className="split">
+        <section>
+          <div className="flex justify-between items-center">
+            <h2>
+              {debug
+                ? "Repair the scenario"
+                : exp
+                  ? "Configure Orbit Shop"
+                  : "Experiment"}
+            </h2>
+            <button
+              onClick={() => {
+                change(defaults);
+                hint(0);
+              }}
+            >
+              <RotateCcw /> Reset
+            </button>
+          </div>
+          {item.controls.map((c, i) => (
+            <label key={c.label}>
+              {c.label}
+              {c.options ? (
+                <select
+                  value={values[i]}
+                  onChange={(e) => change(values.with(i, +e.target.value))}
+                >
+                  {c.options.map((o, j) => (
+                    <option key={o} value={j}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="flex gap-3">
+                  <input
+                    type="range"
+                    min={0}
+                    max={c.max}
+                    value={values[i]}
+                    onChange={(e) => change(values.with(i, +e.target.value))}
+                  />
+                  <b>{values[i]}</b>
+                </div>
+              )}
+            </label>
+          ))}
+          {result.code && <pre>{result.code}</pre>}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const ok = evaluate(result, answer);
+              say(
+                ok ? "Passed. " + item.solution : "Try again. " + item.hints[0],
+              );
+              if (ok) update(values, true);
+            }}
+          >
+            <label>
+              {item.question}
+              {result.pass === undefined && (
+                <input
+                  required
+                  value={answer}
+                  maxLength={60}
+                  onChange={(e) => {
+                    input(e.target.value);
+                    say("");
+                  }}
+                  placeholder="Your prediction"
+                />
+              )}
+            </label>
+            <div className="flex gap-2 flex-wrap">
+              <button className="primary">
+                <Check /> Check {debug ? "fix" : exp ? "design" : "answer"}
+              </button>
+              <button
+                type="button"
+                disabled={hints === item.hints.length}
+                onClick={() => hint(hints + 1)}
+              >
+                <Lightbulb />
+                Hint
+              </button>
+            </div>
+            <p role="status">{feedback}</p>
+            {item.hints.slice(0, hints).map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </form>
+          <a
+            className="link"
+            href={item.reference}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Reference ↗ · {item.technology}
+          </a>
+        </section>
+        <section>
+          <small>
+            {result.rows[0].origin} ·{" "}
+            {exp || item.domain === "System Design"
+              ? "virtual ms"
+              : "ordered steps"}
+          </small>
+          <h2>Execution trace</h2>
+          <div className="flex gap-2 flex-wrap">
+            <button
+              className="primary"
+              onClick={() => {
+                if (step === last) seek(0);
+                else if (step < 0) seek(0);
+                play(!active);
+              }}
+            >
+              {active ? (
+                <>
+                  <Pause />
+                  Pause
+                </>
+              ) : (
+                <>
+                  <Play />
+                  {step === last ? "Replay" : step < 0 ? "Run" : "Resume"}
+                </>
+              )}
+            </button>
+            <button
+              disabled={step === last}
+              onClick={() => {
+                play(false);
+                seek(step + 1);
+              }}
+            >
+              <StepForward /> Step
+            </button>
+            <button
+              onClick={() => {
+                play(false);
+                seek(last);
+              }}
+            >
+              Finish
+            </button>
+          </div>
+          {!row ? (
+            <p>Make a prediction, then run or step through the trace.</p>
+          ) : (
+            <>
+              <input
+                aria-label="Trace position"
+                type="range"
+                min={0}
+                max={last}
+                value={step}
+                onChange={(e) => {
+                  play(false);
+                  seek(+e.target.value);
+                }}
+              />
+              <h3>
+                {step + 1} / {last + 1} · {row.description}
+              </h3>
+              <dl>
+                {Object.entries(row.payload).map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {step === last && (
+                <>
+                  <h3>Final results</h3>
+                  <dl>
+                    {Object.entries(result.metrics).map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+              {result.rows
+                .slice(Math.max(0, step - 6), step + 1)
+                .reverse()
+                .map((r) => (
+                  <div key={r.id} className="log">
+                    {r.time} · {r.source} → {r.description}
+                  </div>
+                ))}
+            </>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}
