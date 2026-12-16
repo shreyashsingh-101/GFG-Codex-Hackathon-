@@ -169,3 +169,51 @@ test("failed, guided and independent checks survive reload", async ({
   await page.goto("/#Progress");
   await expect(page.getByText(/Checks attempted 4/)).toBeVisible();
 });
+test("worker executes allowlisted operations, rejects other text and restores valid draft", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/schedule.js");
+  expect(response.headers()["content-security-policy"]).toContain(
+    "connect-src 'none'",
+  );
+  await page.goto("/#JS-001");
+  const editor = page.getByLabel("Schedule editor"),
+    run = page.getByText("Run in worker");
+  await run.click();
+  await expect(page.getByText("Observed output · ADCB")).toBeVisible();
+  await editor.fill('console.warn("hello")');
+  await run.click();
+  await expect(page.locator("main").getByRole("alert")).toContainText("Line 1");
+  const code =
+    'console.log("D")\nqueueMicrotask(() => console.log("B"))\nconsole.log("A")\nsetTimeout(() => console.log("C"), 0)';
+  await editor.fill(code);
+  await run.click();
+  await expect(page.getByText(/Build passed/)).toBeVisible();
+  await expect(page.getByText(/Valid draft saved/)).toBeVisible();
+  await page.reload();
+  await expect(editor).toHaveValue(code);
+  await page.getByText("Restore example").click();
+  await expect(editor).toHaveValue(/^console.log\("A"\)/);
+});
+test("observes React batching, functional updates and actual cleanup order", async ({
+  page,
+}) => {
+  await page.goto("/#REACT-001");
+  const run = page.getByText("Dispatch updates");
+  await run.click();
+  await expect(page.getByText("Current count · 1")).toBeVisible();
+  await expect(page.getByText("Commit effects · 2")).toBeVisible();
+  await page.getByRole("combobox").selectOption("1");
+  await run.click();
+  await expect(page.getByText("Current count · 3")).toBeVisible();
+  await page.goto("/#REACT-002");
+  await page.getByText("Next product").click();
+  await page.getByText("Unmount", { exact: true }).click();
+  await expect(page.locator(".log")).toHaveText([
+    "Subscribe to product 0",
+    "Unsubscribe from product 0",
+    "Subscribe to product 1",
+    "Unsubscribe from product 1",
+  ]);
+});

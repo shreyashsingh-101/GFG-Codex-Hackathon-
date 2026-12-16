@@ -232,6 +232,7 @@ export default function Page() {
             <p>Loading workspace…</p>
           ) : item ? (
             <Lab
+              db={db}
               item={item}
               key={item.id}
               initial={p.values[item.id]}

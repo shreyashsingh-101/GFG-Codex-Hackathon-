@@ -47,7 +47,9 @@ export function define(
         ? ["Break and Fix"]
         : key === "EXP"
           ? ["Experiment", "Build"]
-          : ["Understand", "Experiment"],
+          : adapter === "loop"
+            ? ["Understand", "Experiment", "Build"]
+            : ["Understand", "Experiment"],
     adapter,
     views: ["trace", "metrics"],
     controls,

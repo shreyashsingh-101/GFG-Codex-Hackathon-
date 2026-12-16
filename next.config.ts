@@ -20,6 +20,16 @@ const config: NextConfig = {
           },
         ],
       },
+      {
+        source: "/schedule.js",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'none'; connect-src 'none'; worker-src 'none'; script-src 'none'",
+          },
+        ],
+      },
     ];
   },
 };

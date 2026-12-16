@@ -434,3 +434,28 @@ section h2 {
   overflow: auto;
   text-align: left;
 }
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 154px;
+  resize: vertical;
+  font: 14px/1.65 monospace;
+  border-radius: 10px;
+  background: #102e29;
+  color: #ddffea;
+  padding: 14px;
+  margin: 8px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.hero :focus-visible,
+textarea:focus-visible {
+  outline-color: #2789e7;
+}

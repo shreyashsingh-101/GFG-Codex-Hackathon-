@@ -1,3 +1,9 @@
+import dynamic from "next/dynamic";
+const LoopEditor = dynamic(
+  () => import("./LoopEditor").then((m) => m.LoopEditor),
+  { loading: () => <p>Loading schedule editor…</p> },
+);
+import { Batch, Effects } from "./ReactLab";
 import { SaleFlow } from "./Flow";
 import { Diagram } from "./Diagram";
 import { Measure, Search } from "./Observed";
@@ -16,12 +22,14 @@ import { type Lesson, evaluate, execute } from "../engines/core";
 export function Lab({
   item,
   initial,
+  db,
   update,
   passed,
   practice,
 }: {
   item: Lesson;
   initial?: number[];
+  db?: IDBDatabase;
   update: (v: number[], outcome?: Activity["outcome"]) => void;
   passed: boolean;
   practice: string;
@@ -32,6 +40,7 @@ export function Lab({
     [feedback, say] = useState(""),
     [hints, hint] = useState(0),
     [step, seek] = useState(-1),
+    [epoch, restart] = useState(0),
     [playing, play] = useState(false);
   const adapter = adapters[item.adapter],
     result = useMemo(
@@ -89,6 +98,7 @@ export function Lab({
               onClick={() => {
                 change(defaults);
                 hint(0);
+                restart((e) => e + 1);
               }}
             >
               <RotateCcw /> Reset
@@ -288,7 +298,18 @@ export function Lab({
           )}
         </section>
       </div>
-      <div className="mt-4">
+      <div className="mt-4" key={epoch}>
+        {item.adapter === "loop" && (
+          <LoopEditor
+            db={db}
+            starter={result.code!}
+            onCheck={(ok) => update(values, ok ? "independent" : "retry")}
+          />
+        )}
+        {item.adapter === "state" && (
+          <Batch key={values.join()} n={values[0]} functional={!!values[1]} />
+        )}
+        {item.adapter === "effects" && <Effects />}
         {item.adapter === "search" && (
           <Search key={values[2]} delay={values[2]} />
         )}
