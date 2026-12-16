@@ -120,7 +120,7 @@ export function Lab({
                   ))}
                 </select>
               ) : (
-                <div className="flex gap-3">
+                <div className="range-control">
                   <input
                     aria-label={c.label}
                     type="range"
@@ -181,6 +181,15 @@ export function Lab({
               </button>
             </div>
             <p role="status">{feedback}</p>
+            {feedback && result.checks && (
+              <ul className="checklist">
+                {Object.entries(result.checks).map(([name, ok]) => (
+                  <li key={name}>
+                    <b>{ok ? "Pass" : "Retry"}</b> {name}
+                  </li>
+                ))}
+              </ul>
+            )}
             {item.hints.slice(0, hints).map((t) => (
               <p key={t}>{t}</p>
             ))}

@@ -459,3 +459,97 @@ summary {
 textarea:focus-visible {
   outline-color: #2789e7;
 }
+.range-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4em;
+  gap: 12px;
+  align-items: center;
+  margin: 4px 0 12px;
+}
+.range-control input {
+  margin: 0;
+  padding: 2px;
+}
+.range-control b {
+  white-space: nowrap;
+  background: var(--mint);
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  padding: 4px;
+  text-align: center;
+}
+.checklist {
+  margin-bottom: 16px;
+}
+.checklist li {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.checklist b {
+  display: inline-block;
+  min-width: 44px;
+}
+.graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr) auto minmax(
+      0,
+      1fr
+    );
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0;
+}
+.graph section {
+  background: var(--mint);
+  border-color: var(--green);
+}
+.graph section > svg {
+  color: var(--green);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+.neighbors a {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.neighbors a:hover,
+.stat:hover {
+  color: var(--green);
+}
+a.stat[aria-current] {
+  color: var(--green);
+  background: var(--mint);
+}
+@media (max-width: 760px) {
+  .graph {
+    grid-template-columns: 100%;
+  }
+  .graph > svg {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+@media (max-width: 1050px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+  aside.open {
+    padding-top: 16px;
+  }
+  aside .brand {
+    display: none;
+  }
+  html {
+    scroll-padding-top: 74px;
+  }
+}

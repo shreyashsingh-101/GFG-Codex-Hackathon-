@@ -118,6 +118,7 @@ export type Result = {
   answer: string;
   code?: string;
   pass?: boolean;
+  checks?: Record<string, boolean>;
 };
 export type Adapter = ((values: number[]) => Result) & {
   limits?: readonly number[];
@@ -151,4 +152,9 @@ export function recommend(all: Lesson[], passed: string[]) {
     (i) =>
       !passed.includes(i.id) && i.requires.every((p) => passed.includes(p)),
   );
+}
+
+export function assess(checks: Record<string, boolean>) {
+  const outcomes = Object.values(checks);
+  return { checks, pass: outcomes.length > 0 && outcomes.every(Boolean) };
 }

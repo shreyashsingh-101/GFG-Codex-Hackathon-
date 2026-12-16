@@ -285,3 +285,58 @@ test("static and revalidated route artifacts hydrate independently", async ({
     await expect(page.getByText(/Client total \$12/)).toBeVisible();
   }
 });
+test("labelled atomic strategy cannot oversell", async ({ page }) => {
+  await page.goto("/#EXP-003");
+  const mode = page.getByRole("combobox");
+  await expect(mode.locator("option:checked")).toHaveText("Batch snapshot");
+  await page.getByText("Finish", { exact: true }).click();
+  await expect(
+    page
+      .locator("dt")
+      .filter({ hasText: /^Sold$/ })
+      .locator("+dd"),
+  ).toHaveText("30");
+  await mode.selectOption({ label: "Atomic" });
+  await page.getByText("Finish", { exact: true }).click();
+  await expect(
+    page
+      .locator("dt")
+      .filter({ hasText: /^Sold$/ })
+      .locator("+dd"),
+  ).toHaveText("25");
+  await page.getByText("Check design").click();
+  await expect(page.getByText(/Reserve 25 units atomically/)).toContainText(
+    "Pass",
+  );
+  await expect(page.getByText(/p95 at most/)).toContainText("Retry");
+});
+test("traverse prerequisite graph and open a lesson with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/#Knowledge%20map/JS-001");
+  await page.getByRole("link", { name: /JS-003.*Promises/ }).press("Enter");
+  await expect(page.getByRole("combobox")).toHaveValue("JS-003");
+  await page.getByRole("link", { name: /Open activity/ }).press("Enter");
+  await expect(
+    page.getByRole("heading", { name: /Promises and async/ }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("combobox")).toHaveValue("JS-003");
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+});
+test("range values remain on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.goto("/#EXP-003");
+  await expect(page.locator(".range-control b").first()).toHaveText("60");
+  expect(
+    await page
+      .locator(".range-control b")
+      .evaluateAll((nodes) =>
+        nodes.every(
+          (n) => n.scrollHeight <= n.clientHeight && n.clientHeight < 40,
+        ),
+      ),
+  ).toBe(true);
+});

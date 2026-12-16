@@ -192,7 +192,7 @@ export const missions = [
       r("Database / s", 10, 80),
       r("Stock", 25, 60),
       r("Rate limit / s", 80, 100),
-      c("Consistency", "Batch snapshot", "Atomic"),
+      { ...c("Consistency", "Atomic", "Batch snapshot"), start: 1 },
     ],
     "Use atomic stock of 25. Handle ≥50 buyers with no gate rejection, sell all stock and keep p95 ≤2 s.",
     ["Check oversell before scaling.", "Provision both tiers for two batches."],

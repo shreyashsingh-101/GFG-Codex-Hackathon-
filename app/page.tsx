@@ -1,4 +1,6 @@
 "use client";
+import { KnowledgeMap } from "../components/KnowledgeMap";
+
 import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   Layers,
@@ -56,7 +58,8 @@ function subscribe(f: () => void) {
   return () => window.removeEventListener("hashchange", f);
 }
 export default function Page() {
-  const page = useSyncExternalStore(subscribe, hash, () => nav[0]),
+  const route = useSyncExternalStore(subscribe, hash, () => nav[0]),
+    page = route.startsWith("Knowledge map/") ? "Knowledge map" : route,
     item = byId(page);
   const [dark, theme] = useState(false),
     [menu, toggle] = useState(false),
@@ -113,15 +116,12 @@ export default function Page() {
   const list = (
     progress
       ? p.recent.map((id) => byId(id)!)
-      : map
-        ? catalogue
-        : page === "Lessons"
-          ? catalogue.filter((i) => domains.includes(i.domain))
-          : group(page)
+      : page === "Lessons"
+        ? catalogue.filter((i) => domains.includes(i.domain))
+        : group(page)
   ).filter(
     (i) =>
       progress ||
-      map ||
       ((!level || level === i.difficulty) &&
         (i.title + " " + i.domain + " " + i.id)
           .toLowerCase()
@@ -166,7 +166,18 @@ export default function Page() {
   );
   return (
     <div className={dark ? "dark shell" : "shell"}>
-      <aside className={menu ? "open" : ""}>
+      <aside
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            toggle(false);
+            document
+              .querySelector<HTMLElement>('button[aria-controls="sidebar"]')
+              ?.focus();
+          }
+        }}
+        id="sidebar"
+        className={menu ? "open" : ""}
+      >
         <a className="brand" href="#Overview" onClick={() => toggle(false)}>
           <Layers />
           Engineering
@@ -207,8 +218,15 @@ export default function Page() {
           <button
             className="mobile"
             aria-expanded={menu}
+            aria-controls="sidebar"
             aria-label="Navigation"
-            onClick={() => toggle(!menu)}
+            onClick={() => {
+              toggle(!menu);
+              if (!menu)
+                requestAnimationFrame(() =>
+                  document.querySelector<HTMLElement>("nav a")?.focus(),
+                );
+            }}
           >
             <Menu />
           </button>
@@ -240,6 +258,8 @@ export default function Page() {
               update={(v, outcome) => update({ item, values: v, outcome })}
               practice={skill(p, item.id)}
             />
+          ) : map ? (
+            <KnowledgeMap id={route.split("/")[1]} progress={p} />
           ) : home ? (
             <>
               <h1>Engineering Playground</h1>
@@ -348,11 +368,6 @@ export default function Page() {
                   </p>
                   <h2 className="mt-6">Recently explored</h2>
                 </>
-              ) : map ? (
-                <p>
-                  Follow the prerequisite links. A check marks a demonstrated
-                  skill.
-                </p>
               ) : (
                 <div className="flex gap-3">
                   <input
@@ -382,28 +397,34 @@ export default function Page() {
                 </a>
               )}
               {!list.length && <p>No matching activities.</p>}
-              {list.map((i) => (
-                <section className="mt-4" key={i.id}>
-                  <a href={"#" + i.id}>
-                    <small>
-                      {i.id} · {i.difficulty} · {i.minutes} min
-                    </small>
-                    <h2>
-                      {passed(i.id) && <CircleCheck />} {i.title} →
-                    </h2>
-                  </a>
-                  <p>{i.objective}</p>
-                  <p>
-                    {skill(p, i.id)}
-                    {p.practice[i.id] &&
-                      " · Checks attempted " + p.practice[i.id].attempts}
-                  </p>
-                  {i.requires.map((r) => (
-                    <a key={r} className="link mr-4" href={"#" + r}>
-                      Requires {byId(r)?.title} {passed(r) && "✓"}
+              {list.map((i, index) => (
+                <div key={i.id}>
+                  {page === "Lessons" &&
+                    i.domain !== list[index - 1]?.domain && (
+                      <h2 className="mt-6">{i.domain}</h2>
+                    )}
+                  <section className="mt-4" key={i.id}>
+                    <a href={"#" + i.id}>
+                      <small>
+                        {i.id} · {i.difficulty} · {i.minutes} min
+                      </small>
+                      <h2>
+                        {passed(i.id) && <CircleCheck />} {i.title} →
+                      </h2>
                     </a>
-                  ))}
-                </section>
+                    <p>{i.objective}</p>
+                    <p>
+                      {skill(p, i.id)}
+                      {p.practice[i.id] &&
+                        " · Checks attempted " + p.practice[i.id].attempts}
+                    </p>
+                    {i.requires.map((r) => (
+                      <a key={r} className="link mr-4" href={"#" + r}>
+                        Requires {byId(r)?.title} {passed(r) && "✓"}
+                      </a>
+                    ))}
+                  </section>
+                </div>
               ))}
             </>
           )}

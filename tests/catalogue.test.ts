@@ -60,3 +60,24 @@ for (const i of catalogue)
       ).toBe(true);
     }
   });
+it("matches labelled consistency choices to inventory semantics", () => {
+  const sale = catalogue.find((i) => i.id === "EXP-003")!;
+  const options = sale.controls[6].options!;
+  const run = (strategy: string) =>
+    execute(
+      sale,
+      [60, 3, 10, 30, 25, 80, options.indexOf(strategy)],
+      adapters.sale,
+    );
+  expect(run("Atomic").metrics.Sold).toBe(25);
+  expect(run("Atomic").pass).toBe(true);
+  expect(run("Batch snapshot").metrics.Oversold).toBe(5);
+  expect(run("Batch snapshot").pass).toBe(false);
+});
+it("describes overload as read traffic in both results and events", () => {
+  const result = adapters.overload([4, 80, 1]);
+  expect(result.metrics.Served).toBe(80);
+  expect(result.rows.some((row) => row.description.includes("Purchase"))).toBe(
+    false,
+  );
+});

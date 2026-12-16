@@ -1,3 +1,4 @@
+import { assess } from "./core";
 import { clock, simulation, limit } from "./simulation";
 function percent(n: number, total: number) {
   return Math.round((100 * n) / (total || 1));
@@ -84,16 +85,15 @@ function search(
     Rejected: rejected,
   };
 }
-export function sale(
+function burst(
   v: number[],
   add: Parameters<Parameters<typeof simulation>[1]>[1],
 ) {
-  const [n, servers, cap, db, stock, rate, unsafe] = v;
+  const [n, servers, cap, db, rate] = v;
   const admit = limit(0, rate),
     dist = Array<number>(servers).fill(0),
     latencies: number[] = [];
-  let sold = 0,
-    rejected = 0,
+  let rejected = 0,
     admitted = 0;
   const throughput = Math.min(servers * cap, db);
   for (let i = 0; i < n; i++) {
@@ -114,10 +114,33 @@ export function sale(
   });
   for (let i = 0; i < admitted; i++) {
     const ms = (1 + Math.floor(i / throughput)) * 1000;
+    latencies.push(ms);
+  }
+  const rounds = latencies.at(-1)! / 1000 || 0;
+  return {
+    latencies,
+    throughput,
+    Rejected: rejected,
+
+    "Peak queue": peak,
+    "Server %": percent(admitted, rounds * servers * cap),
+    "DB %": percent(admitted, rounds * db),
+    "p50 ms": latencies[Math.ceil(admitted * 0.5) - 1] ?? 0,
+    "p95 ms": latencies[Math.ceil(admitted * 0.95) - 1] ?? 0,
+  };
+}
+export function sale(v: number[], add: Parameters<typeof burst>[1]) {
+  const [n, servers, cap, db, stock, rate, unsafe] = v;
+  const { throughput, latencies, ...metrics } = burst(
+    [n, servers, cap, db, rate],
+    add,
+  );
+  let sold = 0;
+  latencies.forEach((ms, i) => {
+    // A snapshot batch reads the prior total once. Atomic purchases see each decrement.
     const success =
       (unsafe ? Math.floor(i / throughput) * throughput : sold) < stock;
     if (success) sold++;
-    latencies.push(ms);
     add(
       ms,
       "DB",
@@ -125,21 +148,15 @@ export function sale(
       {
         sold,
         Remaining: stock - sold,
-        Waiting: Math.max(0, admitted - (ms / 1000 + 1) * throughput),
+        Waiting: Math.max(0, latencies.length - (ms / 1000 + 1) * throughput),
       },
       String(i),
     );
-  }
-  const rounds = latencies.at(-1)! / 1000 || 0;
+  });
   return {
+    ...metrics,
     Sold: sold,
-    Rejected: rejected,
-    "Sold out": admitted - sold,
-    "Peak queue": peak,
-    "Server %": percent(admitted, rounds * servers * cap),
-    "DB %": percent(admitted, rounds * db),
-    "p50 ms": latencies[Math.ceil(admitted * 0.5) - 1] ?? 0,
-    "p95 ms": latencies[Math.ceil(admitted * 0.95) - 1] ?? 0,
+    "Sold out": latencies.length - sold,
     Oversold: Math.max(0, sold - stock),
   };
 }
@@ -196,7 +213,12 @@ export const shop = {
         "Direct queries": base.Queries,
       },
       answer: "",
-      pass: v[0] >= 5 && m.Requests === v[0] && m.Queries <= 1 && !m.Rejected,
+      ...assess({
+        "At least five shoppers": v[0] >= 5,
+        "One request per shopper": m.Requests === v[0],
+        "At most one database query": m.Queries <= 1,
+        "No rejected requests": !m.Rejected,
+      }),
     };
   }),
   catalogue: simulation("catalogue", (v, add) => {
@@ -205,11 +227,12 @@ export const shop = {
     return {
       metrics: { ...m, "Client serial ms": baseline["Full ms"] },
       answer: "",
-      pass:
-        !v[6] &&
-        m["Full ms"] < baseline["Full ms"] &&
-        m["Shell ms"] < m["Full ms"] &&
-        v.slice(0, 3).every((n) => n >= 100),
+      ...assess({
+        "Cold data sources": !v[6],
+        "Each delay at least 100 ms": v.slice(0, 3).every((n) => n >= 100),
+        "Faster than client serial": m["Full ms"] < baseline["Full ms"],
+        "Shell visible before completion": m["Shell ms"] < m["Full ms"],
+      }),
     };
   }),
   sale: simulation("sale", (v, add) => {
@@ -218,22 +241,40 @@ export const shop = {
     return {
       metrics: { ...m, "Single p95 ms": base["p95 ms"] },
       answer: "",
-      pass:
-        v[0] >= 50 &&
-        v[4] === 25 &&
-        v[6] === 0 &&
-        m.Sold === 25 &&
-        !m.Oversold &&
-        m["p95 ms"] <= 2000 &&
-        m.Rejected === 0,
+      ...assess({
+        "At least 50 buyers": v[0] >= 50,
+        "Reserve 25 units atomically": v[4] === 25 && v[6] === 0,
+        "Sell all stock without overselling": m.Sold === v[4] && !m.Oversold,
+        "p95 at most 2 seconds": m["p95 ms"] <= 2000,
+        "No rejections": m.Rejected === 0,
+      }),
     };
   }),
   overload: simulation("overload", ([servers, rate, cache], add) => {
-    const m = sale([80, servers, 10, cache ? 40 : 20, 80, rate, 0], add);
+    const { latencies, throughput, ...metrics } = burst(
+      [80, servers, 10, cache ? 40 : 20, rate],
+      add,
+    );
+    latencies.forEach((ms, i) =>
+      add(
+        ms,
+        "API",
+        "Read complete",
+        {
+          Served: i + 1,
+          Waiting: Math.max(0, latencies.length - (ms / 1000 + 1) * throughput),
+        },
+        String(i),
+      ),
+    );
     return {
-      metrics: m,
+      metrics: { ...metrics, Served: latencies.length },
       answer: "",
-      pass: m.Sold >= 60 && m["p95 ms"] <= 2000 && servers <= 4,
+      ...assess({
+        "Serve 60 or more reads": latencies.length >= 60,
+        "p95 at most 2 seconds": metrics["p95 ms"] <= 2000,
+        "Four servers or fewer": servers <= 4,
+      }),
     };
   }),
 };

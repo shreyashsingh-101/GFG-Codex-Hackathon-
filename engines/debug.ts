@@ -1,3 +1,4 @@
+import { assess } from "./core";
 import { model } from "./models";
 export const repairs = {
   stale: model("timer", ([strategy], step) => {
@@ -9,7 +10,7 @@ export const repairs = {
     }
     return {
       metrics: { count },
-      pass: count === 4,
+      ...assess({ "One increment per tick": count === 4 }),
       answer: "",
       code: [
         "setCount(initial + 1)",
@@ -33,7 +34,10 @@ export const repairs = {
     return {
       answer: "",
       metrics: { Attempts: runs },
-      pass: runs <= 2 && valid,
+      ...assess({
+        "Correct total at both prices": valid,
+        "No extra renders": runs <= 2,
+      }),
       code: [
         "useEffect(() => setTotal(total + 1), [total])",
         "const total = price * 2",
@@ -42,7 +46,7 @@ export const repairs = {
     };
   }),
   race: model("race", ([strategy], step) => {
-    let valid = true;
+    const schedules: Record<string, boolean> = {};
     for (const order of [
       [2, 1],
       [1, 2],
@@ -62,12 +66,15 @@ export const repairs = {
           Action: ignore ? "ignored" : "commit",
         });
       }
-      valid &&= shown === 2;
+      schedules["Response order " + order.join(" then ") + " ends on #2"] =
+        shown === 2;
     }
     return {
       answer: "",
-      metrics: { "Both schedules correct": String(valid) },
-      pass: valid,
+      metrics: {
+        "Correct schedules": Object.values(schedules).filter(Boolean).length,
+      },
+      ...assess(schedules),
     };
   }),
   hydration: model("hydration", ([mode], step) => {
@@ -79,7 +86,10 @@ export const repairs = {
     step("Effect", "After hydration", { final });
     return {
       answer: "",
-      pass: server === client && final === "Local",
+      ...assess({
+        "Initial text matches": server === client,
+        "Client shows local time": final === "Local",
+      }),
       metrics: { Matching: String(server === client), final },
     };
   }),
@@ -89,7 +99,7 @@ export const repairs = {
         ["hat", 8],
         ["bag", 30],
       ]);
-    let valid = true;
+    let fresh = true;
     for (const price of prices.slice(1)) {
       if (mode === 1) cache.delete("hat");
       if (mode === 2) cache.set("hat", price);
@@ -99,12 +109,19 @@ export const repairs = {
       });
       const shown = cache.get("hat") ?? price;
       cache.set("hat", shown);
-      valid &&= shown === price && cache.has("bag");
+      fresh &&= shown === price;
       step("Read", "Read back hat", {
         shown,
         bag: cache.get("bag") ?? "evicted",
       });
     }
-    return { answer: "", pass: valid, metrics: { Consistent: String(valid) } };
+    return {
+      answer: "",
+      ...assess({
+        "Fresh after both writes": fresh,
+        "Preserve bag entry": cache.has("bag"),
+      }),
+      metrics: { "Fresh reads": String(fresh) },
+    };
   }),
 };

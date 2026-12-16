@@ -193,3 +193,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:40:25.724Z · Build / R3 — Reviewed bundled Next 16 documentation for promised searchParams, Suspense and revalidate. Keep server waits bounded.
 
 - 2026-12-16T17:41:38.224Z · Test / R3 — Production build produced both static and 1m revalidated routes. Four focused Chromium checks passed including HTTP chunk ordering before stock, blocking response, client retry and hydrated carts. Clock and URL tests passed.
+
+- 2026-12-16T17:41:38.382Z · Review / R4 — Observed wrapping numeric values, long traces and a flat map. Overload uses purchase wording for reads. Sale level can clear without a consistency guarantee beyond the sampled batch.
+
+- 2026-12-16T17:44:58.049Z · Test / R4 — Reproduced Atomic selling 30 with stock of 25 and missing overload Served. Kept numeric engine contracts and corrected labels, separated burst service from inventory. All 43 unit/integration tests and 16 browser journeys passed including label-specific stock, map keyboard navigation and one-line mobile values.
