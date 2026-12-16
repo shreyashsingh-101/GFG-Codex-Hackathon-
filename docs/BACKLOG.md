@@ -16,3 +16,12 @@ See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_
 | G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Pending                                                   |
 | G4  | P1       | G3          | Verify hosted accessibility, independent educational review and participant sign-off                      | Pending                                                   |
 | M7  | P2       | G1–4        | Choose one missing prerequisite and validate before expansion                                             | On hold                                                   |
+
+## Second local release pass
+
+| ID  | Priority | Acceptance                                                                                              |
+| --- | -------- | ------------------------------------------------------------------------------------------------------- |
+| R1  | P0       | Repair scheduling and input contracts. Migrate local progress with retry and independent evidence.      |
+| R2  | P1       | Run controlled editable event loop examples in a bounded worker and compare real React behaviours.      |
+| R3  | P1       | Connect streaming settings to prebuilt Next examples. Compare matched workloads in the lab.             |
+| R4  | P1       | Review challenge verdicts, prerequisite navigation and accessibility. Rebuild release from clean files. |

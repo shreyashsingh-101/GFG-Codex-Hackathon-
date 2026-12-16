@@ -20,7 +20,8 @@ import {
   CircleCheck,
   PanelLeft,
 } from "lucide-react";
-import { open, load, save, empty, type Progress } from "../components/store";
+import { open, load, save } from "../components/store";
+import { empty, record, skill, type Activity } from "../engines/progress";
 import { Lab } from "../components/Lab";
 import { catalogue } from "../content";
 import { recommend } from "../engines/core";
@@ -92,8 +93,8 @@ export default function Page() {
     window.scrollTo(0, 0);
     document.querySelector("main")?.focus();
   }, [page]);
-  function update(data: Progress) {
-    set(data);
+  function update(data: Activity) {
+    set((p) => record(p, data));
     if (db)
       try {
         save(db, data, () => warn(true));
@@ -235,14 +236,8 @@ export default function Page() {
               key={item.id}
               initial={p.values[item.id]}
               passed={passed(item.id)}
-              update={(v, ok) =>
-                update({
-                  recent: [item.id, ...p.recent.filter((x) => x !== item.id)],
-                  values: { ...p.values, [item.id]: v },
-                  passed:
-                    ok && !passed(item.id) ? [...p.passed, item.id] : p.passed,
-                })
-              }
+              update={(v, outcome) => update({ item, values: v, outcome })}
+              practice={skill(p, item.id)}
             />
           ) : home ? (
             <>
@@ -327,15 +322,28 @@ export default function Page() {
                   {ring}
                   <h2 className="mt-6">Skills demonstrated</h2>
                   <p>
-                    {p.passed.map((id) => byId(id)?.title).join(" · ") ||
-                      "Pass a check to record a skill."}
+                    {p.passed
+                      .filter((id) =>
+                        ["Demonstrated", "Mastered"].includes(skill(p, id)),
+                      )
+                      .map((id) => byId(id)?.title)
+                      .join(" · ") ||
+                      "Try a design without hints or predict before revealing the result."}
+                  </p>
+                  <h2>Mastered</h2>
+                  <p>
+                    {p.passed
+                      .filter((id) => skill(p, id) === "Mastered")
+                      .map((id) => byId(id)?.title)
+                      .join(" · ") ||
+                      "Pass two different configurations independently where available. Single-solution repairs stop at Demonstrated."}
                   </p>
                   <h2>Needs practice</h2>
                   <p>
                     {p.recent
-                      .filter((id) => !passed(id))
+                      .filter((id) => skill(p, id) === "Needs practice")
                       .map((id) => byId(id)?.title)
-                      .join(" · ") || "No unfinished attempts yet."}
+                      .join(" · ") || "No outstanding retries."}
                   </p>
                   <h2 className="mt-6">Recently explored</h2>
                 </>
@@ -384,6 +392,11 @@ export default function Page() {
                     </h2>
                   </a>
                   <p>{i.objective}</p>
+                  <p>
+                    {skill(p, i.id)}
+                    {p.practice[i.id] &&
+                      " · Checks attempted " + p.practice[i.id].attempts}
+                  </p>
                   {i.requires.map((r) => (
                     <a key={r} className="link mr-4" href={"#" + r}>
                       Requires {byId(r)?.title} {passed(r) && "✓"}

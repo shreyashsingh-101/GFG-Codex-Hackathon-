@@ -18,3 +18,7 @@ components/Lab.tsx validates controls and memoizes execution. Adapters are synch
 ## Persistence and trust
 
 IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No telemetry or learner script execution in application code. See SECURITY.md.
+
+## Release 0.1.0 changes
+
+The simulation clock now inserts scheduled work in timestamp order after ties, consumes pending events exactly once and supports step, drain and seed reset with a 1,000-event budget. The registry declares safe tuple bounds for each adapter. The progress reducer records each attempt inside the IndexedDB transaction. It imports older passes without inferring attempts or mastery. A correct prediction after starting playback, or a correct answer after requesting a hint, earns a pass. Independent success demonstrates a skill. Two distinct independently solved configurations earn mastery. Some repairs have only one valid configuration. A later failure flags practice without deleting a completed check. These are transparent practice signals, not certification.

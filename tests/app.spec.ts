@@ -145,3 +145,27 @@ test("production response headers and store failure fallback", async ({
   await page.getByText("Check answer").press("Enter");
   await expect(page.getByRole("status")).toContainText("Passed");
 });
+test("failed, guided and independent checks survive reload", async ({
+  page,
+}) => {
+  await page.goto("/#JS-001");
+  const check = async (value: string) => {
+    await page.getByPlaceholder("Your prediction").fill(value);
+    await page.getByText("Check answer").click();
+  };
+  await check("wrong");
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Needs practice");
+  await page.getByText("Finish", { exact: true }).click();
+  await check("ADCB");
+  await expect(page.locator("main > small")).not.toContainText("Demonstrated");
+  await page.getByText("Reset", { exact: true }).click();
+  await check("ADCB");
+  await expect(page.locator("main > small")).toContainText("Demonstrated");
+  await page.getByRole("combobox").selectOption("1");
+  await check("ADBC");
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Mastered");
+  await page.goto("/#Progress");
+  await expect(page.getByText(/Checks attempted 4/)).toBeVisible();
+});

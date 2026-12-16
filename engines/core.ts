@@ -26,8 +26,8 @@ export const schema = z.object({
     .array(z.enum(["Understand", "Experiment", "Break and Fix", "Build"]))
     .min(1),
   adapter: name,
-  views: z.array(name),
-  controls: z.array(control),
+  views: z.array(z.enum(["trace", "metrics"])).min(1),
+  controls: z.array(control).min(1),
   question: name,
   hints: z.array(name).min(1),
   solution: name,
@@ -47,6 +47,15 @@ export function validate(items: unknown[], adapters: Record<string, Adapter>) {
     const item = map.get(id);
     if (!item || !Object.hasOwn(adapters, item.adapter))
       throw Error("Missing definition or adapter " + id);
+    const bounds = adapters[item.adapter].limits;
+    if (
+      bounds &&
+      (bounds.length !== item.controls.length ||
+        item.controls.some((c, i) => c.max > bounds[i]))
+    )
+      throw Error("Control contract mismatch " + id);
+    if (item.related?.some((link) => !map.has(link)))
+      throw Error("Missing related concept " + id);
     item.requires.forEach((p) => visit(p, [...path, id]));
     done.add(id);
   }
@@ -110,15 +119,21 @@ export type Result = {
   code?: string;
   pass?: boolean;
 };
-export type Adapter = (values: number[]) => Result;
-export function execute(item: Lesson, values: number[], adapter: Adapter) {
-  if (
-    values.length !== item.controls.length ||
-    values.some(
-      (v, i) => !Number.isInteger(v) || v < 0 || v > item.controls[i].max,
+export type Adapter = ((values: number[]) => Result) & {
+  limits?: readonly number[];
+};
+export function validInputs(item: Lesson, values: unknown): values is number[] {
+  return (
+    Array.isArray(values) &&
+    values.length === item.controls.length &&
+    item.controls.every(
+      (c, i) =>
+        Number.isInteger(values[i]) && values[i] >= 0 && values[i] <= c.max,
     )
-  )
-    throw Error("Check control ranges");
+  );
+}
+export function execute(item: Lesson, values: number[], adapter: Adapter) {
+  if (!validInputs(item, values)) throw Error("Check control ranges");
   return adapter(values);
 }
 export function evaluate(result: Result, input: string) {

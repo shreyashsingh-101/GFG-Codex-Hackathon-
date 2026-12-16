@@ -7,13 +7,44 @@ import { systems } from "../engines/simulation";
 import { shop } from "../engines/shop";
 import { validate, type Adapter } from "../engines/core";
 import { loop } from "../engines/loop";
-export const adapters: Record<string, Adapter> = {
+const implementations = {
   loop,
   ...models,
   ...repairs,
   ...systems,
   ...shop,
 };
+// Match each positional input to its maximum safe value, independent of lesson presets.
+const limits: Record<keyof typeof implementations, number[]> = {
+  loop: [1],
+  closure: [10, 8, 8],
+  promises: [900, 900, 1, 1],
+  state: [8, 1],
+  effects: [1, 1, 6],
+  memo: [10, 1, 2000],
+  boundary: [1, 2],
+  render: [3, 500, 900],
+  cache: [24, 500, 1500, 1],
+  balance: [60, 8, 10, 1],
+  limit: [25, 20, 2, 1500],
+  stale: [2],
+  effectLoop: [2],
+  race: [3],
+  hydration: [2],
+  invalidation: [3],
+  overload: [6, 80, 1],
+  search: [20, 500, 800, 300, 1, 60],
+  catalogue: [500, 900, 900, 1, 1, 1, 1],
+  sale: [100, 8, 40, 80, 60, 100, 1],
+};
+export const adapters: Record<string, Adapter> = Object.fromEntries(
+  (Object.keys(implementations) as (keyof typeof implementations)[]).map(
+    (name) => [
+      name,
+      Object.assign(implementations[name], { limits: limits[name] }),
+    ],
+  ),
+);
 export const catalogue = validate(
   [
     define(

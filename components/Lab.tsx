@@ -10,18 +10,21 @@ import {
   Lightbulb,
   Check,
 } from "lucide-react";
-import { adapters } from "../content";
+import type { Activity } from "../engines/progress";
+import { catalogue, adapters } from "../content";
 import { type Lesson, evaluate, execute } from "../engines/core";
 export function Lab({
   item,
   initial,
   update,
   passed,
+  practice,
 }: {
   item: Lesson;
   initial?: number[];
-  update: (v: number[], pass: boolean) => void;
+  update: (v: number[], outcome?: Activity["outcome"]) => void;
   passed: boolean;
+  practice: string;
 }) {
   const defaults = item.controls.map((c) => c.start);
   const [values, set] = useState(initial ?? defaults),
@@ -52,14 +55,24 @@ export function Lab({
     say("");
     play(false);
     seek(-1);
-    update(v, false);
+    update(v);
   }
   return (
     <>
       <small>
         {item.id} / {item.difficulty} / {item.minutes} min{" "}
-        {passed ? " · Passed" : ""}
+        {passed ? " · Passed" : ""} {practice !== "Passed" && " · " + practice}
       </small>
+      <div className="flex flex-wrap gap-3 my-2">
+        <a className="link" href={"#" + item.domain}>
+          ← {item.domain}
+        </a>
+        {item.requires.map((id) => (
+          <a key={id} href={"#" + id} className="link">
+            Prerequisite · {catalogue.find((i) => i.id === id)?.title}
+          </a>
+        ))}
+      </div>
       <h1>{item.title}</h1>
       <p>{item.description}</p>
       <div className="split">
@@ -118,7 +131,14 @@ export function Lab({
               say(
                 ok ? "Passed. " + item.solution : "Try again. " + item.hints[0],
               );
-              if (ok) update(values, true);
+              update(
+                values,
+                !ok
+                  ? "retry"
+                  : hints > 0 || (result.pass === undefined && step >= 0)
+                    ? "guided"
+                    : "independent",
+              );
             }}
           >
             <label>

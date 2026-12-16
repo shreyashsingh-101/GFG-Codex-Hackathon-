@@ -1,18 +1,44 @@
 import { trace, type Adapter, type Metrics } from "./core";
 export function clock(seed = 42) {
-  let serial = 0;
-  const events: { time: number; order: number; fn: () => void }[] = [];
+  let now = 0,
+    scheduled = 0,
+    state = seed;
+  const events: { time: number; fn: () => void }[] = [];
+  function step() {
+    const event = events.shift();
+    if (!event) return false;
+    now = event.time;
+    event.fn();
+    return true;
+  }
   return {
+    get now() {
+      return now;
+    },
+    get pending() {
+      return events.length;
+    },
     random() {
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      return seed / 2 ** 32;
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 2 ** 32;
     },
     at(time: number, fn: () => void) {
-      events.push({ time, order: serial++, fn });
+      if (!Number.isFinite(time) || time < now)
+        throw Error("Invalid schedule time");
+      if (scheduled >= 1000) throw Error("Run budget exceeded");
+      scheduled++;
+      // Insert after all equal timestamps, including when scheduled by a callback.
+      const index = events.findLastIndex((e) => e.time <= time) + 1;
+      events.splice(index, 0, { time, fn });
     },
+    step,
     run() {
-      events.sort((a, b) => a.time - b.time || a.order - b.order);
-      for (const e of events) e.fn();
+      while (events.length) step();
+    },
+    reset() {
+      events.length = 0;
+      scheduled = now = 0;
+      state = seed;
     },
   };
 }

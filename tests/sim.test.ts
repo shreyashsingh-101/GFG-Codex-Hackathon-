@@ -57,3 +57,31 @@ it("accepts independent repairs and rejects shortcuts", () => {
   expect(repairs.effectLoop([2]).pass).toBe(false);
   expect(repairs.hydration([2]).pass).toBe(false);
 });
+import { clock } from "../engines/simulation";
+it("orders follow-up events, keeps ties stable and drains only once", () => {
+  const sim = clock(),
+    seen: number[] = [];
+  sim.at(2, () => {
+    seen.push(2);
+    sim.at(3, () => seen.push(3));
+  });
+  sim.at(4, () => seen.push(4));
+  sim.at(2, () => seen.push(2.5));
+  sim.run();
+  sim.run();
+  expect(seen).toEqual([2, 2.5, 3, 4]);
+  expect(() => sim.at(1, () => {})).toThrow();
+});
+it("supports bounded stepping and seed reset", () => {
+  const sim = clock(9),
+    first = sim.random();
+  expect(sim.step()).toBe(false);
+  sim.at(50, () => {});
+  sim.step();
+  expect(sim.now).toBe(50);
+  for (let i = 0; i < 999; i++) sim.at(60, () => {});
+  expect(() => sim.at(60, () => {})).toThrow();
+  sim.reset();
+  expect(sim.pending).toBe(0);
+  expect(sim.random()).toBe(first);
+});

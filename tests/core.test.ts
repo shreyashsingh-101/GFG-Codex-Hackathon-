@@ -31,3 +31,18 @@ it("rejects ambiguous numeric predictions and non-finite times", () => {
   expect(evaluate({ rows: [], metrics: {}, answer: "12" }, "1,2")).toBe(false);
   expect(() => trace("bad").add(NaN, "bad", "bad")).toThrow();
 });
+it("rejects sparse inputs, unbound controls and dangling concept links", () => {
+  expect(() => execute(first, Array(1), adapters.loop)).toThrow();
+  expect(() => validate([{ ...first, controls: [] }], adapters)).toThrow();
+  expect(() =>
+    validate([{ ...first, related: ["JS-900"] }], adapters),
+  ).toThrow();
+});
+it("rejects control schemas exceeding the declared execution budget", () => {
+  expect(() =>
+    validate(
+      [{ ...first, controls: [{ label: "Variant", start: 0, max: 2000 }] }],
+      adapters,
+    ),
+  ).toThrow(/contract/);
+});
