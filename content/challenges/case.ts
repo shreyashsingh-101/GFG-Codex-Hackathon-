@@ -1,4 +1,4 @@
-import { assess, trace, type Adapter } from "../../engines/core";
+import { assess, trace, type Lesson, type Adapter } from "../../engines/core";
 import { define, choice } from "../define";
 export const categories = [
   "JavaScript",
@@ -16,6 +16,7 @@ export function casesFor(
 ) {
   return function study<T>(
     number: number,
+    difficulty: Lesson["difficulty"],
     title: string,
     prerequisite: string,
     incident: string,
@@ -43,7 +44,7 @@ export function casesFor(
         adapter,
         [prerequisite],
         incident,
-        [choice("Implementation", ...labels)],
+        [{ ...choice("Implementation", ...labels), radio: true }],
         objective,
         [hint, mechanism],
         explanation,
@@ -51,11 +52,7 @@ export function casesFor(
       ),
       category,
       technology,
-      difficulty: [
-        7, 8, 9, 10, 11, 15, 17, 18, 22, 23, 25, 27, 28, 31, 32, 36, 40, 43, 49,
-      ].includes(number)
-        ? ("Starter" as const)
-        : ("Intermediate" as const),
+      difficulty,
     };
     const run: Adapter = ([index]) => {
       const { rows, add } = trace(id + "-" + index);

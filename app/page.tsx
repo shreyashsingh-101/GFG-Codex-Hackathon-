@@ -25,6 +25,7 @@ import {
 import { open, load, save } from "../components/store";
 import { empty, record, skill, type Activity } from "../engines/progress";
 import { Lab } from "../components/Lab";
+import { categories } from "../content/challenges/case";
 import { catalogue } from "../content";
 import { recommend } from "../engines/core";
 const nav = [
@@ -59,7 +60,12 @@ function subscribe(f: () => void) {
 }
 export default function Page() {
   const route = useSyncExternalStore(subscribe, hash, () => nav[0]),
-    page = route.startsWith("Knowledge map/") ? "Knowledge map" : route,
+    page = route.startsWith("Knowledge map/")
+      ? "Knowledge map"
+      : route.startsWith("Debugging/")
+        ? "Debugging"
+        : route,
+    category = categories.find((c) => route === "Debugging/" + c),
     item = byId(page);
   const [dark, theme] = useState(false),
     [menu, toggle] = useState(false),
@@ -113,6 +119,7 @@ export default function Page() {
   const home = page === nav[0],
     progress = page === "Progress",
     map = page === "Knowledge map";
+  const debugging = page === "Debugging";
   const list = (
     progress
       ? p.recent.map((id) => byId(id)!)
@@ -122,10 +129,12 @@ export default function Page() {
   ).filter(
     (i) =>
       progress ||
-      ((!level || level === i.difficulty) &&
-        (i.title + " " + i.domain + " " + i.id)
+      ((!category || i.category === category) &&
+        (!level || level === i.difficulty) &&
+        [i.title, i.domain, i.id, i.category, i.description, i.objective]
+          .join(" ")
           .toLowerCase()
-          .includes(query.toLowerCase())),
+          .includes(query.trim().toLowerCase())),
   );
   const ring = (
     <section>
@@ -337,7 +346,41 @@ export default function Page() {
             </>
           ) : (
             <>
-              <h1>{page}</h1>
+              <h1>{debugging ? "Debug challenges" : page}</h1>
+              {debugging && (
+                <>
+                  <p>
+                    Investigate an Orbit Shop incident. Reproduce the failure,
+                    compare approaches and check your repair.
+                  </p>
+                  <div
+                    className="tracks"
+                    role="group"
+                    aria-label="Challenge categories"
+                  >
+                    {["All", ...categories].map((c) => {
+                      const items = group("Debugging").filter(
+                        (i) => c === "All" || i.category === c,
+                      );
+                      return (
+                        <a
+                          key={c}
+                          href={c === "All" ? "#Debugging" : "#Debugging/" + c}
+                          aria-current={
+                            (category ?? "All") === c ? "page" : undefined
+                          }
+                        >
+                          {c}{" "}
+                          <span>
+                            {items.filter((i) => passed(i.id)).length}/
+                            {items.length} solved
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
               {progress ? (
                 <>
                   {ring}
@@ -373,7 +416,9 @@ export default function Page() {
                   <input
                     type="search"
                     aria-label="Search"
-                    placeholder="Search topics"
+                    placeholder={
+                      debugging ? "Search cases or IDs" : "Search topics"
+                    }
                     value={query}
                     onChange={(e) => search(e.target.value)}
                   />
@@ -396,7 +441,25 @@ export default function Page() {
                   · {next.title} →
                 </a>
               )}
-              {!list.length && <p>No matching activities.</p>}
+              {debugging && (
+                <p role="status">
+                  {list.length} {list.length === 1 ? "case" : "cases"}
+                  {category && " in " + category}
+                </p>
+              )}
+              {!list.length && (
+                <p>
+                  No matching activities.{" "}
+                  <button
+                    onClick={() => {
+                      search("");
+                      filter("");
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                </p>
+              )}
               {list.map((i, index) => (
                 <div key={i.id}>
                   {page === "Lessons" &&
@@ -406,13 +469,14 @@ export default function Page() {
                   <section className="mt-4" key={i.id}>
                     <a href={"#" + i.id}>
                       <small>
+                        {i.category && i.category + " · "}
                         {i.id} · {i.difficulty} · {i.minutes} min
                       </small>
                       <h2>
                         {passed(i.id) && <CircleCheck />} {i.title} →
                       </h2>
                     </a>
-                    <p>{i.objective}</p>
+                    <p>{debugging ? i.description : i.objective}</p>
                     <p>
                       {skill(p, i.id)}
                       {p.practice[i.id] &&

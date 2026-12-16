@@ -8,6 +8,7 @@ const next = casesFor(
 export const nextCases = [
   next<string[]>(
     25,
+    "Starter",
     "Shipping the whole product page",
     "NEXT-001",
     "The product route includes static copy and interactive leaves. Each listed module costs one size unit. Only Cart and Gallery need browser state. Assume independent leaves.",
@@ -34,6 +35,7 @@ export const nextCases = [
   ),
   next<number[]>(
     26,
+    "Intermediate",
     "The product waterfall",
     "NEXT-003",
     "Product and review reads can start together. Recommendations need the product result only. Inputs are [product, reviews, recommendations] in ms.",
@@ -61,6 +63,7 @@ export const nextCases = [
   ),
   next<number[]>(
     27,
+    "Starter",
     "A spinner hides the whole catalogue",
     "NEXT-003",
     "Price and social proof resolve independently. Delays are [price, reviews] in ms. Each widget may appear when ready.",
@@ -82,6 +85,7 @@ export const nextCases = [
   ),
   next<string>(
     28,
+    "Starter",
     "Missing repeated filters",
     "NEXT-002",
     "A shared catalogue URL can repeat the brand parameter. Brand names may contain spaces or ampersands.",
@@ -116,6 +120,7 @@ export const nextCases = [
   ),
   next<number[]>(
     29,
+    "Intermediate",
     "A static page that never refreshes",
     "NEXT-002",
     "An ISR page has a 60 s interval. Inputs are [age at request, refresh finished before next request]. Assume ages well outside the boundary, no errors and no concurrent rebuild.",
@@ -143,6 +148,7 @@ export const nextCases = [
   ),
   next<string[]>(
     30,
+    "Intermediate",
     "An invalid client prop",
     "NEXT-001",
     "A server parent passes props into an interactive card. This exercise covers plain values, Date, an ordinary closure and a class instance. No Server Functions.",
@@ -170,6 +176,7 @@ export const nextCases = [
   ),
   next<string>(
     31,
+    "Starter",
     "Broken product path segments",
     "NEXT-001",
     "The shop links to products by a single dynamic slug. A literal question mark or hash must stay inside the path segment. Inputs are raw slugs.",
@@ -197,6 +204,7 @@ export const nextCases = [
   ),
   next<string>(
     32,
+    "Starter",
     "A missing SKU returns a success page",
     "NEXT-002",
     "A route handler distinguishes an absent product from an upstream outage. A discontinued item with a record is still readable.",
@@ -224,6 +232,7 @@ export const nextCases = [
   ),
   next<string[]>(
     33,
+    "Intermediate",
     "Search results bleed across locales",
     "NEXT-002",
     "A server helper memoises product copy by a string key. Input is [SKU, locale] pairs in order, joined as SKU:locale in the fixture. Fields do not contain colons.",

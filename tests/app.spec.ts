@@ -402,3 +402,43 @@ test("dark mobile navigation opens and dismisses from keyboard", async ({
     (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
   ).toEqual([]);
 });
+test("filter case studies, deep link and restore a repair", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 810 });
+  await page.goto("/#Debugging");
+  await expect(page.getByRole("status")).toHaveText("50 cases");
+  await page.getByRole("link", { name: "System Design 0/10 solved" }).click();
+  await expect(page.getByRole("status")).toHaveText(
+    "10 cases in System Design",
+  );
+  await page.reload();
+  await expect(page.locator("main section")).toHaveCount(10);
+  await page.getByLabel("Search").fill("debug-050");
+  await expect(
+    page.getByText("No matching activities.", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await page.getByRole("link", { name: "JavaScript 0/10 solved" }).click();
+  await page.getByLabel("Difficulty").selectOption("Starter");
+  await page.getByLabel("Search").fill("free shipping");
+  await expect(page.getByRole("status")).toHaveText("1 case in JavaScript");
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+  await page.getByText("The disappearing zero →").click();
+  const starter = page.getByRole("radio").first();
+  await starter.focus();
+  await starter.press("ArrowDown");
+  await page.getByText("Check fix").click();
+  await expect(page.getByRole("status")).toContainText("Passed.");
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "fee ?? 9" })).toBeChecked();
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+  await page.getByText("← JavaScript challenges").click();
+  await expect(
+    page.getByRole("link", { name: "JavaScript 1/10 solved" }),
+  ).toHaveAttribute("aria-current", "page");
+});

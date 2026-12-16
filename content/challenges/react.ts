@@ -7,6 +7,7 @@ const react = casesFor(
 export const reactCases = [
   react<string[]>(
     17,
+    "Starter",
     "The note that moved to another row",
     "REACT-001",
     "A buyer adds a gift note to SKU B. The list is filtered and reordered without unmounting B if it remains. The old order was A, B, C.",
@@ -28,6 +29,7 @@ export const reactCases = [
   ),
   react<number[]>(
     18,
+    "Starter",
     "Lost adjustments in one click",
     "REACT-001",
     "One click applies a sequence of positive and negative loyalty adjustments. The balance starts at 10.",
@@ -52,9 +54,10 @@ export const reactCases = [
   ),
   react<number[]>(
     19,
+    "Intermediate",
     "A price chart that never refreshes",
     "REACT-001",
-    "A chart is memoised by its points array reference. Append one sample without mutating the parent array [2].",
+    "A chart is memoised by its points array reference. Append the new samples without mutating the parent array [2].",
     "Return [original length, new length, changed identity]. Each input contains the new samples.",
     [
       ["One point", [4], [1, 2, true]],
@@ -95,6 +98,7 @@ export const reactCases = [
   ),
   react<string[]>(
     20,
+    "Intermediate",
     "Chat panel reconnects on every render",
     "REACT-002",
     "A support widget receives a fresh options object every render. The list records the room ID at each commit. Assume production mode.",
@@ -116,6 +120,7 @@ export const reactCases = [
   ),
   react<number[]>(
     21,
+    "Intermediate",
     "The frozen order subtotal",
     "REACT-003",
     "A memoised selector uses quantity and unit price. It first ran at two units costing 10 each. Inputs are [next quantity, next price].",
@@ -140,6 +145,7 @@ export const reactCases = [
   ),
   react<string[]>(
     22,
+    "Starter",
     "A draft leaks across customers",
     "REACT-001",
     "A support agent starts with a draft for customer A. Switching customers must clear it, but ordinary rerenders must keep it. Input lists customer IDs over time, starting with A.",
@@ -161,6 +167,7 @@ export const reactCases = [
   ),
   react<number>(
     23,
+    "Starter",
     "The zero beside the basket",
     "REACT-001",
     "A cart badge uses count && badge. React renders numeric zero as text. A badge should appear only for positive quantities.",
@@ -182,6 +189,7 @@ export const reactCases = [
   ),
   react<number[]>(
     24,
+    "Intermediate",
     "Typing stalls on every parent update",
     "REACT-003",
     "A memoised child receives only a callback that reads the current product ID. IDs are listed once per parent render. Assume successful memo bailouts.",

@@ -10,6 +10,7 @@ const system = casesFor(
 export const systemsCases = [
   system<number[]>(
     34,
+    "Intermediate",
     "Stampede after expiry",
     "SYS-001",
     "A popular landing page expires. Reads within 100 ms of the first miss share an in-flight load. The item stays fresh for 100 ms after completion. Arrivals are ordered ms.",
@@ -43,6 +44,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     35,
+    "Intermediate",
     "Minute-edge traffic spike",
     "SYS-003",
     "A supplier permits at most three admissions during the trailing second. Input gives arrival times in ms. A request exactly 1000 ms old no longer counts.",
@@ -70,6 +72,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     36,
+    "Starter",
     "The database connection ceiling",
     "SYS-002",
     "A worker uses one DB connection per concurrent job. Input is [workers, pool size per worker, database connection limit, connections reserved for admin].",
@@ -94,6 +97,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     37,
+    "Intermediate",
     "The retry storm",
     "SYS-003",
     "A payment gateway asks clients to wait at least Retry-After ms. Local policy doubles an initial 100 ms wait per retry up to 800 ms. Ignore jitter for this calculation. Input is [zero-based retry index, Retry-After].",
@@ -122,6 +126,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     38,
+    "Intermediate",
     "Queue overflow after lunch",
     "SYS-002",
     "At each tick the export queue receives a batch, rejects arrivals above five total slots, then drains two jobs. It starts empty.",
@@ -143,6 +148,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     39,
+    "Intermediate",
     "A misleading latency dashboard",
     "SYS-002",
     "The SLO dashboard hides slow requests by showing the average. Input contains completed latencies in ms. The contract uses nearest-rank p95.",
@@ -166,6 +172,7 @@ export const systemsCases = [
   ),
   system<number[]>(
     40,
+    "Starter",
     "Capacity during a zone outage",
     "SYS-002",
     "Two zones must tolerate either one going offline. Input lists per-node capacities [zone A node 1, A node 2, zone B node 1, B node 2] in requests per second.",
@@ -193,6 +200,7 @@ export const systemsCases = [
   ),
   system<string[]>(
     41,
+    "Intermediate",
     "A hot key falls out of cache",
     "SYS-001",
     "A two-entry cache begins empty. Every miss loads the key. The eviction policy should protect recently read products.",

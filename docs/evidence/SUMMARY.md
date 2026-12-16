@@ -259,3 +259,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:16:26.596Z · Build / C2 — Read installed Next guides and retained stable IDs
 
 - 2026-12-16T18:22:17.712Z · Test / C2 — All three verbose runs passed 50 repairs and the inventory assertion each. TypeScript and ESLint passed.
+
+- 2026-12-16T18:22:18.000Z · Build / C3 — Starting from three green logic runs
+
+- 2026-12-16T18:25:20.243Z · Review / C3 — 95 Vitest checks and 35 Playwright tests passed including 150 repair runs. Restored matching pnpm store home after a no-TTY install refusal. Inspected screenshots and moved control layout and difficulty into definitions. Repeated the three logic runs after review.

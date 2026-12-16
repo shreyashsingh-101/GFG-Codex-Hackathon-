@@ -6,9 +6,13 @@ export const control = z
     start: z.number().int().nonnegative(),
     max: z.number().int().positive().max(2000),
     options: z.array(name).optional(),
+    radio: z.boolean().optional(),
   })
   .refine(
-    (c) => c.start <= c.max && (!c.options || c.options.length === c.max + 1),
+    (c) =>
+      (!c.radio || !!c.options) &&
+      c.start <= c.max &&
+      (!c.options || c.options.length === c.max + 1),
   );
 export type Control = z.infer<typeof control>;
 export const schema = z.object({

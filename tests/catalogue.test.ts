@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { solutions } from "./solutions";
 import { catalogue, adapters } from "../content";
 import { execute, evaluate, recommend } from "../engines/core";
 const answers: Record<string, string | number[]> = {
@@ -25,7 +26,10 @@ const answers: Record<string, string | number[]> = {
   "EXP-003": [60, 3, 10, 30, 25, 80, 0],
 };
 it("matches exact release scope and unlocks the graph", () => {
-  expect(catalogue.slice(0, 21).map((x) => x.id)).toEqual(Object.keys(answers));
+  expect(catalogue.map((x) => x.id)).toEqual([
+    ...Object.keys(answers),
+    ...Object.keys(solutions).filter((id) => !Object.hasOwn(answers, id)),
+  ]);
   const done: string[] = [];
   for (const i of catalogue) {
     const item = recommend(catalogue, done)!;

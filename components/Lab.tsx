@@ -75,8 +75,11 @@ export function Lab({
         {passed ? " · Passed" : ""} {practice !== "Passed" && " · " + practice}
       </small>
       <div className="flex flex-wrap gap-3 my-2">
-        <a className="link" href={"#" + item.domain}>
-          ← {item.domain}
+        <a
+          className="link"
+          href={"#" + item.domain + (item.category ? "/" + item.category : "")}
+        >
+          ← {item.category ? item.category + " challenges" : item.domain}
         </a>
         {item.requires.map((id) => (
           <a key={id} href={"#" + id} className="link">
@@ -106,35 +109,53 @@ export function Lab({
               <RotateCcw /> Reset
             </button>
           </div>
-          {item.controls.map((c, i) => (
-            <label key={c.label}>
-              {c.label}
-              {c.options ? (
-                <select
-                  value={values[i]}
-                  onChange={(e) => change(values.with(i, +e.target.value))}
-                >
-                  {c.options.map((o, j) => (
-                    <option key={o} value={j}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <div className="range-control">
-                  <input
-                    aria-label={c.label}
-                    type="range"
-                    min={0}
-                    max={c.max}
+          {item.controls.map((c, i) =>
+            c.radio && c.options ? (
+              <fieldset className="variants" key={c.label}>
+                <legend>{c.label}</legend>
+                {c.options.map((label, index) => (
+                  <label key={label}>
+                    <input
+                      type="radio"
+                      name={c.label}
+                      value={index}
+                      checked={values[i] === index}
+                      onChange={() => change(values.with(i, index))}
+                    />
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
+            ) : (
+              <label key={c.label}>
+                {c.label}
+                {c.options ? (
+                  <select
                     value={values[i]}
                     onChange={(e) => change(values.with(i, +e.target.value))}
-                  />
-                  <b>{values[i]}</b>
-                </div>
-              )}
-            </label>
-          ))}
+                  >
+                    {c.options.map((o, j) => (
+                      <option key={o} value={j}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <div className="range-control">
+                    <input
+                      aria-label={c.label}
+                      type="range"
+                      min={0}
+                      max={c.max}
+                      value={values[i]}
+                      onChange={(e) => change(values.with(i, +e.target.value))}
+                    />
+                    <b>{values[i]}</b>
+                  </div>
+                )}
+              </label>
+            ),
+          )}
           {result.code && <pre>{result.code}</pre>}
           <form
             onSubmit={(e) => {

@@ -7,6 +7,7 @@ const js = casesFor(
 export const javascript = [
   js<number[]>(
     7,
+    "Starter",
     "The $100 bargain",
     "JS-001",
     "A price comparison widget lists a $100 item before a $20 item. The feed supplies integer prices.",
@@ -28,6 +29,7 @@ export const javascript = [
   ),
   js<number | null>(
     8,
+    "Starter",
     "The disappearing zero",
     "JS-002",
     "Free shipping is stored as zero. Missing quotes should use the fallback fee of 9.",
@@ -48,6 +50,7 @@ export const javascript = [
   ),
   js<string[]>(
     9,
+    "Starter",
     "Duplicate warehouse scans",
     "JS-002",
     "The scanner sends the same SKU several times. Pickers need the original route. SKU case matters.",
@@ -68,6 +71,7 @@ export const javascript = [
   ),
   js<string>(
     10,
+    "Starter",
     "Quantity with a suffix",
     "JS-001",
     "An importer accepts strings like 12boxes as valid quantities. Nonempty input must consist of decimal digits only.",
@@ -92,6 +96,7 @@ export const javascript = [
   ),
   js<number[]>(
     11,
+    "Starter",
     "All buttons open the last item",
     "JS-002",
     "A grid stores click handlers in a loop. Clicking the first card opens the final SKU.",
@@ -126,6 +131,7 @@ export const javascript = [
   ),
   js<number[]>(
     12,
+    "Intermediate",
     "Parallel delivery estimates",
     "JS-003",
     "Independent carrier requests resolve in unpredictable order. The UI associates the returned array with carriers by position. Each input is a delay in ms.",
@@ -152,6 +158,7 @@ export const javascript = [
   ),
   js<(string | null)[]>(
     13,
+    "Intermediate",
     "Partial recommendations",
     "JS-003",
     "One failed recommendation source blanks the whole rail. Null denotes a rejection and an empty string is a valid card label.",
@@ -175,6 +182,7 @@ export const javascript = [
   ),
   js<number[]>(
     14,
+    "Intermediate",
     "The cart total is off by a cent",
     "JS-001",
     "The checkout sums decimal line prices with two fractional digits. Some totals truncate to one cent less.",
@@ -205,6 +213,7 @@ export const javascript = [
   ),
   js<number[]>(
     15,
+    "Starter",
     "Editing a saved quote",
     "JS-002",
     "A draft cart shares nested objects with a signed quote. Editing the quantity also changes the original. Inputs are original and replacement quantities.",
@@ -240,6 +249,7 @@ export const javascript = [
   ),
   js<number[]>(
     16,
+    "Intermediate",
     "A noisy autosave timer",
     "JS-001",
     "A trailing autosave waits 200 ms after edits. Input lists edit times in ms. A due timer fires before an edit at the same instant.",

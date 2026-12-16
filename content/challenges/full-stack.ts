@@ -5,6 +5,7 @@ const full = casesFor("Full-Stack", "Orbit Shop model", patterns);
 export const fullStack = [
   full<string[]>(
     42,
+    "Intermediate",
     "The double checkout",
     "SYS-003",
     "The browser retries after losing the checkout response. Each entry is buyer:operation. A buyer may deliberately place multiple orders. Operation IDs are unique only within a buyer.",
@@ -29,6 +30,7 @@ export const fullStack = [
   ),
   full<number[]>(
     43,
+    "Starter",
     "The optimistic cart rolls back too far",
     "REACT-001",
     "The browser starts at quantity 2 and optimistically adds one for every click. Responses are listed in arrival order. One means committed and zero means rejected.",
@@ -56,6 +58,7 @@ export const fullStack = [
   ),
   full<number[]>(
     44,
+    "Intermediate",
     "Live stock moves backwards",
     "JS-003",
     "A reconnect delivers older events after a fresh snapshot. Input lists [revision, units] pairs flattened in arrival order. The screen starts at revision 1 with 8 units.",
@@ -91,6 +94,7 @@ export const fullStack = [
   ),
   full<number[]>(
     45,
+    "Intermediate",
     "The last unit sells twice",
     "SYS-002",
     "Every buyer saw stock at page load. Requests reach the reservation service together. Input is [available units, concurrent buyers].",
@@ -125,6 +129,7 @@ export const fullStack = [
   ),
   full<number[]>(
     46,
+    "Intermediate",
     "Catalogue pagination repeats a product",
     "NEXT-002",
     "IDs descend by creation order. Page one ended at ID 8 after three items. While scrolling, newer entries may arrive or disappear. Input is the current sorted ID list.",
@@ -149,6 +154,7 @@ export const fullStack = [
   ),
   full<number[]>(
     47,
+    "Intermediate",
     "The N plus one product grid",
     "NEXT-001",
     "The API loads all product cards in one query. A second table stores vendors. Input is the vendor ID for each card. One vendor query can batch at most three distinct IDs.",
@@ -173,6 +179,7 @@ export const fullStack = [
   ),
   full<number[]>(
     48,
+    "Intermediate",
     "The wrong cart version wins",
     "REACT-001",
     "Two browser tabs edit a cart. Input gives the expected revision on each submitted write. The server starts at revision 1 and increments after each accepted write.",
@@ -207,6 +214,7 @@ export const fullStack = [
   ),
   full<{ name?: string; phone?: string | null }>(
     49,
+    "Starter",
     "Clearing a phone number fails",
     "REACT-001",
     "The profile form submits a partial update. Missing fields should keep their current values. A null phone explicitly clears it. Current name is Ari and phone is 555.",
@@ -237,6 +245,7 @@ export const fullStack = [
   ),
   full<string[]>(
     50,
+    "Intermediate",
     "A cancelled order ships",
     "SYS-001",
     "Order events can repeat or arrive after cancellation. Start at created. Payment moves created to paid. Only paid orders ship. Cancel is allowed before shipping and both shipped and cancelled are terminal.",
