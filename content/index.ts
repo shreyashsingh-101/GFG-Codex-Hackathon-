@@ -1,3 +1,4 @@
+import { originals, studies } from "./challenges";
 import { define, choice } from "./define";
 import { foundations } from "./foundations";
 import { missions } from "./missions";
@@ -45,6 +46,7 @@ export const adapters: Record<string, Adapter> = Object.fromEntries(
     ],
   ),
 );
+for (const { item, run } of studies) adapters[item.adapter] = run;
 export const catalogue = validate(
   [
     define(
@@ -63,7 +65,8 @@ export const catalogue = validate(
       "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
     ),
     ...foundations,
-    ...missions,
+    ...missions.map((m) => ({ ...m, category: originals[m.id] })),
+    ...studies.map((s) => s.item),
   ],
   adapters,
 );

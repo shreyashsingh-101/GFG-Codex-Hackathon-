@@ -16,6 +16,7 @@ export const schema = z.object({
   id: name.regex(/^[A-Z]+-\d{3}$/),
   title: name,
   domain: name,
+  category: name.optional(),
   topic: name,
   difficulty: z.enum(["Starter", "Intermediate"]),
   minutes: z.number().positive(),

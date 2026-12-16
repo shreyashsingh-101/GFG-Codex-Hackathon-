@@ -98,7 +98,7 @@ test("independent tabs preserve both achievements", async ({
   }
   await page.goto("/");
   await page.reload();
-  await expect(page.getByText("2 of 21")).toBeVisible();
+  await expect(page.getByText(`2 of ${catalogue.length}`)).toBeVisible();
 });
 import { catalogue } from "../content";
 test("all lessons render and replay on a narrow screen", async ({ page }) => {

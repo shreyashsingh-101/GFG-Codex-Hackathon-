@@ -251,3 +251,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:47:29.105Z · Test / R6 — ESLint no-undef on URL in evidence validator after dependency install, audit and summary check. Imported URL explicitly from node:url.
 
 - 2026-12-16T17:49:18.376Z · Ship / R6 — Clean archive 339d3b1 passed frozen install, audit, peers, formatting, type checks, lint, evidence, 44 Vitest cases, production build and 19 Playwright journeys. Only documentation and evidence packaging remains. No external publication.
+
+- 2026-12-16T18:13:08.986Z · Plan / C1 — Participant explicitly authorises expansion and push. Clean base ca3cbd0. Origin main 44827ff.
+
+- 2026-12-16T18:16:26.432Z · Test / C1 — A missing closing brace was corrected after initial type check. 16 then 24 challenge cases passed during expansion. 68 total Vitest tests passed including the original inventory.
