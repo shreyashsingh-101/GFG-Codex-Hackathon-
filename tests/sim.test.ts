@@ -1,0 +1,59 @@
+import { expect, it } from "vitest";
+import { sale, shop } from "../engines/shop";
+import { systems, limit } from "../engines/simulation";
+import { repairs } from "../engines/debug";
+it("replays a seeded workload and shrinks network fanout", () => {
+  const v = [12, 100, 200, 50, 1, 5],
+    a = shop.search(v);
+  expect(a).toEqual(shop.search(v));
+  expect(a.metrics).toMatchObject({
+    Requests: 12,
+    Queries: 1,
+    "Direct requests": 60,
+    "Direct queries": 5,
+  });
+  expect(shop.search([0, 0, 0, 0, 0, 0]).pass).toBe(false);
+  expect(shop.search(v.with(5, 0)).metrics.Rejected).toBe(12);
+});
+it("bounds sales and accounts for every request", () => {
+  for (const n of [0, 1, 20, 60])
+    for (const stock of [0, 1, 12, 60])
+      for (const db of [0, 5, 20]) {
+        const m = sale([n, 2, 10, db, stock, 40, 0], () => {});
+        expect(m.Sold).toBe(Math.min(n, stock, db ? 40 : 0));
+        expect(m.Sold + m.Rejected + m["Sold out"]).toBe(n);
+      }
+  expect(shop.sale([20, 2, 10, 10, 2, 20, 1]).metrics.Oversold).toBe(8);
+});
+it("expires exactly at TTL, invalidates on update and distributes round robin", () => {
+  expect(systems.cache([5, 50, 100, 0]).metrics).toMatchObject({
+    Hits: 2,
+    Stale: 1,
+  });
+  expect(systems.cache([5, 50, 100, 1]).metrics.Stale).toBe(0);
+  expect(systems.balance([7, 3, 1, 1]).metrics).toMatchObject({
+    Distribution: "2 / 2",
+    rejected: 3,
+    queued: 2,
+  });
+});
+it("checks window edge and continuous refill", () => {
+  expect(systems.limit([5, 5, 0, 100]).metrics).toMatchObject({
+    Fixed: 10,
+    Sliding: 5,
+    Bucket: 5,
+  });
+  for (const mode of [0, 1, 2]) {
+    const f = limit(mode, 1);
+    expect([f(0), f(999), f(1000)]).toEqual([true, false, true]);
+  }
+});
+it("accepts independent repairs and rejects shortcuts", () => {
+  for (const a of [repairs.stale, repairs.race, repairs.invalidation]) {
+    expect(a([2]).pass).toBe(true);
+  }
+  expect(repairs.race([3]).pass).toBe(false);
+  expect(repairs.invalidation([3]).pass).toBe(false);
+  expect(repairs.effectLoop([2]).pass).toBe(false);
+  expect(repairs.hydration([2]).pass).toBe(false);
+});
