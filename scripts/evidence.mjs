@@ -1,3 +1,4 @@
+import { URL } from "node:url";
 import { readFileSync, writeFileSync } from "node:fs";
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";

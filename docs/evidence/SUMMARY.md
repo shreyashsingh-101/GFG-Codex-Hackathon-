@@ -219,3 +219,5 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:46:07.384Z · Plan / R6 — Start from tested 21 activities and run all browser checks and offline documentation validation
 
 - 2026-12-16T17:46:57.485Z · Automate / R6 — Added pnpm release:verify, internal link checks and installed-license inventory. Added browser checks for worker timeout and dark theme keyboard navigation.
+
+- 2026-12-16T17:47:29.105Z · Test / R6 — ESLint no-undef on URL in evidence validator after dependency install, audit and summary check. Imported URL explicitly from node:url.
