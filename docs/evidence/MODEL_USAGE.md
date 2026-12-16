@@ -10,7 +10,7 @@ The environment describes Codex as based on GPT-6. Exact serving build and actua
 | M6 Review and Test             | GPT-6 / unknown                   | High for data loss, security and grading                                       | Chromium, axe, screenshot inspection, lint, audit and regression tests.                                  | 2cfadf4, eeebe76, 0c85296             |
 | M6 Document, Ship and Automate | GPT-6 / unknown                   | Low for formatting, medium for packaging, high for final evidence verification | Local Git archives, production build, CI authoring and Markdown generation.                              | docs/RELEASE.md and SESSION_LOG.jsonl |
 
-No external agents, GitHub review, deployment integration, paid APIs, usage statistics or remote workflow outcomes claimed.
+The initial local iterations used no external agents, GitHub review, deployment integration or paid APIs. Usage statistics were unavailable.
 
 The cloud-02 continuation used the same disclosed model family and unknown effort. High effort would suit the scheduler, safe worker protocol, clock separation and independently derived tests. Medium effort would suit the graph and setup guides. Terminal commands, local Git, multi-file editing, headless Chromium, screenshot inspection and framework package documentation supported these decisions. See the second pass in LIFECYCLE_MATRIX.md and VERIFICATION.md. No model or effort change claimed.
 

@@ -112,7 +112,7 @@ The environment describes Codex as based on GPT-6. Exact serving build and actua
 | M6 Review and Test             | GPT-6 / unknown                   | High for data loss, security and grading                                       | Chromium, axe, screenshot inspection, lint, audit and regression tests.                                  | 2cfadf4, eeebe76, 0c85296             |
 | M6 Document, Ship and Automate | GPT-6 / unknown                   | Low for formatting, medium for packaging, high for final evidence verification | Local Git archives, production build, CI authoring and Markdown generation.                              | docs/RELEASE.md and SESSION_LOG.jsonl |
 
-No external agents, GitHub review, deployment integration, paid APIs, usage statistics or remote workflow outcomes claimed.
+The initial local iterations used no external agents, GitHub review, deployment integration or paid APIs. Usage statistics were unavailable.
 
 The cloud-02 continuation used the same disclosed model family and unknown effort. High effort would suit the scheduler, safe worker protocol, clock separation and independently derived tests. Medium effort would suit the graph and setup guides. Terminal commands, local Git, multi-file editing, headless Chromium, screenshot inspection and framework package documentation supported these decisions. See the second pass in LIFECYCLE_MATRIX.md and VERIFICATION.md. No model or effort change claimed.
 
@@ -162,8 +162,16 @@ After the startup fix in 2908ad8, the production build and all seven browser jou
 - Scope review. Five labs, ten cases each. Kept all six original IDs. New fixtures check concrete behaviour on synthetic data. The test key is separate from the evaluator. A self-review moved difficulty and control presentation into the definitions and clarified the multi-sample React state exercise. The cases model engineering decisions. Independent educational review remains open.
 - Setup. The first local pnpm run reported ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY. The resumed session used a different home from the installed package store. Restoring the matching store home and running a frozen offline install succeeded. New machines should start with the committed lockfile and a fresh install.
 - Tests. Repeated the focused suite in three independent invocations after review. Each passed all 51 tests. The production UI suite passed before review and on the revised archive. [Per-case verification](CHALLENGE_VERIFICATION.md) records the 150 browser checks from that archive, with a separate 360 px replay test. The keyboard filter and restored repair test also ran axe on the listing and radio choices. Inspected [the library](cases.png) and [a failed checkout](repair.png). No third-party accessibility certification is implied.
-- Release. `pnpm release:verify` on a935089 passed a fresh source export using the shared dependency store. The audit returned no known vulnerabilities. Formatting, ESLint, strict TypeScript, all 95 Vitest tests, production build and all 35 Chromium tests passed. Engine coverage was 450/451 lines and 394/402 branches. This scope excludes UI and content definitions. See [selected output](artifacts/a935089.txt). The documentation checkpoint updates the handoff, evidence summary and its validator.
+- Release. `pnpm release:verify` on a935089 passed a fresh source export using the shared dependency store. The audit returned no known vulnerabilities. Formatting, ESLint, strict TypeScript, all 95 Vitest tests, production build and all 35 Chromium tests passed. Engine coverage was 450/451 lines and 396/404 branches. This scope excludes UI and content definitions. See [selected output](artifacts/a935089.txt). The 7d21229 documentation checkpoint updates the handoff, evidence summary and its validator.
 - Security self-review. Bounded pure implementations, cloned inputs and React text rendering keep the new cases free of learner source execution. A targeted history scan for common credential patterns returned no matching files. Repository visibility was private when checked. No permission to change visibility, deploy or submit was inferred.
+
+### GitHub pickup
+
+The participant authorised the push. The initial fast-forward moved main from 44827ff to 7d21229. Both Git and the GitHub commits API returned the same SHA. A separate HTTPS clone of main passed the ancestry check for a935089, evidence validation, a frozen offline installation using the same computer's package store and all 51 focused tests. The archive coverage figures above reflect the final control schema. An earlier summary used the pre-review branch count, corrected against the captured report.
+
+### Hosted checks
+
+[First hosted run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49872225793) on 7d21229 passed frozen installation, code checks, evidence validation, production audit, build and Chromium installation. The E2E step exited 1. The proxy denied both runner and job log downloads. Check annotations contained no failing assertion. Added Playwright's GitHub reporter alongside list output to surface failures directly in the Checks API. Updated checkout, setup-node and pnpm setup after confirming Node 24 runtime declarations. The system Chromium used locally was 156. The Playwright-managed browser download was blocked locally by the network policy.
 
 # Challenge verification • 0.2.0
 
@@ -271,7 +279,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
 - Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
 - Automated accessibility checks sample Chromium screens. Full screen-reader, Safari, Firefox, touch-device and hosted streaming behaviour remain unverified. No independent penetration testing or external review. Production requires host-level abuse limits.
-- GitHub source transfer was requested. Confirm visibility and remote CI separately. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
+- Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
 
 # Participant checklist and judging map
 
@@ -374,3 +382,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:25:49.462Z · Document / C4 — Archive created from a935089. GitHub main is an ancestor and the dry run accepted a fast-forward.
 
 - 2026-12-16T18:28:07.565Z · Ship / C4 — Clean archive passed audit, 95 unit and integration tests, build and 35 Playwright tests. Verified 150 distinct case and viewport pairs against logs. GitHub visibility PRIVATE.
+
+- 2026-12-16T18:29:33.493Z · Ship / C4 — Git and GitHub confirmed main 7d21229. A fresh clone passed evidence validation, a frozen install from the shared store and 51 focused checks. Compared branch totals to the clean archive log and corrected the pre-review count.
+
+- 2026-12-16T18:32:36.158Z · Automate / C5 — Run 49872225793 passed through browser installation and failed in E2E. Both log downloads returned Forbidden and the job annotations contained only the exit code and Node 20 action warning. Verified Node 24 action metadata. The local Playwright CDN request was denied, so continued with system Chromium.

@@ -37,7 +37,7 @@ R1–R5 implemented and verified. See [lifecycle records](evidence/LIFECYCLE_MAT
 | C1  | P0       | R6      | Preserve six IDs, add bounded fixtures and first two tracks                                          | Done d97ebca                                                   |
 | C2  | P0       | C1      | Ten cases in each of five labs with independent answer expectations                                  | Done 50f3c86                                                   |
 | C3  | P0       | C2      | Filter, restore, test all 50 three times, inspect keyboard paths and layout                          | Done a935089, [matrix](evidence/CHALLENGE_VERIFICATION.md)     |
-| C4  | P0       | C3      | Rebuild cleanly, provide completed and remaining tasks and transfer source                           | [Handoff](../HANDOFF.md) and [current state](PROJECT_STATE.md) |
+| C4  | P0       | C3      | Rebuild cleanly, provide completed and remaining tasks and transfer source                           | Pushed 7d21229, fresh clone verified. [Handoff](../HANDOFF.md) |
 | C5  | P1       | C4      | Confirm remote workflow, screen-reader behaviour, cross-browser results and current external sources | Open, requires additional access                               |
 
 The participant explicitly approved this expansion and GitHub push. G1–G4 still apply to public delivery and submission. The original M4 describes the initial milestone.

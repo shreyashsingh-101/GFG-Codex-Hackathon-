@@ -10,6 +10,6 @@
 
 ## Next work
 
-C4 transfers the reviewed source to the participant's existing GitHub repository. GitHub reported PRIVATE. Keep visibility unchanged unless explicitly authorised. Check the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) for the exact pushed SHA. Local results do not establish a remote result.
+C4 transferred the reviewed source to GitHub main at 7d21229. A separate clone passed the evidence check, frozen offline install and 51 focused tests using the existing local package store. GitHub reported PRIVATE. Keep visibility unchanged unless explicitly authorised. Check the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) for the exact pushed SHA. Local results do not establish a remote result.
 
 G1 requires participant confirmation of the competition dates, rules and eligibility. Continue G2 and C5 on a connected machine by resolving primary sources and recording independent browser and accessibility results. See [backlog](BACKLOG.md) and [checklist](evidence/SUBMISSION.md). G3–G4 include release protections and public delivery decisions. No hosted app or competition submission has been made. Continue the session log using a new session ID, regenerate via `pnpm evidence` and preserve the tested checkpoint.
