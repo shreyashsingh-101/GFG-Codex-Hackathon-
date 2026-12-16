@@ -11,9 +11,9 @@
 ## Three-minute demo
 
 - 0:00–0:20. Ask how a keystroke can overload a database. Introduce Orbit Shop.
-- 0:20–0:50. Predict ADCB on the default event-loop example. Step to the empty stack and inspect the promise queue.
+- 0:20–0:50. Predict ADCB on the default event-loop example. Step to the empty stack and inspect the promise queue. Run the original statements in the worker to compare.
 - 0:50–1:15. Reproduce stale search results in DEBUG-003. Switch to the latest ID and check both schedules.
-- 1:15–2:10. Run EXP-001. Set debounce to 300 ms and coalesce. Compare 60 direct sends to 12 debounced at the same 12 users. Distinguish virtual queries from browser fetch calls by typing orbit below.
+- 1:15–2:10. Run EXP-001. Set debounce to 300 ms and coalesce. Compare 60 direct sends to 12 debounced at the same 12 users. Type orbit below. Apply the observed cadence, then jump between React, network and database events.
 - 2:10–2:35. Show content/missions.ts, trace contract and the stock conservation test.
 - 2:35–3:00. Show real test output, the multi-tab regression and the evidence matrix. Explain how a single decision propagates across layers.
 
@@ -22,6 +22,6 @@
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
-- [ ] Confirm third-party notices and source references, complete market checks and private reporting setup. Review evidence for privacy.
+- [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
 - [ ] Authorise and verify public repository, run hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.

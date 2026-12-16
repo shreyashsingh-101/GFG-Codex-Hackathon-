@@ -1,6 +1,8 @@
-# 0.1.0-alpha.1 • local runnable release
+# 0.1.0 • local runnable release
 
-First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The initial release candidate code checkpoint is 0c85296. Documentation and evidence follow it.
+First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. This release adds the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixes reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
+
+From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm release:verify`. It creates a uniquely named sibling folder, tests the ZIP, prints its SHA-256 digest and runs the full sequence inside the extracted tree. Provide an installed Playwright browser or set CHROMIUM to a compatible system executable. The script requires a writable parent. Downloaded ZIPs contain source, not Git metadata. For those, follow the manual instructions below.
 
 1. Install via `pnpm install --frozen-lockfile`. Check peers with `pnpm peers check` and advisories with `pnpm audit --audit-level high`.
 2. Run `pnpm check`, `pnpm build`, `pnpm exec playwright install --with-deps chromium` and `pnpm e2e`. A compatible system Chromium can be selected via CHROMIUM. Check recorded outcomes in docs/evidence.

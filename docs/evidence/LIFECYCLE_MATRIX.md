@@ -15,10 +15,11 @@
 
 A second review reopened build and test after the alpha. The participant asked to keep iterating through the remaining local scope. The following checkpoints extend the original matrix.
 
-| Commit  | Outcomes                                                                          |
-| ------- | --------------------------------------------------------------------------------- |
-| f9171be | Control contracts, nested scheduling, progress migration and independent evidence |
-| 2a2ba18 | Controlled schedule editor, worker and actual React observations                  |
-| 82d9f00 | Live server and client reads, static generation and incremental regeneration      |
-| da122a5 | Flash-sale policy fix, per-condition feedback and navigable graph                 |
-| 56f3b77 | Measured typing and correlated simulated paths                                    |
+| Commit              | Outcomes                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
+| f9171be             | Control contracts, nested scheduling, progress migration and independent evidence                       |
+| 2a2ba18             | Controlled schedule editor, worker and actual React observations                                        |
+| 82d9f00             | Live server and client reads, static generation and incremental regeneration                            |
+| da122a5             | Flash-sale policy fix, per-condition feedback and navigable graph                                       |
+| 56f3b77             | Measured typing and correlated simulated paths                                                          |
+| 6ac45bd and 339d3b1 | Archive automation, evidence link checking, dark-mode keyboard and timeout checks, explicit Node import |

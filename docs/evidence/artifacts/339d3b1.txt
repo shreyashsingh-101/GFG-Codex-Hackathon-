@@ -1,0 +1,44 @@
+$ bash scripts/verify-release.sh
+No peer dependency issues found
+No known vulnerabilities found
+$ node scripts/evidence.mjs --check
+$ prettier --check . && eslint . && tsc --noEmit && pnpm test
+All matched files use Prettier code style!
+$ vitest run --coverage
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+Statements   : 99.23% ( 520/524 )
+Branches     : 97.76% ( 393/402 )
+Functions    : 100% ( 103/103 )
+Lines        : 99.77% ( 450/451 )
+$ next build --webpack
+✓ Compiled successfully in 8.6s
+Route (app)            Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/catalogue
+├ ƒ /api/products
+├ ƒ /orbit
+├ ○ /orbit/revalidate          1m      1y
+└ ○ /orbit/static
+$ playwright test
+  ✓   1 tests/app.spec.ts:3:1 › prediction and persistence (2.4s)
+  ✓   2 tests/app.spec.ts:24:1 › dashboard, search design, real fetch and recovery (3.5s)
+  ✓   3 tests/app.spec.ts:54:1 › mobile repair, theme and map (903ms)
+  ✓   4 tests/app.spec.ts:74:1 › measured React commits and streamed server example (2.2s)
+  ✓   5 tests/app.spec.ts:86:1 › independent tabs preserve both achievements (3.9s)
+  ✓   6 tests/app.spec.ts:104:1 › all lessons render and replay on a narrow screen (8.2s)
+  ✓   7 tests/app.spec.ts:129:1 › production response headers and store failure fallback (762ms)
+  ✓   8 tests/app.spec.ts:148:1 › failed, guided and independent checks survive reload (1.4s)
+  ✓   9 tests/app.spec.ts:172:1 › worker executes allowlisted operations, rejects other text and restores valid draft (1.6s)
+  ✓  10 tests/app.spec.ts:199:1 › observes React batching, functional updates and actual cleanup order (796ms)
+  ✓  11 tests/app.spec.ts:220:1 › server flushes a Suspense fallback before inventory HTML, blocking mode waits (906ms)
+  ✓  12 tests/app.spec.ts:248:1 › catalogue controls reach live client reads, with retry and bounded inputs (2.0s)
+  ✓  13 tests/app.spec.ts:275:1 › static and revalidated route artifacts hydrate independently (1.1s)
+  ✓  14 tests/app.spec.ts:288:1 › labelled atomic strategy cannot oversell (1.0s)
+  ✓  15 tests/app.spec.ts:313:1 › traverse prerequisite graph and open a lesson with the keyboard (1.5s)
+  ✓  16 tests/app.spec.ts:329:1 › range values remain on one line (438ms)
+  ✓  17 tests/app.spec.ts:343:1 › apply real typing cadence and follow one input through all simulated layers (1.0s)
+  ✓  18 tests/app.spec.ts:368:1 › slow worker can be stopped and a later run succeeds (4.3s)
+  ✓  19 tests/app.spec.ts:388:1 › dark mobile navigation opens and dismisses from keyboard (2.0s)
+  19 passed (44.1s)

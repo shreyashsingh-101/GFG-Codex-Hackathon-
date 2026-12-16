@@ -1,6 +1,6 @@
-# Architecture at alpha 1
+# Architecture at 0.1.0
 
-The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, adjacency list, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
 
 ## Registration and checking
 
@@ -10,17 +10,25 @@ components/Lab.tsx validates controls and memoizes execution. Adapters are synch
 
 ## Orbit assumptions
 
-- The static schedule in engines/simulation.ts sorts by time then insertion order. Search uses an LCG seeded at 42 and a finite list of known key times. It analytically computes FIFO service completions. A query counts at enqueue. Coalescing shares pending results with no expiry during the run. Utilisation is service time divided by time from zero through last completion. The comparison changes only debounce. Equal key and timer times assume timer priority.
+- The event queue in engines/simulation.ts orders work by time then insertion order. Search uses an LCG seeded at 42 and a finite list of known key times. It analytically computes FIFO service completions. A query counts at enqueue. Coalescing shares pending results with no expiry during the run. Utilisation is service time divided by time from zero through last completion. The comparison changes only debounce. Equal key and timer times assume timer priority.
 - Catalogue offsets charge one round trip for the document and another for client data. Both independent reads share that allowance even in the sequential case. Warm reads cost zero. Compare with client serial under the same input. Bars are read durations at delivery-adjusted offsets. The real /orbit Server Component uses request search parameters, Suspense and an adjustable inventory wait plus a client cart. No simulated time is a browser performance score.
 - Sale uses one instant burst, one fixed-window admission decision per buyer, a global waiting line and round-robin assignments. Batch size is min(total server capacity, database capacity). Latency percentiles use nearest rank on admitted requests. Rejection is separate from sold out. Unsafe snapshots can oversell. Atomic successes cannot exceed stock. The single-node comparison holds everything else constant. Caching only applies to the read overload variant, never inventory reservations.
 - SYS models use integer ms, deterministic arrivals, one-key TTL, equal servers and explicit capacity limits. There are no retries, jitter beyond seeded typing starts, replication, GC or distributed clock effects.
 
 ## Persistence and trust
 
-IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No telemetry or learner script execution in application code. See SECURITY.md.
+IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
 
 ## Release 0.1.0 changes
 
 The simulation clock now inserts scheduled work in timestamp order after ties, consumes pending events exactly once and supports step, drain and seed reset with a 1,000-event budget. The registry declares safe tuple bounds for each adapter. The progress reducer records each attempt inside the IndexedDB transaction. It imports older passes without inferring attempts or mastery. A correct prediction after starting playback, or a correct answer after requesting a hint, earns a pass. Independent success demonstrates a skill. Two distinct independently solved configurations earn mastery. Some repairs have only one valid configuration. A later failure flags practice without deleting a completed check. These are transparent practice signals, not certification.
 
 The live /orbit example takes bounded product and inventory delays plus explicit client, parallel, progressive and warm flags. The model’s network allowance never enters measured time. The warm preset skips the artificial waits. Blocking server mode waits for both resources before returning the page. Separate Suspense boundaries stream resources as available. Client mode requests the allowlisted /api/catalogue route after hydration and uses AbortController for cleanup. /orbit/static is pre-rendered and /orbit/revalidate sets a 60-second regeneration interval. These demonstrations do not measure Web Vitals.
+
+## Runtime boundaries
+
+JS-001 tokenises one to eight supported statements into operations and literal labels. The same-origin worker receives operation names and returns bounded callback indices with monotonic offsets. The main thread validates the response and rejoins the labels locally. No script text is passed to the worker, compiled or transmitted. See SECURITY.md. REACT-001 and REACT-003 count actual commit effects alongside illustrative models. REACT-002 records real setup and disposal with fixed safe dependencies. Its missing-cleanup case stays illustrative.
+
+EXP-001 samples five consecutive forward input events for the word orbit. With permission from the learner's button click, the mean of four gaps is rounded to milliseconds and capped at 500. Only that scalar enters the simulator. The selected seed determines shopper arrival order. Each simulated input correlates to its network and cache or database stage using shopper and key indices. The graph shows dispatch through scheduling. Database completion is an analytic timestamp in the payload. Browser measurements are never plotted on this virtual axis.
+
+EXP-003 and DEBUG-006 share burst admission and FIFO batch timing. The first applies inventory writes. The second reports served reads without purchases. Named conditions are evaluated independently. The UI displays all failed conditions after each check. Reset clears replay and local attempt controls but retains earned checks.

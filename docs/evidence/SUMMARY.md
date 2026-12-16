@@ -14,9 +14,13 @@ Exactly twelve foundations (event loop, closures, promises, state, effects, memo
 
 Public positioning from prior knowledge, pending source checks. [Scrimba](https://scrimba.com) pairs instruction with interactive code, [Educative](https://www.educative.io) offers browser exercises, [react.gg](https://react.gg) and [Joy of React](https://www.joyofreact.com) focus on React practice, [CodeCrafters](https://codecrafters.io) uses implementation projects. Borrow the principle of active feedback. Our comparison question is whether the same input can be followed from a render through a queue to a sale. No exclusivity claim. Proxy denied these sites and the [challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) with 403. Check FrontendX, VisualizeJS, Code Executives, Under the Hood, SeeItFlow, Sysdojo, System Design Visualized and PRISM with confirmed URLs before drawing conclusions.
 
-# Architecture at alpha 1
+## Evaluating the initial release
 
-The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, adjacency list, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+Start at JS-001 and compare a prediction with browser callbacks. Correct an out-of-order result in DEBUG-003 under both schedules. Use the measured mean key interval in EXP-001 to explain a change in database traffic. Compare early and complete content in EXP-002. Confirm inventory invariants and tail latency in EXP-003. Validate progress with guided and independent checks across reloads. Verify the production build and source ZIP before sharing. Gate additional content on verified release outcomes and preparation for public use.
+
+# Architecture at 0.1.0
+
+The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
 
 ## Registration and checking
 
@@ -26,20 +30,28 @@ components/Lab.tsx validates controls and memoizes execution. Adapters are synch
 
 ## Orbit assumptions
 
-- The static schedule in engines/simulation.ts sorts by time then insertion order. Search uses an LCG seeded at 42 and a finite list of known key times. It analytically computes FIFO service completions. A query counts at enqueue. Coalescing shares pending results with no expiry during the run. Utilisation is service time divided by time from zero through last completion. The comparison changes only debounce. Equal key and timer times assume timer priority.
+- The event queue in engines/simulation.ts orders work by time then insertion order. Search uses an LCG seeded at 42 and a finite list of known key times. It analytically computes FIFO service completions. A query counts at enqueue. Coalescing shares pending results with no expiry during the run. Utilisation is service time divided by time from zero through last completion. The comparison changes only debounce. Equal key and timer times assume timer priority.
 - Catalogue offsets charge one round trip for the document and another for client data. Both independent reads share that allowance even in the sequential case. Warm reads cost zero. Compare with client serial under the same input. Bars are read durations at delivery-adjusted offsets. The real /orbit Server Component uses request search parameters, Suspense and an adjustable inventory wait plus a client cart. No simulated time is a browser performance score.
 - Sale uses one instant burst, one fixed-window admission decision per buyer, a global waiting line and round-robin assignments. Batch size is min(total server capacity, database capacity). Latency percentiles use nearest rank on admitted requests. Rejection is separate from sold out. Unsafe snapshots can oversell. Atomic successes cannot exceed stock. The single-node comparison holds everything else constant. Caching only applies to the read overload variant, never inventory reservations.
 - SYS models use integer ms, deterministic arrivals, one-key TTL, equal servers and explicit capacity limits. There are no retries, jitter beyond seeded typing starts, replication, GC or distributed clock effects.
 
 ## Persistence and trust
 
-IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No telemetry or learner script execution in application code. See SECURITY.md.
+IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
 
 ## Release 0.1.0 changes
 
 The simulation clock now inserts scheduled work in timestamp order after ties, consumes pending events exactly once and supports step, drain and seed reset with a 1,000-event budget. The registry declares safe tuple bounds for each adapter. The progress reducer records each attempt inside the IndexedDB transaction. It imports older passes without inferring attempts or mastery. A correct prediction after starting playback, or a correct answer after requesting a hint, earns a pass. Independent success demonstrates a skill. Two distinct independently solved configurations earn mastery. Some repairs have only one valid configuration. A later failure flags practice without deleting a completed check. These are transparent practice signals, not certification.
 
 The live /orbit example takes bounded product and inventory delays plus explicit client, parallel, progressive and warm flags. The model’s network allowance never enters measured time. The warm preset skips the artificial waits. Blocking server mode waits for both resources before returning the page. Separate Suspense boundaries stream resources as available. Client mode requests the allowlisted /api/catalogue route after hydration and uses AbortController for cleanup. /orbit/static is pre-rendered and /orbit/revalidate sets a 60-second regeneration interval. These demonstrations do not measure Web Vitals.
+
+## Runtime boundaries
+
+JS-001 tokenises one to eight supported statements into operations and literal labels. The same-origin worker receives operation names and returns bounded callback indices with monotonic offsets. The main thread validates the response and rejoins the labels locally. No script text is passed to the worker, compiled or transmitted. See SECURITY.md. REACT-001 and REACT-003 count actual commit effects alongside illustrative models. REACT-002 records real setup and disposal with fixed safe dependencies. Its missing-cleanup case stays illustrative.
+
+EXP-001 samples five consecutive forward input events for the word orbit. With permission from the learner's button click, the mean of four gaps is rounded to milliseconds and capped at 500. Only that scalar enters the simulator. The selected seed determines shopper arrival order. Each simulated input correlates to its network and cache or database stage using shopper and key indices. The graph shows dispatch through scheduling. Database completion is an analytic timestamp in the payload. Browser measurements are never plotted on this virtual axis.
+
+EXP-003 and DEBUG-006 share burst admission and FIFO batch timing. The first applies inventory writes. The second reports served reads without purchases. Named conditions are evaluated independently. The UI displays all failed conditions after each check. Reset clears replay and local attempt controls but retains earned checks.
 
 # Threat model and reporting
 
@@ -67,13 +79,14 @@ Protect browser-local progress, server resources and the integrity of displayed 
 
 A second review reopened build and test after the alpha. The participant asked to keep iterating through the remaining local scope. The following checkpoints extend the original matrix.
 
-| Commit  | Outcomes                                                                          |
-| ------- | --------------------------------------------------------------------------------- |
-| f9171be | Control contracts, nested scheduling, progress migration and independent evidence |
-| 2a2ba18 | Controlled schedule editor, worker and actual React observations                  |
-| 82d9f00 | Live server and client reads, static generation and incremental regeneration      |
-| da122a5 | Flash-sale policy fix, per-condition feedback and navigable graph                 |
-| 56f3b77 | Measured typing and correlated simulated paths                                    |
+| Commit              | Outcomes                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
+| f9171be             | Control contracts, nested scheduling, progress migration and independent evidence                       |
+| 2a2ba18             | Controlled schedule editor, worker and actual React observations                                        |
+| 82d9f00             | Live server and client reads, static generation and incremental regeneration                            |
+| da122a5             | Flash-sale policy fix, per-condition feedback and navigable graph                                       |
+| 56f3b77             | Measured typing and correlated simulated paths                                                          |
+| 6ac45bd and 339d3b1 | Archive automation, evidence link checking, dark-mode keyboard and timeout checks, explicit Node import |
 
 # Model and capability matrix
 
@@ -117,9 +130,24 @@ Coverage includes engines only. React, storage, API and routes use separate brow
 
 After the startup fix in 2908ad8, the production build and all seven browser journeys passed again in the extracted source with the updated config. The working checkout passed pnpm check and pnpm evidence --check. Selected, sanitised command output appears in docs/evidence/artifacts/0c85296.txt and docs/evidence/artifacts/2908ad8.txt.
 
-# 0.1.0-alpha.1 • local runnable release
+## 0.1.0 follow-up review • cloud-02
 
-First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The initial release candidate code checkpoint is 0c85296. Documentation and evidence follow it.
+- High, simulation correctness. A clock callback at t=2 scheduled t=3 behind t=4 and a second drain duplicated past work. The two new regressions initially failed in 33 tests, including the separate sparse-array input bug. The sorted queue now removes work as it executes, preserves ties and resets deterministically. Validate input positions and control budgets. The progress migration and reload checks passed.
+- High, educational correctness. The alpha mapped the visible Atomic label to batch snapshots. With 60 buyers, 30 slots and 25 items, the labelled test observed 30 sales where only 25 are possible with atomic writes. Corrected labels while preserving numeric contracts and setting the initial choice to the unsafe policy. The named unit test and the Chromium selection test now verify both outcomes. Overload read traffic also incorrectly used purchase language. Separated the shared throughput model from write semantics. Both new unit checks failed before repair.
+- Medium, measurement and testing. A correlation test assumed shopper zero would reach the cache first. The deterministic offsets order arrivals independently of shopper ID. Changed the test to verify every path in arrival order, including one database request, four coalesced reads and all callback and network offsets. The browser test applies the actual observed mean and traverses the same correlation.
+- Medium, execution safety. Reviewed fixed worker operations and separate CSP. Tested unsupported text, malformed replies, out-of-order timestamps, retry and local draft restoration. One browser assertion matched the Next route announcer alongside the correct editor error. Scoping to main preserved the intended check. The regular React update and effect fixtures check actual production commits and cleanup. The live server test reads chunks before the response completes. The client route test forces a failed fetch and verifies recovery. No claim of external testing or verification on a deployed host.
+- Medium, layout and navigation. Reviewed screenshots at desktop and narrow widths. Slider numbers broke between digits. Reserved a fixed inline area, kept values together and added a phone regression. Reviewed the updated graph and search screen. Keyboard and axe checks cover the map. See search.png and map.png.
+- Low, packaging. The first fresh run at 6ac45bd stopped on ESLint no-undef for URL after adding documentation checks. Imported URL from node:url. Production license metadata was inspected on Linux, including LGPL libvips and CC-BY caniuse-lite. Inventory documents metadata only. No installed vendor code is bundled in the source archive.
+
+### Verified clean archive at 339d3b1
+
+`CHROMIUM=/usr/bin/chromium pnpm release:verify` completed on Linux, Node 24.22.3 and pnpm 11.25.0. The fresh Git ZIP passed integrity testing, frozen installation with the shared store, peer and dependency checks, evidence validation, formatting, lint, type checking and production build. Six Vitest files passed all 44 tests. The engine-only coverage report shows 450/451 lines (99.77%) and 393/402 branches (97.76%). Playwright passed 19/19 journeys in 44.1 seconds, including timeout recovery and a dark-theme keyboard and axe check. No remote CI execution claimed. See the selected command output in docs/evidence/artifacts/339d3b1.txt. The documentation and screen captures accompanying the local release follow the tested code revision.
+
+# 0.1.0 • local runnable release
+
+First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. This release adds the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixes reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
+
+From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm release:verify`. It creates a uniquely named sibling folder, tests the ZIP, prints its SHA-256 digest and runs the full sequence inside the extracted tree. Provide an installed Playwright browser or set CHROMIUM to a compatible system executable. The script requires a writable parent. Downloaded ZIPs contain source, not Git metadata. For those, follow the manual instructions below.
 
 1. Install via `pnpm install --frozen-lockfile`. Check peers with `pnpm peers check` and advisories with `pnpm audit --audit-level high`.
 2. Run `pnpm check`, `pnpm build`, `pnpm exec playwright install --with-deps chromium` and `pnpm e2e`. A compatible system Chromium can be selected via CHROMIUM. Check recorded outcomes in docs/evidence.
@@ -132,9 +160,9 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 # Limitations and remaining review
 
 - The participant must verify the official dates, current rules, public repository status, licenses and permitted submission format. The outbound proxy denied direct challenge, competitor, MDN, React and Next documentation pages. The Next package includes official documentation locally. External link reachability, the comparative research and independent educational review remain incomplete.
-- These are bounded teaching exercises. Build means designing a working configuration under constraints. Debugging uses selectable implementations. No arbitrary JavaScript/React execution, code editor, remote judge or certification. Definitions use structured text. The controlled examples omit browser task-source selection, detailed scheduler behaviour and full distributed transaction semantics.
-- Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. Client data and streaming strategies outside /orbit are models.
-- Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A successful check is one demonstration. Seeing the answer before checking is possible. Other tabs see changes after reload.
+- These are bounded teaching exercises. Build covers designing configurations and editing short schedules in JS-001. The editor accepts four statement forms and saves only the latest valid draft. Debugging uses selectable implementations. No arbitrary JavaScript/React execution, remote judge or certification. Definitions use structured text. The controlled examples omit browser task-source selection, detailed scheduler behaviour and full distributed transaction semantics.
+- Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
+- Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
 - Automated accessibility checks sample Chromium screens. Full screen-reader, Safari, Firefox, touch-device and hosted streaming behaviour remain unverified. No independent penetration testing or external review. Production requires host-level abuse limits.
 - No external push, deployment, GitHub Actions run, PR, scheduled automation or submission performed. Do not expand until release and eligibility checks are complete.
 
@@ -151,9 +179,9 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 ## Three-minute demo
 
 - 0:00–0:20. Ask how a keystroke can overload a database. Introduce Orbit Shop.
-- 0:20–0:50. Predict ADCB on the default event-loop example. Step to the empty stack and inspect the promise queue.
+- 0:20–0:50. Predict ADCB on the default event-loop example. Step to the empty stack and inspect the promise queue. Run the original statements in the worker to compare.
 - 0:50–1:15. Reproduce stale search results in DEBUG-003. Switch to the latest ID and check both schedules.
-- 1:15–2:10. Run EXP-001. Set debounce to 300 ms and coalesce. Compare 60 direct sends to 12 debounced at the same 12 users. Distinguish virtual queries from browser fetch calls by typing orbit below.
+- 1:15–2:10. Run EXP-001. Set debounce to 300 ms and coalesce. Compare 60 direct sends to 12 debounced at the same 12 users. Type orbit below. Apply the observed cadence, then jump between React, network and database events.
 - 2:10–2:35. Show content/missions.ts, trace contract and the stock conservation test.
 - 2:35–3:00. Show real test output, the multi-tab regression and the evidence matrix. Explain how a single decision propagates across layers.
 
@@ -162,7 +190,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
-- [ ] Confirm third-party notices and source references, complete market checks and private reporting setup. Review evidence for privacy.
+- [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
 - [ ] Authorise and verify public repository, run hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.
 
@@ -221,3 +249,5 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T17:46:57.485Z · Automate / R6 — Added pnpm release:verify, internal link checks and installed-license inventory. Added browser checks for worker timeout and dark theme keyboard navigation.
 
 - 2026-12-16T17:47:29.105Z · Test / R6 — ESLint no-undef on URL in evidence validator after dependency install, audit and summary check. Imported URL explicitly from node:url.
+
+- 2026-12-16T17:49:18.376Z · Ship / R6 — Clean archive 339d3b1 passed frozen install, audit, peers, formatting, type checks, lint, evidence, 44 Vitest cases, production build and 19 Playwright journeys. Only documentation and evidence packaging remains. No external publication.
