@@ -1,0 +1,25 @@
+$ prettier --check . && eslint . && tsc --noEmit && pnpm test
+All matched files use Prettier code style!
+$ vitest run --coverage
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+Statements   : 99.23% ( 391/394 )
+Branches     : 97.14% ( 306/315 )
+Functions    : 100% ( 67/67 )
+Lines        : 100% ( 339/339 )
+$ next build --webpack
+✓ Compiled successfully in 7.9s
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/products
+└ ƒ /orbit
+$ playwright test
+  ✓  1 tests/app.spec.ts:3:1 › prediction and persistence (2.1s)
+  ✓  2 tests/app.spec.ts:24:1 › dashboard, search design, real fetch and recovery (3.4s)
+  ✓  3 tests/app.spec.ts:54:1 › mobile repair, theme and map (1.0s)
+  ✓  4 tests/app.spec.ts:74:1 › measured React commits and streamed server example (1.6s)
+  ✓  5 tests/app.spec.ts:86:1 › independent tabs preserve both achievements (2.5s)
+  ✓  6 tests/app.spec.ts:104:1 › all lessons render and replay on a narrow screen (7.8s)
+  ✓  7 tests/app.spec.ts:129:1 › production response headers and store failure fallback (502ms)
+  7 passed (22.8s)

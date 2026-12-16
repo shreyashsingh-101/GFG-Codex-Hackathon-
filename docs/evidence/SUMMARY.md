@@ -93,6 +93,7 @@ Coverage includes engines only. React, storage, API and routes use separate brow
 - Medium, accessibility. Clean eeebe76 run passed six of seven browser journeys. The new EXP-003 histogram failed axe scrollable-region-focusable. Added a named keyboard-focusable region. Kept the failing check and reran from clean sources. Automated scans cover home, JS-001, EXP-001, EXP-003, DEBUG-006 and REACT-003. Inspected a desktop dashboard screenshot. No comprehensive manual accessibility claim.
 - Medium, isolation. Memoised the real React demonstration so replay controls cannot increment its parent. Moved timing from React render to async inventory read after lint flagged purity. Failed search fetches expose retry and obsolete requests abort on cleanup. Tested malformed API prefixes, frame policy and blocked IndexedDB. SECURITY.md records remaining host risks.
 - Low, tooling. Configured explicit process import in the log script and direct ESLint plugins after peer warnings. Confirmed Next installation, serialization and streaming guidance in node_modules/next/dist/docs/app/getting-started. Browser tests check live commit effects, stock arrival and cart clicks. References outside the package were denied by proxy. No independent or external review.
+- Low, developer setup. The Next 16.5.2 development server added rule and upgrade blocks to the extracted AGENTS.md. A direct diff reproduced this. Set agentRules and experimental.agentUpgrade to false to keep instructions under version control. Repeated Next dev in the extracted source. The root and product endpoint returned 200 and cmp confirmed AGENTS.md was byte-identical. CI retains its separate dependency audit.
 
 # 0.1.0-alpha.1 • local runnable release
 
@@ -168,3 +169,5 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T16:56:39.693Z · Document / M6 — Clean archive 0c85296 passed frozen install, format, lint, type check, 31 logic tests, production build and 7 browser journeys. Wrote guides, security review and submission checklist.
 
 - 2026-12-16T16:57:11.422Z · Automate / M6 — pnpm evidence --check and pnpm check passed locally. CI has locked install, coverage, build, evidence freshness, audit and browser checks. No hosted run.
+
+- 2026-12-16T16:57:39.106Z · Review / M6 — Extracted 2f35703 ZIP verified against Git. Internal links and evidence checks passed. next dev returned 200 and product JSON but appended generated rule and upgrade blocks to AGENTS.md.
