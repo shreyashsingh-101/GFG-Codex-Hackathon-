@@ -37,7 +37,12 @@ export function SaleFlow({
       </div>
       <h3>Completion batches</h3>
       <p>Admitted requests by latency</p>
-      <div className="batches">
+      <div
+        className="batches"
+        role="region"
+        aria-label="Latency distribution"
+        tabIndex={0}
+      >
         {[...batches].map(([ms, count]) => (
           <div key={ms}>
             {ms} ms · {count}
