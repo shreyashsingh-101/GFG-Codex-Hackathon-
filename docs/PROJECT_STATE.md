@@ -1,6 +1,6 @@
 # Session handover • 2026-12-16
 
-M6 local alpha 0.1.0-alpha.1. Latest verified application commit 0c85296. The local work branch started at 44827ff. No external publication, hosted CI or submission. Documentation and evidence checkpoints follow the app. Inspect git status and git log before resuming.
+M6 local alpha 0.1.0-alpha.1. Latest verified configuration 2908ad8 after application checkpoint 0c85296. The local work branch started at 44827ff. No external publication, hosted CI or submission. Documentation and evidence checkpoints follow the app. Inspect git status and git log before resuming.
 
 Completed a fresh git archive installation on Node 24.22.3 / pnpm 11.25.0. Formatting, lint, tsc, 31 Vitest cases, production build and seven Playwright journeys passed. No outstanding failed local test. The new flow panel failed keyboard checks on eeebe76, now fixed. See evidence/VERIFICATION.md. Browser checks use CHROMIUM=/usr/bin/chromium here.
 

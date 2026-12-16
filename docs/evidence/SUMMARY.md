@@ -95,6 +95,8 @@ Coverage includes engines only. React, storage, API and routes use separate brow
 - Low, tooling. Configured explicit process import in the log script and direct ESLint plugins after peer warnings. Confirmed Next installation, serialization and streaming guidance in node_modules/next/dist/docs/app/getting-started. Browser tests check live commit effects, stock arrival and cart clicks. References outside the package were denied by proxy. No independent or external review.
 - Low, developer setup. The Next 16.5.2 development server added rule and upgrade blocks to the extracted AGENTS.md. A direct diff reproduced this. Set agentRules and experimental.agentUpgrade to false to keep instructions under version control. Repeated Next dev in the extracted source. The root and product endpoint returned 200 and cmp confirmed AGENTS.md was byte-identical. CI retains its separate dependency audit.
 
+After the startup fix in 2908ad8, the production build and all seven browser journeys passed again in the extracted source with the updated config. The working checkout passed pnpm check and pnpm evidence --check. Selected, sanitised command output appears in docs/evidence/artifacts/0c85296.txt and docs/evidence/artifacts/2908ad8.txt.
+
 # 0.1.0-alpha.1 • local runnable release
 
 First Orbit Shop workspace, 12 foundations, six debugging checks and three cross-layer designs. Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The initial release candidate code checkpoint is 0c85296. Documentation and evidence follow it.
@@ -171,3 +173,5 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T16:57:11.422Z · Automate / M6 — pnpm evidence --check and pnpm check passed locally. CI has locked install, coverage, build, evidence freshness, audit and browser checks. No hosted run.
 
 - 2026-12-16T16:57:39.106Z · Review / M6 — Extracted 2f35703 ZIP verified against Git. Internal links and evidence checks passed. next dev returned 200 and product JSON but appended generated rule and upgrade blocks to AGENTS.md.
+
+- 2026-12-16T16:58:48.802Z · Ship / M6 — Development server preserved instructions. Verified response, build, 7 browser tests, pnpm check and evidence freshness. No public release or submission.
