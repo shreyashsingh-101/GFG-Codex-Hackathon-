@@ -59,8 +59,8 @@ export const javascript = [
     ],
     [
       ["Copy array", (a) => a.slice()],
-      ["Sort unique values", (a) => [...new Set(a)].sort()],
       ["Iterate a Set in insertion order", (a) => [...new Set(a)]],
+      ["Sort unique values", (a) => [...new Set(a)].sort()],
     ],
     "Sorting alters the pick route.",
     "A Set records the first insertion of a value.",
@@ -80,11 +80,11 @@ export const javascript = [
     ],
     [
       ["parseInt(value, 10)", (v) => parseInt(v, 10)],
+      ["Convert directly with Number", (v) => Number(v)],
       [
         "Check the whole string before Number",
         (v) => (/^\d+$/.test(v) ? Number(v) : null),
       ],
-      ["Convert directly with Number", (v) => Number(v)],
     ],
     "Parsing a prefix can leave a suffix.",
     "Check both ends of the string and require at least one digit.",
@@ -114,11 +114,11 @@ export const javascript = [
             .map((fn) => fn());
         },
       ],
+      ["Capture the array position", (a) => a.map((_, i) => i)],
       [
         "Capture each iteration binding",
         (a) => a.map((id) => () => id).map((fn) => fn()),
       ],
-      ["Capture the array position", (a) => a.map((_, i) => i)],
     ],
     "When is the variable actually read?",
     "A parameter binding is created for each map invocation.",
@@ -252,15 +252,15 @@ export const javascript = [
     [
       ["Schedule every edit", (a) => a.map((t) => t + 200)],
       [
-        "Keep only the last save of the session",
-        (a) => a.slice(-1).map((t) => t + 200),
-      ],
-      [
         "Replace only a pending timer",
         (a) =>
           a
             .filter((t, i) => i === a.length - 1 || a[i + 1] - t >= 200)
             .map((t) => t + 200),
+      ],
+      [
+        "Keep only the last save of the session",
+        (a) => a.slice(-1).map((t) => t + 200),
       ],
     ],
     "An idle gap can finish a save before the next edit.",

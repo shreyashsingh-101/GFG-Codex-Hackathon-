@@ -51,8 +51,11 @@ export function casesFor(
       ),
       category,
       technology,
-      difficulty:
-        number % 3 === 1 ? ("Starter" as const) : ("Intermediate" as const),
+      difficulty: [
+        7, 8, 9, 10, 11, 15, 17, 18, 22, 23, 25, 27, 28, 31, 32, 36, 40, 43, 49,
+      ].includes(number)
+        ? ("Starter" as const)
+        : ("Intermediate" as const),
     };
     const run: Adapter = ([index]) => {
       const { rows, add } = trace(id + "-" + index);
@@ -80,7 +83,7 @@ export function casesFor(
           Cases: examples.length,
         },
         answer: "",
-        code: method,
+        code: "Selected policy · " + method,
         ...assess(checks),
       };
     };

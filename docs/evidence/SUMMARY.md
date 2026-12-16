@@ -255,3 +255,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:13:08.986Z · Plan / C1 — Participant explicitly authorises expansion and push. Clean base ca3cbd0. Origin main 44827ff.
 
 - 2026-12-16T18:16:26.432Z · Test / C1 — A missing closing brace was corrected after initial type check. 16 then 24 challenge cases passed during expansion. 68 total Vitest tests passed including the original inventory.
+
+- 2026-12-16T18:16:26.596Z · Build / C2 — Read installed Next guides and retained stable IDs
+
+- 2026-12-16T18:22:17.712Z · Test / C2 — All three verbose runs passed 50 repairs and the inventory assertion each. TypeScript and ESLint passed.

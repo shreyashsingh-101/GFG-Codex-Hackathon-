@@ -1,7 +1,9 @@
+import { solutions } from "./solutions";
+import { categories } from "../content/challenges/case";
 import { it, expect } from "vitest";
 import { catalogue, adapters } from "../content";
 import { execute, evaluate } from "../engines/core";
-export const repairs = catalogue.filter((i) => i.domain === "Debugging");
+const repairs = catalogue.filter((i) => i.domain === "Debugging");
 for (const item of repairs) {
   it(item.id + " checks the broken starter and every implementation", () => {
     const run = (values: number[]) =>
@@ -17,9 +19,15 @@ for (const item of repairs) {
             [3, 60, 1],
             [4, 80, 1],
             [4, 80, 0],
+            [4, 60, 1],
           ];
     const runs = inputs.map(run);
-    expect(runs.some((r) => evaluate(r, ""))).toBe(true);
+    expect(inputs.filter((_, i) => evaluate(runs[i], ""))).toEqual(
+      solutions[item.id],
+    );
+    expect(() => run(item.controls.map((c) => c.max + 1))).toThrow(
+      "Check control ranges",
+    );
     for (const [i, result] of runs.entries()) {
       expect(result).toEqual(run(inputs[i]));
       expect(result.rows.length).toBeGreaterThan(0);
@@ -34,3 +42,11 @@ for (const item of repairs) {
     }
   });
 }
+it("contains exactly ten unique challenges in each lab", () => {
+  expect(repairs.map((c) => c.id).sort()).toEqual(
+    Object.keys(solutions).sort(),
+  );
+  expect(new Set(repairs.map((c) => c.title)).size).toBe(50);
+  for (const category of categories)
+    expect(repairs.filter((c) => c.category === category)).toHaveLength(10);
+});

@@ -72,19 +72,19 @@ export const reactCases = [
         },
       ],
       [
-        "Create a new array with spread",
-        (v) => {
-          const a = [2],
-            b = [...a, ...v];
-          return [a.length, b.length, a !== b];
-        },
-      ],
-      [
         "Copy after mutating",
         (v) => {
           const a = [2];
           a.push(...v);
           return [a.length, [...a].length, true];
+        },
+      ],
+      [
+        "Create a new array with spread",
+        (v) => {
+          const a = [2],
+            b = [...a, ...v];
+          return [a.length, b.length, a !== b];
         },
       ],
     ],
@@ -151,8 +151,8 @@ export const reactCases = [
     ],
     [
       ["Keep a fixed component key", () => true],
-      ["Use a new key on each render", (a) => a.length === 1],
       ["Key the editor by customer ID", (a) => a.every((id) => id === a[0])],
+      ["Use a new key on each render", (a) => a.length === 1],
     ],
     "An editor occupies the same position for two different customers.",
     "Going back does not restore unmounted local state.",
@@ -172,8 +172,8 @@ export const reactCases = [
     ],
     [
       ["Render count && badge", (n) => (n ? badge(n) : "0")],
-      ["Use count > 0 ? badge : null", (n) => (n > 0 ? badge(n) : "")],
       ["Always render a badge", (n) => badge(n)],
+      ["Use count > 0 ? badge : null", (n) => (n > 0 ? badge(n) : "")],
     ],
     "The left operand is a number.",
     "Zero is renderable. A null branch contributes no text.",
@@ -193,11 +193,11 @@ export const reactCases = [
     ],
     [
       ["Inline handler each time", (a) => [a.length, a.at(-1)]],
-      ["Cache forever with an empty dependency list", (a) => [1, a[0]]],
       [
         "Cache callback by product ID",
         (a) => [a.filter((x, i) => x !== a[i - 1]).length, a.at(-1)],
       ],
+      ["Cache forever with an empty dependency list", (a) => [1, a[0]]],
     ],
     "Check both render frequency and captured values.",
     "A stable callback can still read stale state.",
