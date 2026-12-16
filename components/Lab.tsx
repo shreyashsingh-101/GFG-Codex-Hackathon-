@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { Diagram } from "./Diagram";
+import { Measure, Search } from "./Observed";
+import { useEffect, useState, useMemo } from "react";
 import {
   Play,
   Pause,
@@ -28,15 +30,18 @@ export function Lab({
     [step, seek] = useState(-1),
     [playing, play] = useState(false);
   const adapter = adapters[item.adapter],
-    result = execute(item, values, adapter);
+    result = useMemo(
+      () => execute(item, values, adapter),
+      [item, values, adapter],
+    );
   const last = result.rows.length - 1,
     active = playing && step < last;
   useEffect(() => {
     if (active) {
-      const t = setTimeout(() => seek((s) => s + 1), 550);
+      const t = setTimeout(() => seek((s) => s + 1), last > 30 ? 90 : 550);
       return () => clearTimeout(t);
     }
-  }, [active, step]);
+  }, [active, step, last]);
   const debug = item.domain === "Debugging",
     exp = item.domain === "Full-Stack",
     row = result.rows[step];
@@ -159,7 +164,7 @@ export function Lab({
         <section>
           <small>
             {result.rows[0].origin} ·{" "}
-            {exp || item.domain === "System Design"
+            {result.rows[0].origin === "simulated"
               ? "virtual ms"
               : "ordered steps"}
           </small>
@@ -203,6 +208,9 @@ export function Lab({
               Finish
             </button>
           </div>
+          {(exp || item.adapter === "catalogue") && (
+            <Diagram result={result} adapter={item.adapter} step={step} />
+          )}
           {!row ? (
             <p>Make a prediction, then run or step through the trace.</p>
           ) : (
@@ -253,6 +261,19 @@ export function Lab({
             </>
           )}
         </section>
+      </div>
+      <div className="mt-4">
+        {item.adapter === "search" && (
+          <Search key={values[2]} delay={values[2]} />
+        )}
+        {item.adapter === "memo" && (
+          <Measure key={values.join()} stable={!!values[1]} work={values[2]} />
+        )}
+        {(item.domain === "Next.js" || item.adapter === "catalogue") && (
+          <a className="link" target="_blank" rel="noreferrer" href="/orbit">
+            Open live server stream and client cart ↗
+          </a>
+        )}
       </div>
     </>
   );

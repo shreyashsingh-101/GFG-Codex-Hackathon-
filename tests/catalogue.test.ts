@@ -1,0 +1,62 @@
+import { expect, it } from "vitest";
+import { catalogue, adapters } from "../content";
+import { execute, evaluate, recommend } from "../engines/core";
+const answers: Record<string, string | number[]> = {
+  "JS-001": "ADCB",
+  "JS-002": "5",
+  "JS-003": "500",
+  "REACT-001": "1",
+  "REACT-002": "1",
+  "REACT-003": "5",
+  "NEXT-001": "yes",
+  "NEXT-002": "600",
+  "NEXT-003": [150, 300, 500, 0, 1, 1, 0],
+  "SYS-001": "6",
+  "SYS-002": "4",
+  "SYS-003": "10",
+  "DEBUG-001": [1],
+  "DEBUG-002": [1],
+  "DEBUG-003": [1],
+  "DEBUG-004": [1],
+  "DEBUG-005": [1],
+  "DEBUG-006": [3, 60, 1],
+  "EXP-001": [10, 100, 200, 60, 1, 8],
+  "EXP-002": [100, 200, 300, 1, 1, 0, 0],
+  "EXP-003": [60, 3, 10, 30, 25, 80, 0],
+};
+it("matches exact release scope and unlocks the graph", () => {
+  expect(catalogue.map((x) => x.id)).toEqual(Object.keys(answers));
+  const done: string[] = [];
+  for (const i of catalogue) {
+    const item = recommend(catalogue, done)!;
+    expect(item.id).toBe(i.id);
+    done.push(item.id);
+  }
+  expect(recommend(catalogue, done)).toBeUndefined();
+});
+for (const i of catalogue)
+  it(i.id, () => {
+    const run = (v: number[]) => execute(i, v, adapters[i.adapter]);
+    const defaults = i.controls.map((c) => c.start);
+    const a = answers[i.id];
+    if (typeof a === "string") expect(evaluate(run(defaults), a)).toBe(true);
+    else {
+      expect(run(defaults).pass).toBe(false);
+      expect(run(a).pass).toBe(true);
+    }
+    for (const v of [
+      defaults,
+      i.controls.map(() => 0),
+      i.controls.map((c) => c.max),
+    ]) {
+      const result = run(v);
+      expect(result.rows.length).toBeGreaterThan(0);
+      expect(result.rows.length).toBeLessThanOrEqual(300);
+      expect(result).toEqual(run(v));
+      expect(
+        Object.values(result.metrics).every(
+          (x) => typeof x === "string" || Number.isFinite(x),
+        ),
+      ).toBe(true);
+    }
+  });

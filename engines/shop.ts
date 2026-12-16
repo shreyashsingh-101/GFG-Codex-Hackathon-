@@ -94,7 +94,6 @@ export function sale(
     latencies: number[] = [];
   let sold = 0,
     rejected = 0,
-    peak = 0,
     admitted = 0;
   const throughput = Math.min(servers * cap, db);
   for (let i = 0; i < n; i++) {
@@ -106,7 +105,7 @@ export function sale(
     dist[server]++;
     admitted++;
   }
-  peak = Math.max(0, admitted - throughput);
+  const peak = Math.max(0, admitted - throughput);
   add(0, "Gateway", "Burst → limiter → round robin", {
     admitted,
     rejected,
