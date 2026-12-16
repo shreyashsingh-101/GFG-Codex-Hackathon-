@@ -1,11 +1,18 @@
 # Release backlog
 
-| ID  | Priority | Depends | Acceptance                                     | Status                         |
-| --- | -------- | ------- | ---------------------------------------------- | ------------------------------ |
-| M0  | P0       | none    | Baseline and scope recorded                    | Partial, source checks blocked |
-| M1  | P0       | M0      | Strict app, catalogue, storage, CI             | Active                         |
-| M2  | P0       | M1      | Predict and replay event loop, persist success | Next                           |
-| M3  | P0       | M2      | Bounded deterministic adapters and graph tests | Planned                        |
-| M4  | P1       | M3      | 12 lessons and six behaviour checks            | Planned                        |
-| M5  | P1       | M3      | Three comparable workloads and invariants      | Planned                        |
-| M6  | P0       | M4 M5   | Release gates, review and evidence             | Planned                        |
+See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_MATRIX.md) for checkpoints.
+
+| ID  | Priority | Depends     | Acceptance                                                                                                | Status                                                    |
+| --- | -------- | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| M0  | P0       | none        | Baseline and scope recorded                                                                               | Local baseline done, external research blocked            |
+| M1  | P0       | M0          | Strict app, catalogue, storage, CI                                                                        | Local checks pass, hosted run pending                     |
+| M2  | P0       | M1          | Predict and replay event loop, persist success                                                            | Verified 8e945a4 and regression suite                     |
+| M3  | P0       | M2          | Bounded deterministic adapters and graph tests                                                            | Verified 92c7d58 and subsequent coverage gates            |
+| M4  | P1       | M3          | 12 lessons and six behaviour checks                                                                       | Implemented via aa86668 and tested                        |
+| M5  | P1       | M3          | Three comparable workloads and invariants                                                                 | Verified controlled scope, live search and stock examples |
+| M6  | P0       | M4 M5       | Release gates, review and evidence                                                                        | Local alpha verified 0c85296, external gates open         |
+| G1  | P0       | Participant | Verify official window and current rules, review material for public disclosure                           | Pending                                                   |
+| G2  | P1       | Web access  | Verify competitor links and educational references against primary sources                                | Blocked by proxy                                          |
+| G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Pending                                                   |
+| G4  | P1       | G3          | Verify hosted accessibility, independent educational review and participant sign-off                      | Pending                                                   |
+| M7  | P2       | G1–4        | Choose one missing prerequisite and validate before expansion                                             | On hold                                                   |

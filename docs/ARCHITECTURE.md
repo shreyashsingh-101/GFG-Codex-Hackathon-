@@ -1,1 +1,20 @@
-Plan: validated catalogue → pure event adapters → stepper and checks → IndexedDB. Next App Router hosts controlled examples. Bound all inputs and traces.
+# Architecture at alpha 1
+
+The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, adjacency list, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+
+## Registration and checking
+
+content/define.ts builds version 1 records. content/index.ts joins them with pure adapters. Zod validates shape, numeric bounds and HTTPS references. A depth-first traversal fails on missing adapters, missing prerequisites, cycles or duplicate IDs. Adapter names select the evaluator as well as computation. Controls are ordered integer tuples. tests/catalogue.test.ts locks the release inventory and exercises every adapter with defaults, extrema, expected answers and working configurations. The knowledge map links direct dependencies. The first unmet item with all prerequisites passed is recommended. Checks are self-assessment and can be repeated after viewing results.
+
+components/Lab.tsx validates controls and memoizes execution. Adapters are synchronous and finite. They return ordered rows, metrics, optional illustrative code and either an expected answer or a behavioural verdict. Playback operates on those rows with a disposable timeout, seek, step, pause and reset. There is no arbitrary runtime to suspend. Trace version 1 uses run-local sequence numbers, source, descriptions, typed payloads, optional correlations and at most 300 rows. A run key describes its inputs within a view. Illustrations use ordinal steps, simulations virtual milliseconds. Observed fetch calls use performance.now relative to the page, separate from simulated clocks. React commit effects and the inventory read have independent displays.
+
+## Orbit assumptions
+
+- The static schedule in engines/simulation.ts sorts by time then insertion order. Search uses an LCG seeded at 42 and a finite list of known key times. It analytically computes FIFO service completions. A query counts at enqueue. Coalescing shares pending results with no expiry during the run. Utilisation is service time divided by time from zero through last completion. The comparison changes only debounce. Equal key and timer times assume timer priority.
+- Catalogue offsets charge one round trip for the document and another for client data. Both independent reads share that allowance even in the sequential case. Warm reads cost zero. Compare with client serial under the same input. Bars are read durations at delivery-adjusted offsets. The real /orbit Server Component uses connection, Suspense and a fixed 800 ms inventory wait plus a client cart. No simulated time is a browser performance score.
+- Sale uses one instant burst, one fixed-window admission decision per buyer, a global waiting line and round-robin assignments. Batch size is min(total server capacity, database capacity). Latency percentiles use nearest rank on admitted requests. Rejection is separate from sold out. Unsafe snapshots can oversell. Atomic successes cannot exceed stock. The single-node comparison holds everything else constant. Caching only applies to the read overload variant, never inventory reservations.
+- SYS models use integer ms, deterministic arrivals, one-key TTL, equal servers and explicit capacity limits. There are no retries, jitter beyond seeded typing starts, replication, GC or distributed clock effects.
+
+## Persistence and trust
+
+IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No telemetry or learner script execution in application code. See SECURITY.md.

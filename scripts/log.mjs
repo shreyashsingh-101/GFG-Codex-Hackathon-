@@ -15,7 +15,7 @@ appendFileSync(
   "docs/evidence/SESSION_LOG.jsonl",
   JSON.stringify({
     id: time + "-" + task,
-    session: "cloud-01",
+    session: process.env.SESSION_ID ?? "cloud-01",
     time,
     stage,
     task,
