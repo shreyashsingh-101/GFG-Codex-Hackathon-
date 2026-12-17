@@ -8,3 +8,4 @@ playwright-report/
 .env*
 pnpm-lock.yaml
 docs/evidence/SUMMARY.md
+Initial_prompt.md

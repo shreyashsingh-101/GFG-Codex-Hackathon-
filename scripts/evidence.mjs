@@ -4,7 +4,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import process from "node:process";
 import assert from "node:assert/strict";
-const read = (p) => readFileSync(p, "utf8").trim();
+// Existing Windows working trees can still contain CRLF after a pull.
+const read = (p) => readFileSync(p, "utf8").replaceAll("\r\n", "\n").trim();
 const markdown = [
   "AGENTS.md",
   "HANDOFF.md",
