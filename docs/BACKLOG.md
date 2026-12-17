@@ -41,3 +41,14 @@ R1–R5 implemented and verified. See [lifecycle records](evidence/LIFECYCLE_MAT
 | C5  | P1       | C4      | Confirm remote workflow, screen-reader behaviour, cross-browser results and current external sources | CI ace1c05 and three engines 68d13b7 verified. Screen reader pending |
 
 The participant explicitly approved this expansion and GitHub push. G1–G4 still apply to public delivery and submission. The original M4 describes the initial milestone.
+
+## Experiment count correction
+
+The participant clarified the intended scope after 9edb3ac. Earlier C1–C4 work counted debugging cases. Those cases remain available independently.
+
+| ID  | Priority | Acceptance                                                                                            | Status                                                            |
+| --- | -------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| E1  | P0       | Reproduce the development hydration warning and check normal and modified roots                       | Verified in development Chromium                                  |
+| E2  | P0       | Ten experiments per lab, accessible from the dashboard and sidebar, with progress and working targets | Implemented locally, see [verification](evidence/VERIFICATION.md) |
+
+The remaining release gates still apply to further expansion, publishing and submission.

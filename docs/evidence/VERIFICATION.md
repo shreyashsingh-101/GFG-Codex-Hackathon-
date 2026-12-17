@@ -1,5 +1,25 @@
 # Verification record
 
+## Experiment library and development hydration • 17 December 2026
+
+The [remote workflow on 9edb3ac](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50010615940) succeeded. The following results cover newer local code through 517f2f2. The participant clarified that ten per category meant experiments. C1–C4 had produced ten repairs per category and left only three experiments.
+
+**Development reproduction.** The local Next development log recorded an extra `class="hydrated"` on `<html>`. The raw response lacked the class. Clean Chromium passed, then injecting the same class before React produced the reported warning. With the scoped layout change in 351e198, both runs passed, including launching and stepping the featured experiment. Run `node scripts/check-hydration.mjs` against the development server. Root attribute warnings are suppressed. The class remains intact and the injector is unknown. AGENTS.md retained the same hash during the check.
+
+**Experiment coverage.** All 47 new designs have an independently calculated starter metric and passing result in [the answer key](../../tests/experiment-answers.ts). The unit suite exercises all 309 combinations for those designs. Existing checks cover the three original experiments. The [dashboard](experiment-home.png), [filtered library](experiment-library.png) and [subtotal comparison](experiment-react.png) were captured locally in Chromium.
+
+| Lab           | Existing experiments | New IDs     | New combinations checked |
+| ------------- | -------------------- | ----------- | ------------------------ |
+| JavaScript    | 0                    | EXP-004–013 | 64                       |
+| React         | 0                    | EXP-014–023 | 61                       |
+| Next.js       | 0                    | EXP-024–033 | 51                       |
+| System Design | 0                    | EXP-034–043 | 81                       |
+| Full-Stack    | 3                    | EXP-044–050 | 52                       |
+
+**Findings and corrections.** An independent expectation exposed a reversed interpretation of the effect option in EXP-021. Fixed the model. ESLint flagged undeclared browser globals in the development test. The first Chromium run passed 27 tests and failed 18. The repair matrix counted both libraries together, a link selector matched prerequisites and numeric labels collided with option indices. Scoped the matrix to Debugging, matched the named experiment and selected explicit option values. Kept all existing checks.
+
+**Final local results.** Frozen install, advisory audit, formatting, strict types, lint, 143 Vitest tests and the production build passed. The three-browser suite passed 135/135, 45 per engine on Chromium, Firefox and WebKit. It exercised all 112 activities at 360 px, all 47 new designs at 375 px per engine, including a failed check, revised settings, step, finish, success, reset and category progress. One new design per category also covered reload and axe. The repair matrix repeated all 450 journeys. The 48 distinct catalogue references include two newly checked sources on [aborting requests](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) and [deriving values during render](https://react.dev/learn/you-might-not-need-an-effect). Screen-reader speech and independent teaching review remain open.
+
 ## Windows continuation • 2026-12-17 UTC
 
 The GitHub connector returned **success** for [Verify run 3](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667), queried by push SHA ace1c051d6ea0668f37ef6d1a357f3d0698c74c3. The following checks cover newer local code through 68d13b7 on Windows x64, Node 24.14.1 and pnpm 11.25.0.

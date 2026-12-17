@@ -37,7 +37,13 @@ EXP-003 and DEBUG-006 share burst admission and FIFO batch timing. The first app
 
 All 50 repairs keep the Debugging domain for routing and progress. A category identifies the relevant lab. The six original entries keep their engine and indices. The other 44 use content/challenges/case.ts. Each pairs three reviewed functions with at least three named input and expected-output fixtures. Evaluation executes the selected function on fresh input copies. Trace payloads show each example, expected output, actual output and verdict. These bounded models are illustrative. They never interpret learner code. The trace labels describe examples in fixture order, without claiming measured framework timings.
 
-The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. The release catalogue contains 65 activities. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
+The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
+
+## Experiment library
+
+The catalogue now contains 112 activities. The Experiments and Debugging domains share five category names. Always filter by domain before counting a category. The old #Full-Stack URL selects #Experiments/Full-Stack. EXP-001 through EXP-003 keep their original control tuples. EXP-004 through EXP-050 store two option indices. Their typed definitions map those indices to bounded model parameters. The pure trial adapter compares numerical outcomes with all declared targets, returns labelled checks and shows the starter alongside the current configuration. It preserves the underlying model's trace origin and units. Even the React and Next.js trials with timing parameters are teaching models. Actual browser observations remain separately labelled.
+
+The HTML root tolerates attributes that browser tools inject before hydration. React still checks the body and descendants. The development regression script supplies a synthetic class to reproduce the observed mismatch.
 
 ### Recovery on reload
 

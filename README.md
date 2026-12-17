@@ -2,9 +2,9 @@
 
 **Don't just learn the code. Understand the system.**
 
-Why would changing a React handler reduce database load? Follow a search in a synthetic shop, compare the same workload with different policies and test a fix. Twelve foundations, 50 debugging challenges and three full-stack design exercises share a prerequisite map, step-through traces and local checks.
+Why would changing a React handler reduce database load? Follow a search in a synthetic shop, compare the same workload with different policies and test a fix. Twelve foundations, 50 experiments and 50 debugging challenges share a prerequisite map, step-through traces and local checks.
 
-![Workspace with the search experiment and progress panel](docs/evidence/home.png)
+![Workspace with the search experiment and progress panel](docs/evidence/experiment-home.png)
 
 [Continue on another machine](HANDOFF.md) · [50-case verification matrix](docs/evidence/CHALLENGE_VERIFICATION.md)
 
@@ -18,6 +18,8 @@ pnpm dev
 ```
 
 Open the address printed by Next. No account, secrets, paid service or database required. For production use `pnpm build` then `pnpm start`. See [release notes](docs/RELEASE.md).
+
+Choose **Experiments** in the sidebar or **All 50 experiments** on the dashboard. Each lab has ten. For example, open [React experiments](http://localhost:3000/#Experiments/React) and select **Show the correct subtotal immediately**. Compare commits and stale frames when deriving the total during render with two edits per group. Press **Check design**, then **Finish** to see the totals. [Browse the library screenshot](docs/evidence/experiment-library.png) or [view the experiment](docs/evidence/experiment-react.png).
 
 1. Start JavaScript → Event loop. Predict console order before stepping. In the editor, schedule four logs to produce DABC using all three scheduling categories.
 2. Open Debug challenges. Each of JavaScript, React, Next.js, System Design and Full-Stack has ten cases. Try Full-Stack → The search race condition. Inspect both arrivals, repair and check.

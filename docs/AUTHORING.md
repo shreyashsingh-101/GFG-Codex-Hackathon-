@@ -12,6 +12,15 @@ To add ordinary content after the scope gate opens, append a define call to the 
 
 When introducing a new adapter, register the implementation and its positional upper bounds in content/index.ts. These limits protect the replay budget independently of the labels. Test select values by looking up their visible text, especially for binary choices. Preserve the numeric semantics of saved controls. The sale policy example uses a nonzero default for the unsafe mode. For multi-condition tasks pass named assertions to assess in engines/core.ts. Test failed conditions individually as well as alternative valid designs.
 
+## Add a two-control experiment
+
+Start with EXP-004 in [javascript.ts](../content/experiments/javascript.ts) and the shared [factory](../content/experiments/define.ts). After a scope review, choose a stable number, category and prerequisite, then describe the workload and the assumption that matters to the learner. Include a direct source if the prerequisite reference does not cover the topic.
+
+1. Define the pure calculation in [experiments.ts](../engines/experiments.ts). Reuse a compatible adapter with fixed workload parameters, or use an illustrative sequence for ordered steps. Never mark a computed result as a browser observation.
+2. Define two finite option lists. Numbers supply numeric parameters and strings supply zero-based indices. The first pair is the starter. Preserve positions after release because they are saved locally.
+3. Supply a nonempty list of numeric metric targets. Require a result that fails at the starter and succeeds for a reachable design. Check that reducing the workload or dropping requests cannot produce an unintended pass.
+4. Calculate a solution independently in [experiment-answers.ts](../tests/experiment-answers.ts). Include a before and after value. Exercise every combination in the unit suite and check the library, keyboard controls, reset and progress in the browser. Update the inventory and handoff for the approved change.
+
 ## Add a repair case
 
 See DEBUG-008 in [javascript.ts](../content/challenges/javascript.ts). It covers a free quote, missing quote and positive charge. Its independent answer selector lives in [solutions.ts](../tests/solutions.ts).

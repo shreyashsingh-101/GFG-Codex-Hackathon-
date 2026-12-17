@@ -8,9 +8,9 @@ Don't just learn the code. Understand the system.
 
 Beginners and working engineers can finish isolated tutorials without understanding why a UI change alters database load. Our hypothesis is that predicting outcomes, inspecting traces and repairing a common synthetic shop will improve transfer. No interviews or learning outcomes yet. Validate by asking learners to predict how doubling traffic changes a debounced search, then explain the difference using their trace.
 
-Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), 50 repairs (the original six and 44 participant-requested additions) and three matched experiments (search, slow catalogue, flash sale). Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
+Exactly twelve foundations (event loop, closures, promises, state, effects, memoisation, boundaries, rendering, streaming, cache, balancing, limiting), 50 repairs and 50 experiments including the original search, slow catalogue and flash sale. Support Understand, Experiment, Break and Fix and Build. Local progress should reflect checks. Show assumptions, keyboard controls, themes and mobile layouts. Gate expansion on quality and participant review.
 
-The participant revised the initial six-case scope for 0.2.0. Each category has ten repairs. Use JavaScript, React, Next.js, System Design and Full-Stack, the five visible labs. Require a minimum of three checks per case and a reproducible cross-machine handoff.
+The participant clarified that the ten-per-category request applies to experiments. Keep the existing debugging cases separately. JavaScript, React, Next.js, System Design and Full-Stack each need ten discoverable experiments with adjustable controls, a trace, results and a verifiable target. The three original experiments count toward Full-Stack. Require at least three fixtures per repair case and a reproducible cross-machine handoff.
 
 ## Market scan • 17 December 2026
 
@@ -68,7 +68,13 @@ EXP-003 and DEBUG-006 share burst admission and FIFO batch timing. The first app
 
 All 50 repairs keep the Debugging domain for routing and progress. A category identifies the relevant lab. The six original entries keep their engine and indices. The other 44 use content/challenges/case.ts. Each pairs three reviewed functions with at least three named input and expected-output fixtures. Evaluation executes the selected function on fresh input copies. Trace payloads show each example, expected output, actual output and verdict. These bounded models are illustrative. They never interpret learner code. The trace labels describe examples in fixture order, without claiming measured framework timings.
 
-The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. The release catalogue contains 65 activities. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
+The UI renders native radio groups from control metadata. The category is in the URL hash. Search and difficulty are session filters. Solved counts use all checks in a category independently of the filters. Existing progress remains keyed by stable IDs. Expanding the denominator changes percentages. Test-only solutions are outside the client dependency graph.
+
+## Experiment library
+
+The catalogue now contains 112 activities. The Experiments and Debugging domains share five category names. Always filter by domain before counting a category. The old #Full-Stack URL selects #Experiments/Full-Stack. EXP-001 through EXP-003 keep their original control tuples. EXP-004 through EXP-050 store two option indices. Their typed definitions map those indices to bounded model parameters. The pure trial adapter compares numerical outcomes with all declared targets, returns labelled checks and shows the starter alongside the current configuration. It preserves the underlying model's trace origin and units. Even the React and Next.js trials with timing parameters are teaching models. Actual browser observations remain separately labelled.
+
+The HTML root tolerates attributes that browser tools inject before hydration. React still checks the body and descendants. The development regression script supplies a synthetic class to reproduce the observed mismatch.
 
 ### Recovery on reload
 
@@ -115,6 +121,8 @@ The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT
 
 # Model and capability matrix
 
+E1–E2 used the disclosed GPT-6 family, with effort unknown. Local logs, the installed Next.js documentation and a Playwright injection isolated the hydration warning. Typed models, Vitest, browser regression tests and screenshot review checked the experiment correction. The GitHub connector checked the preceding remote commit and web browsing verified two new source links. See [verification](VERIFICATION.md).
+
 The environment describes Codex as based on GPT-6. Exact serving build and actual effort were not exposed. No model switches or manual effort selections claimed. These are recommended levels only. Session summaries replace unavailable raw transcripts.
 
 | Task and stage                 | Environment model / actual effort | Recommended and why                                                            | Capability and outcome                                                                                   | Evidence                              |
@@ -134,6 +142,26 @@ Cloud-03 used GPT-6 as described by the Codex environment. Reasoning effort was 
 Windows C5 and G2 used the disclosed GPT-6 family with unknown effort. The GitHub connector checked the pushed SHA. Web browsing resolved the organiser, competitor and teaching sources. PowerShell and Playwright reproduced a keyboard failure across engines. An isolated Git export tested evidence portability. See [verification](VERIFICATION.md) and SESSION_LOG.jsonl.
 
 # Verification record
+
+## Experiment library and development hydration • 17 December 2026
+
+The [remote workflow on 9edb3ac](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50010615940) succeeded. The following results cover newer local code through 517f2f2. The participant clarified that ten per category meant experiments. C1–C4 had produced ten repairs per category and left only three experiments.
+
+**Development reproduction.** The local Next development log recorded an extra `class="hydrated"` on `<html>`. The raw response lacked the class. Clean Chromium passed, then injecting the same class before React produced the reported warning. With the scoped layout change in 351e198, both runs passed, including launching and stepping the featured experiment. Run `node scripts/check-hydration.mjs` against the development server. Root attribute warnings are suppressed. The class remains intact and the injector is unknown. AGENTS.md retained the same hash during the check.
+
+**Experiment coverage.** All 47 new designs have an independently calculated starter metric and passing result in [the answer key](../../tests/experiment-answers.ts). The unit suite exercises all 309 combinations for those designs. Existing checks cover the three original experiments. The [dashboard](experiment-home.png), [filtered library](experiment-library.png) and [subtotal comparison](experiment-react.png) were captured locally in Chromium.
+
+| Lab           | Existing experiments | New IDs     | New combinations checked |
+| ------------- | -------------------- | ----------- | ------------------------ |
+| JavaScript    | 0                    | EXP-004–013 | 64                       |
+| React         | 0                    | EXP-014–023 | 61                       |
+| Next.js       | 0                    | EXP-024–033 | 51                       |
+| System Design | 0                    | EXP-034–043 | 81                       |
+| Full-Stack    | 3                    | EXP-044–050 | 52                       |
+
+**Findings and corrections.** An independent expectation exposed a reversed interpretation of the effect option in EXP-021. Fixed the model. ESLint flagged undeclared browser globals in the development test. The first Chromium run passed 27 tests and failed 18. The repair matrix counted both libraries together, a link selector matched prerequisites and numeric labels collided with option indices. Scoped the matrix to Debugging, matched the named experiment and selected explicit option values. Kept all existing checks.
+
+**Final local results.** Frozen install, advisory audit, formatting, strict types, lint, 143 Vitest tests and the production build passed. The three-browser suite passed 135/135, 45 per engine on Chromium, Firefox and WebKit. It exercised all 112 activities at 360 px, all 47 new designs at 375 px per engine, including a failed check, revised settings, step, finish, success, reset and category progress. One new design per category also covered reload and axe. The repair matrix repeated all 450 journeys. The 48 distinct catalogue references include two newly checked sources on [aborting requests](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) and [deriving values during render](https://react.dev/learn/you-might-not-need-an-effect). Screen-reader speech and independent teaching review remain open.
 
 ## Windows continuation • 2026-12-17 UTC
 
@@ -309,7 +337,9 @@ See [selected runner output](artifacts/a935089.txt), [logic checks](../../tests/
 
 # 0.2.0 • runnable source release
 
-Adds 44 interview-style repairs, bringing the library to ten per lab. Browse, filter and follow progress by category. The original 12 lessons, six repairs and three experiments keep their IDs and saved choices. Total progress now uses 65 items, so the percentage can decrease after upgrading. See [handoff](../HANDOFF.md) and [per-case verification](evidence/CHALLENGE_VERIFICATION.md). Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The earlier 0.1.0 release added the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixed reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
+**Local correction after 9edb3ac.** The dashboard now opens ten experiments per category. The three original Full-Stack experiments and 47 new exercises bring the total to 112 activities including 12 lessons and 50 repairs. Prior progress remains keyed by ID, so the percentage can fall. The previously pushed release and older ZIP files do not include this correction.
+
+The initial 0.2.0 milestone added 44 interview-style repairs, bringing that library to ten per lab. Browse, filter and follow progress by category. The original 12 lessons, six repairs and three experiments keep their IDs and saved choices. See [handoff](../HANDOFF.md) and [per-case verification](evidence/CHALLENGE_VERIFICATION.md). Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The earlier 0.1.0 release added the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixed reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
 
 From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm release:verify`. It creates a uniquely named sibling folder, tests the ZIP, prints its SHA-256 digest and runs the full sequence inside the extracted tree. Provide an installed Playwright browser or set CHROMIUM to a compatible system executable. The script requires a writable parent. Downloaded ZIPs contain source, not Git metadata. For those, follow the manual instructions below.
 
@@ -330,6 +360,8 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - Automated accessibility checks sample Playwright Chromium, Firefox and WebKit. Screen-reader speech, Safari, touch devices and hosted streaming still require direct testing. No independent penetration testing or external review. Production requires host-level abuse limits.
 - Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
 - Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the persistent store.
+- The development log showed a browser-added class on the HTML element. The layout tolerates root attribute mismatches, including future differences on that element. The exact injector is unknown. The development check covers clean and modified documents. Body and descendant diagnostics remain enabled.
+- EXP-004 to EXP-050 model finite two-control scenarios. Their timings and operation counts illustrate assumptions in each exercise. No new live browser instrumentation or real backend workloads were added.
 
 # Participant checklist and judging map
 
@@ -456,3 +488,11 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 - 2026-12-17T07:22:26.095Z · Review / G2 — Resolved all 46 final reference destinations and reviewed 13 peer descriptions. Checked the official public requirements. Peer checks and both audits passed.
 
 - 2026-12-17T07:22:26.145Z · Test / C5 — The new test failed on all three engines before the fix. Build, 95 unit tests and 117 browser tests passed after correction, including 450 repair journeys.
+
+- 2026-12-17T08:28:33.397Z · Understand / E1 — The previous ten per category were debugging cases. Only three EXP activities exist.
+
+- 2026-12-17T08:31:00.424Z · Test / E1 — Clean Chromium passed. Injecting the extra hydrated class before React reproduced the warning. With root-only tolerance both passed, including interactive replay.
+
+- 2026-12-17T08:45:45.959Z · Review / E1 — Development Chromium passed the clean and injected class checks with root-only tolerance. The exact injector remains unknown. AGENTS.md retained the same hash.
+
+- 2026-12-17T08:45:46.001Z · Test / E2 — All 309 new option combinations exercised. Fixed the reversed subtotal policy and test selectors. Build, 143 Vitest and 135 browser tests passed locally across three engines. GitHub Verify succeeded on the preceding 9edb3ac.

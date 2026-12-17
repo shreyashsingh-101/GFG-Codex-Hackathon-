@@ -1,5 +1,7 @@
 # Model and capability matrix
 
+E1–E2 used the disclosed GPT-6 family, with effort unknown. Local logs, the installed Next.js documentation and a Playwright injection isolated the hydration warning. Typed models, Vitest, browser regression tests and screenshot review checked the experiment correction. The GitHub connector checked the preceding remote commit and web browsing verified two new source links. See [verification](VERIFICATION.md).
+
 The environment describes Codex as based on GPT-6. Exact serving build and actual effort were not exposed. No model switches or manual effort selections claimed. These are recommended levels only. Session summaries replace unavailable raw transcripts.
 
 | Task and stage                 | Environment model / actual effort | Recommended and why                                                            | Capability and outcome                                                                                   | Evidence                              |
