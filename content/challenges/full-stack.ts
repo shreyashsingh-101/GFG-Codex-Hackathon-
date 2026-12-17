@@ -1,7 +1,7 @@
 import { casesFor } from "./case";
 const patterns =
   "https://learn.microsoft.com/en-us/azure/architecture/patterns/";
-const full = casesFor("Full-Stack", "Orbit Shop model", patterns);
+const full = casesFor("Full-Stack", "Orbit Shop model");
 export const fullStack = [
   full<string[]>(
     42,
@@ -91,6 +91,7 @@ export const fullStack = [
     "The smallest quantity need not be the newest.",
     "Compare version metadata before applying a payload.",
     "Use a monotonic per-product revision for snapshots and updates. Delivery time alone cannot order reconnects.",
+    "https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html",
   ),
   full<number[]>(
     45,

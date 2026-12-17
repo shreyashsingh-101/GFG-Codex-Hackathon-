@@ -1,10 +1,6 @@
 import { casesFor } from "./case";
 const docs = "https://nextjs.org/docs/app/";
-const next = casesFor(
-  "Next.js",
-  "Next.js 16 model",
-  docs + "getting-started/server-and-client-components",
-);
+const next = casesFor("Next.js", "Next.js 16 model");
 export const nextCases = [
   next<string[]>(
     25,
@@ -32,6 +28,7 @@ export const nextCases = [
     "Which components need event handlers?",
     "Marking a module as client includes its transitive imports.",
     "Keep the product parent on the server. Move the interactive leaves behind narrow boundaries. Real bundle sizes depend on shared imports.",
+    "https://nextjs.org/docs/app/getting-started/server-and-client-components",
   ),
   next<number[]>(
     26,

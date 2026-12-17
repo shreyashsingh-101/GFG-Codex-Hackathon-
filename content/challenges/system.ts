@@ -2,11 +2,7 @@ import { casesFor } from "./case";
 import { limit } from "../../engines/simulation";
 const patterns =
   "https://learn.microsoft.com/en-us/azure/architecture/patterns/";
-const system = casesFor(
-  "System Design",
-  "Deterministic infrastructure model",
-  patterns,
-);
+const system = casesFor("System Design", "Deterministic infrastructure model");
 export const systemsCases = [
   system<number[]>(
     34,
@@ -169,6 +165,7 @@ export const systemsCases = [
     "The highest sample need not be the 95th percentile.",
     "Nearest rank uses a one-based rank.",
     "Sort numerically, round the rank upward and subtract one for array indexing. Small samples can make p95 equal the maximum.",
+    "https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function",
   ),
   system<number[]>(
     40,

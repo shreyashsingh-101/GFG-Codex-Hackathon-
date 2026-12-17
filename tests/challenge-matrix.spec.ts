@@ -16,6 +16,9 @@ for (const [round, width] of [1440, 820, 375].entries()) {
           await expect(
             page.getByRole("heading", { name: item.title, exact: true }),
           ).toBeVisible();
+          await expect(
+            page.getByRole("link", { name: /^Reference/ }),
+          ).toHaveAttribute("href", item.reference);
           const check = page.getByRole("button", { name: "Check fix" });
           const feedback = page.getByRole("status");
           await check.click();

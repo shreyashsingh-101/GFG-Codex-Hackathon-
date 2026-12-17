@@ -9,11 +9,7 @@ export const categories = [
 ] as const;
 export type Category = (typeof categories)[number];
 type Variant<T> = [string, (input: T) => unknown];
-export function casesFor(
-  category: Category,
-  technology: string,
-  reference: string,
-) {
+export function casesFor(category: Category, technology: string) {
   return function study<T>(
     number: number,
     difficulty: Lesson["difficulty"],
@@ -26,7 +22,7 @@ export function casesFor(
     hint: string,
     mechanism: string,
     explanation: string,
-    link = reference,
+    link: string,
   ) {
     const id = "DEBUG-" + String(number).padStart(3, "0");
     const adapter = "repair" + number;

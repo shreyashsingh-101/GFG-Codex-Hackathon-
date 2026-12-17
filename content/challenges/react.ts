@@ -1,9 +1,5 @@
 import { casesFor } from "./case";
-const react = casesFor(
-  "React",
-  "React 19 model",
-  "https://react.dev/learn/managing-state",
-);
+const react = casesFor("React", "React 19 model");
 export const reactCases = [
   react<string[]>(
     17,
