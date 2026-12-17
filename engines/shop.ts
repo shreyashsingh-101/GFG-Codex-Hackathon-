@@ -203,6 +203,10 @@ export function waterfall(
   };
 }
 export const shop = {
+  productsPrediction: simulation("productsPrediction", (v, add) => {
+    const metrics = waterfall(v, add);
+    return { metrics, answer: String(metrics["Products ms"]) };
+  }),
   search: simulation("search", (v, add) => {
     const m = search(v, add),
       base = search(v.with(2, 0), () => {});

@@ -6,6 +6,8 @@
   --sub: #546660;
   --green: #06724f;
   --mint: #e1f5eb;
+  --blue: #175994;
+  --amber: #8d5007;
   --border: #dce5e0;
   color: var(--text);
   background: var(--bg);
@@ -14,7 +16,7 @@
     15px/1.5 Arial,
     sans-serif;
 }
-.dark {
+html[data-theme="dark"] .shell {
   --bg: #0d1917;
   --panel: #152420;
   --text: #edf7f3;
@@ -22,6 +24,8 @@
   --border: #30463c;
   --green: #74e3ad;
   --mint: #244334;
+  --blue: #99ceff;
+  --amber: #ffca82;
   color-scheme: dark;
 }
 svg {
@@ -99,7 +103,7 @@ nav small {
 }
 header {
   border-bottom: 1px solid var(--border);
-  padding: 13px 4%;
+  padding: 12px 5%;
   background: var(--panel);
   color: var(--sub);
   font-size: 14px;
@@ -110,7 +114,7 @@ header b {
 main {
   max-width: 1240px;
   margin: auto;
-  padding: 34px 5% 70px;
+  padding: 24px 5% 60px;
   outline: none;
 }
 h1,
@@ -168,8 +172,8 @@ button:disabled {
   background-size: 43% auto;
   border-radius: 18px;
   color: white;
-  padding: 30px 44% 30px 3.6%;
-  margin: 25px 0 32px;
+  padding: 26px 44% 26px 3.6%;
+  margin: 22px 0 26px;
 }
 .hero h2 {
   font-size: clamp(26px, 2.6vw, 37px);
@@ -179,6 +183,7 @@ button:disabled {
   color: #9df5bd;
 }
 .hero p {
+  text-wrap: balance;
   color: #d0e7de;
   margin-bottom: 22px;
 }
@@ -191,19 +196,16 @@ button:disabled {
   background: white;
 }
 .homegrid,
-.split,
-.cards {
+.split {
   display: grid;
   gap: 22px;
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
 }
-.cards,
 .split {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .split {
-  margin-top: 26px;
   align-items: start;
 }
 section,
@@ -261,12 +263,246 @@ section,
   background: #caf5de;
   color: #075838;
 }
-.lab-card:last-child {
-  grid-column: 1 / -1;
+.theme-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
 }
-.lab-card .link {
-  display: inline-block;
-  margin-top: 10px;
+.theme-warning {
+  font-size: 12px;
+  max-width: 9em;
+}
+.Lessons {
+  --accent: var(--blue);
+}
+.Experiments {
+  --accent: var(--green);
+}
+.Debugging {
+  --accent: var(--amber);
+}
+.kind,
+.lab-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.kind svg,
+.lab-links svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.kind {
+  font:
+    600 13px/1.5 Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+.lab-list,
+.overview-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.lab-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px 18px 8px;
+  border-radius: 14px;
+}
+.lab-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lab-title h3,
+.lab-title p,
+.summary p {
+  margin: 0;
+}
+.lab-title p {
+  font-size: 14px;
+  margin-top: 3px;
+}
+.lab-title .badge {
+  flex: none;
+}
+.lab-links {
+  display: flex;
+  gap: 6px;
+  margin: 12px -6px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.lab-links a {
+  flex: 1;
+  justify-content: center;
+  padding: 9px 3px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-links a:hover {
+  background: var(--bg);
+  text-decoration: underline;
+}
+.lab-links b {
+  white-space: nowrap;
+}
+.resume h3 {
+  margin: 10px 0;
+}
+.summary .stat:last-child {
+  padding-bottom: 0;
+}
+.activity-meta,
+.activity-list small {
+  flex-wrap: wrap;
+  gap: 8px;
+  letter-spacing: 0.5px;
+}
+.activity-list,
+.guide {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.activity-list section {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+.activity-list section:has(a:hover) {
+  border-color: var(--green);
+}
+.activity-list a:hover h3,
+.resume:hover h3 {
+  color: var(--green);
+}
+.activity-list h3 {
+  margin: 12px 0 3px;
+}
+.activity-list p {
+  font-size: 14px;
+}
+.activity-footer,
+.library-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.activity-footer {
+  font-size: 13px;
+  color: var(--sub);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: auto;
+}
+.activity-footer .link {
+  font-size: 13px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 26%);
+  gap: 12px;
+}
+.filters input,
+.filters select {
+  margin: 0;
+}
+.library-links {
+  margin: 12px 0 18px;
+}
+.library-links p {
+  margin: 0 auto 0 0;
+}
+.topic {
+  margin-top: 24px;
+}
+.topic h2 {
+  margin-bottom: 12px;
+}
+.topic h2 span {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.guide,
+.intro {
+  margin-top: 20px;
+}
+.guide h2,
+.intro h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+.guide h2 span {
+  font-size: 14px;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.guide p:last-child,
+.intro p:last-child {
+  margin-bottom: 0;
+}
+.guide p,
+.intro p {
+  line-height: 1.6;
+}
+.guide section:last-child p:last-child {
+  color: var(--text);
+}
+.intro {
+  border-left: 4px solid var(--accent);
+  padding: 4px 16px;
+}
+.intro h2 {
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.goal {
+  background: var(--mint);
+  color: var(--text);
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 8px;
+}
+.goal strong {
+  display: block;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.split {
+  margin-top: 16px;
+}
+.split section > div:first-child {
+  gap: 8px;
+}
+.split section > div:first-child h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.split section > div:first-child button {
+  flex: none;
+}
+.map-topics details {
+  padding: 16px 20px;
+}
+.map-topics h3 {
+  margin: 18px 0 10px;
 }
 .comparison > div {
   background: var(--bg);
@@ -309,6 +545,7 @@ progress::-webkit-progress-value {
 }
 .ring,
 .ring b {
+  box-shadow: none;
   display: grid;
   place-items: center;
   width: 84px;
@@ -383,8 +620,7 @@ section h2 {
   display: none;
 }
 @media (max-width: 1050px) {
-  aside,
-  .desktop {
+  aside {
     display: none;
   }
   aside.open {
@@ -401,6 +637,8 @@ section h2 {
 }
 @media (max-width: 760px) {
   .homegrid,
+  .guide,
+  .activity-list,
   .split {
     grid-template-columns: 100%;
   }
@@ -419,8 +657,43 @@ section h2 {
   .card {
     padding: 16px;
   }
-  .cards {
-    gap: 10px;
+  .lab-card {
+    padding: 14px 12px 6px;
+  }
+  .lab-links {
+    gap: 2px;
+  }
+  .lab-links a {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .lab-links span {
+    text-align: center;
+    line-height: 1.4;
+  }
+  .theme-toggle,
+  .mobile {
+    padding: 10px;
+  }
+  .activity-list section {
+    padding: 16px;
+  }
+  .filters {
+    gap: 8px;
+  }
+  .library-links p {
+    width: 100%;
+  }
+  .library-links {
+    gap: 10px 20px;
+  }
+  .topic {
+    margin-top: 16px;
+  }
+  .filters input,
+  .filters select {
+    font-size: 14px;
   }
   .card p {
     font-size: 13px;
@@ -429,9 +702,17 @@ section h2 {
     font-size: 17px;
   }
 }
-@media (max-width: 380px) {
-  .cards {
-    grid-template-columns: 100%;
+@media (max-width: 1180px) {
+  .lab-links b {
+    display: block;
+  }
+  .lab-links a {
+    text-align: center;
+  }
+}
+@media (min-width: 1230px), (min-width: 900px) and (max-width: 1050px) {
+  .topic.Lessons .activity-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .lane {
@@ -490,6 +771,10 @@ summary {
 :focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;
+}
+/* The landmark receives focus for route announcements, not as a control. */
+main[tabindex="-1"]:focus {
+  outline: none;
 }
 .hero :focus-visible,
 textarea:focus-visible {

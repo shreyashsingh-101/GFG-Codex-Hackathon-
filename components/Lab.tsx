@@ -1,4 +1,5 @@
 import { RequestPath } from "./RequestPath";
+import { ActivityLabel } from "./Library";
 import { orbitLink } from "../engines/orbit";
 import dynamic from "next/dynamic";
 const LoopEditor = dynamic(
@@ -70,7 +71,8 @@ export function Lab({
   }
   return (
     <>
-      <small>
+      <small className="activity-meta">
+        <ActivityLabel item={item} />
         {item.id} / {item.difficulty} / {item.minutes} min{" "}
         {passed ? " · Passed" : ""} {practice !== "Passed" && " · " + practice}
       </small>
@@ -86,12 +88,34 @@ export function Lab({
         </a>
         {item.requires.map((id) => (
           <a key={id} href={"#" + id} className="link">
-            Prerequisite · {catalogue.find((i) => i.id === id)?.title}
+            Review · {catalogue.find((i) => i.id === id)?.title}
           </a>
         ))}
       </div>
       <h1>{item.title}</h1>
-      <p>{item.description}</p>
+      {item.guide ? (
+        <div className="guide">
+          <section>
+            <h2>
+              <span aria-hidden>01</span>Theory
+            </h2>
+            <strong>{item.guide.concept}</strong>
+            <p>{item.guide.theory}</p>
+          </section>
+          <section>
+            <h2>
+              <span aria-hidden>02</span>Practical
+            </h2>
+            <p>{item.description}</p>
+            <p>{item.guide.practical}</p>
+          </section>
+        </div>
+      ) : (
+        <div className={"intro " + (debug ? "Debugging" : "Lessons")}>
+          <h2>{debug ? "The incident" : "Key idea"}</h2>
+          <p>{item.description}</p>
+        </div>
+      )}
       <div className="split">
         <section>
           <div className="flex justify-between items-center">
@@ -100,7 +124,7 @@ export function Lab({
                 ? "Repair the scenario"
                 : exp
                   ? "Configure Orbit Shop"
-                  : "Experiment"}
+                  : "Knowledge check"}
             </h2>
             <button
               onClick={() => {
@@ -177,9 +201,9 @@ export function Lab({
               );
             }}
           >
-            <label>
-              {item.question}
-              {result.pass === undefined && (
+            {result.pass === undefined ? (
+              <label>
+                {item.question}
                 <input
                   required
                   value={answer}
@@ -190,8 +214,13 @@ export function Lab({
                   }}
                   placeholder="Your prediction"
                 />
-              )}
-            </label>
+              </label>
+            ) : (
+              <p className="goal">
+                <strong>{exp ? "Design target" : "Expected behavior"}</strong>
+                {exp ? item.question.replace(/^Target /, "") : item.question}
+              </p>
+            )}
             <div className="flex gap-2 flex-wrap">
               <button className="primary">
                 <Check /> Check {debug ? "fix" : exp ? "design" : "answer"}
@@ -302,7 +331,7 @@ export function Lab({
               ))}
             </div>
           )}
-          {!result.comparison && (exp || item.adapter === "catalogue") && (
+          {!result.comparison && exp && (
             <Diagram result={result} adapter={item.adapter} step={step} />
           )}
           {!row ? (

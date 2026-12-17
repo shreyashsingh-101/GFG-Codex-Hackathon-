@@ -12,7 +12,7 @@ const answers: Record<string, string | number[]> = {
   "REACT-003": "5",
   "NEXT-001": "yes",
   "NEXT-002": "600",
-  "NEXT-003": [150, 300, 500, 0, 1, 1, 0],
+  "NEXT-003": "950",
   "SYS-001": "6",
   "SYS-002": "4",
   "SYS-003": "10",
@@ -66,6 +66,29 @@ for (const i of catalogue.filter((item) => Object.hasOwn(answers, item.id)))
       ).toBe(true);
     }
   });
+it("separates a visibility prediction from the delivery design check", () => {
+  const item = catalogue.find((i) => i.id === "NEXT-003")!;
+  for (const [client, parallel, progressive, warm, expected] of [
+    [0, 1, 0, 0, 650],
+    [0, 0, 1, 0, 450],
+    [1, 1, 1, 0, 600],
+    [1, 0, 0, 1, 300],
+  ]) {
+    const result = execute(
+      item,
+      [150, 300, 500, client, parallel, progressive, warm],
+      adapters[item.adapter],
+    );
+    expect(result.pass).toBeUndefined();
+    expect(result.answer).toBe(String(expected));
+    expect(
+      result.rows.find(
+        (row) =>
+          row.source === "Products" && row.description === "Content visible",
+      )?.time,
+    ).toBe(expected);
+  }
+});
 it("matches labelled consistency choices to inventory semantics", () => {
   const sale = catalogue.find((i) => i.id === "EXP-003")!;
   const options = sale.controls[6].options!;

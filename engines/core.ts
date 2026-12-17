@@ -26,6 +26,7 @@ export const schema = z.object({
   minutes: z.number().positive(),
   requires: z.array(name),
   description: name,
+  guide: z.object({ concept: name, theory: name, practical: name }).optional(),
   objective: name,
   modes: z
     .array(z.enum(["Understand", "Experiment", "Break and Fix", "Build"]))
@@ -52,6 +53,8 @@ export function validate(items: unknown[], adapters: Record<string, Adapter>) {
     const item = map.get(id);
     if (!item || !Object.hasOwn(adapters, item.adapter))
       throw Error("Missing definition or adapter " + id);
+    if ((item.domain === "Experiments") !== Boolean(item.guide))
+      throw Error("Expected a guide for experiments only " + id);
     const bounds = adapters[item.adapter].limits;
     if (
       bounds &&

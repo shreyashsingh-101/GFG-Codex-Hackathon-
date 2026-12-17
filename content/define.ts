@@ -48,8 +48,8 @@ export function define(
         : key === "EXP"
           ? ["Experiment", "Build"]
           : adapter === "loop"
-            ? ["Understand", "Experiment", "Build"]
-            : ["Understand", "Experiment"],
+            ? ["Understand", "Build"]
+            : ["Understand"],
     adapter,
     views: ["trace", "metrics"],
     controls,

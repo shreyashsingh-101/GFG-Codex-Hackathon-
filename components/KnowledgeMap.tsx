@@ -1,6 +1,27 @@
 import { catalogue } from "../content";
+import { categories } from "../content/challenges/case";
+import {
+  byId,
+  itemsFor,
+  kindOf,
+  kinds,
+  labels,
+  topicOf,
+} from "../content/library";
 import { skill, type Progress } from "../engines/progress";
 import { ArrowRight, Waypoints } from "lucide-react";
+
+const topics = categories.map((topic) => {
+  const groups = kinds
+    .map((kind) => ({
+      label: labels[kind] + "s",
+      items: itemsFor(kind, topic),
+    }))
+    .filter(({ items }) => items.length > 0);
+  const count = groups.reduce((total, group) => total + group.items.length, 0);
+  return { topic, groups, count };
+});
+
 export function KnowledgeMap({
   id,
   progress,
@@ -8,26 +29,34 @@ export function KnowledgeMap({
   id?: string;
   progress: Progress;
 }) {
-  const focus =
-    catalogue.find((i) => i.id === (id ?? "NEXT-003")) ?? catalogue[0];
+  const focus = byId(id ?? "NEXT-003") ?? catalogue[0];
   const before = catalogue.filter((i) => focus.requires.includes(i.id)),
     after = catalogue.filter((i) => i.requires.includes(focus.id));
-  const domains = [...new Set(catalogue.map((i) => i.domain))];
   function group(items: typeof catalogue, upstream: boolean) {
+    const links = items.map((i) => (
+      <a key={i.id} href={"#Knowledge map/" + i.id}>
+        <small>
+          {i.id} · {labels[kindOf(i)]} · {skill(progress, i.id)}
+        </small>
+        <strong>
+          {upstream ? "Requires " : ""}
+          {i.title}
+        </strong>
+      </a>
+    ));
     return (
       <div className="neighbors">
         <small>{upstream ? "Prerequisites" : "Builds on this"}</small>
-        {items.map((i) => (
-          <a key={i.id} href={"#Knowledge map/" + i.id}>
-            <small>
-              {i.id} · {skill(progress, i.id)}
-            </small>
-            <strong>
-              {upstream ? "Requires " : ""}
-              {i.title}
-            </strong>
-          </a>
-        ))}
+        {links.slice(0, 3)}
+        {links.length > 3 && (
+          <details key={focus.id}>
+            <summary>
+              {links.length - 3} more linked{" "}
+              {links.length === 4 ? "activity" : "activities"}
+            </summary>
+            {links.slice(3)}
+          </details>
+        )}
         {!items.length && (
           <p>
             {upstream
@@ -53,17 +82,17 @@ export function KnowledgeMap({
             location.hash = "Knowledge map/" + e.target.value;
           }}
         >
-          {domains.map((d) => (
-            <optgroup key={d} label={d}>
-              {catalogue
-                .filter((i) => i.domain === d)
-                .map((i) => (
+          {topics.map(({ topic, groups }) =>
+            groups.map(({ label, items }) => (
+              <optgroup key={topic + label} label={topic + " · " + label}>
+                {items.map((i) => (
                   <option value={i.id} key={i.id}>
                     {i.id} · {i.title}
                   </option>
                 ))}
-            </optgroup>
-          ))}
+              </optgroup>
+            )),
+          )}
         </select>
       </label>
       <div className="graph">
@@ -72,7 +101,8 @@ export function KnowledgeMap({
         <section aria-live="polite">
           <Waypoints />
           <small>
-            {focus.domain} · {skill(progress, focus.id)}
+            {topicOf(focus)} · {labels[kindOf(focus)]} ·{" "}
+            {skill(progress, focus.id)}
           </small>
           <h2>{focus.title}</h2>
           <p>{focus.objective}</p>
@@ -84,24 +114,31 @@ export function KnowledgeMap({
         {group(after, false)}
       </div>
       <h2 className="mt-8">All topics</h2>
-      <div className="cards mt-4">
-        {domains.map((d) => (
-          <section key={d}>
-            <h3>{d}</h3>
-            {catalogue
-              .filter((i) => i.domain === d)
-              .map((i) => (
-                <a
-                  key={i.id}
-                  href={"#Knowledge map/" + i.id}
-                  className="stat"
-                  aria-current={focus.id === i.id ? "location" : undefined}
-                >
-                  <b>{i.title}</b>
-                  <small>{skill(progress, i.id)}</small>
-                </a>
-              ))}
-          </section>
+      <div className="map-topics grid gap-3 mt-4">
+        {topics.map(({ topic, groups, count }) => (
+          <details className="card" key={topic}>
+            <summary>
+              {topic} · {count} activities
+            </summary>
+            {groups.map(({ label, items }) => (
+              <div key={label}>
+                <h3>
+                  {label} ({items.length})
+                </h3>
+                {items.map((i) => (
+                  <a
+                    key={i.id}
+                    href={"#Knowledge map/" + i.id}
+                    className="stat"
+                    aria-current={focus.id === i.id ? "location" : undefined}
+                  >
+                    <b>{i.title}</b>
+                    <small>{skill(progress, i.id)}</small>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </details>
         ))}
       </div>
     </>

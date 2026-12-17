@@ -1,0 +1,205 @@
+import {
+  ArrowRight,
+  Atom,
+  Boxes,
+  Braces,
+  FlaskConical,
+  Layers,
+  Server,
+} from "lucide-react";
+import { catalogue } from "../content";
+import { categories } from "../content/challenges/case";
+import { byId, itemsFor, kinds, labels } from "../content/library";
+import { recommend } from "../engines/core";
+import { skill, type Progress } from "../engines/progress";
+import { ActivityLabel, ActivityList, typeIcons } from "./Library";
+
+export const topicIcons = [Braces, Atom, Boxes, Server, Layers];
+const descriptions = [
+  "Execution, scope and async work",
+  "State, effects and rendering",
+  "Boundaries and data fetching",
+  "Caching, traffic and scaling",
+  "Search, delivery and checkout",
+];
+
+function ProgressSummary({ progress }: { progress: Progress }) {
+  const ratio = progress.passed.length / catalogue.length;
+  return (
+    <section className="summary">
+      <h2>Your progress</h2>
+      <div className="flex items-center gap-5 my-5">
+        <div
+          className="ring"
+          style={{
+            backgroundImage:
+              "conic-gradient(var(--green) " +
+              ratio * 360 +
+              "deg,var(--border) 0)",
+          }}
+        >
+          <b>{Math.round(ratio * 100)}%</b>
+        </div>
+        <div>
+          <strong>
+            {progress.passed.length} of {catalogue.length}
+          </strong>
+          <p>Checks passed</p>
+        </div>
+      </div>
+      {kinds.map((kind) => {
+        const items = itemsFor(kind);
+        return (
+          <a className="stat" key={kind} href={"#" + kind}>
+            {labels[kind]}s{" "}
+            <b>
+              {items.filter((i) => progress.passed.includes(i.id)).length} /{" "}
+              {items.length}
+            </b>
+          </a>
+        );
+      })}
+    </section>
+  );
+}
+
+export function Dashboard({ progress }: { progress: Progress }) {
+  const next = recommend(catalogue, progress.passed) ?? catalogue[0];
+  const latest = byId(progress.recent[0]) ?? next;
+  const feature = byId("EXP-001")!;
+  return (
+    <>
+      <p>Explore how code, requests and data move through Orbit Shop.</p>
+      <div className="hero">
+        <small>
+          <FlaskConical />
+          Featured experiment
+        </small>
+        <h2>{feature.title}</h2>
+        <p>
+          Trace a keystroke from React to the database and see how debouncing
+          changes server load.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <a className="primary" href={"#" + feature.id}>
+            Launch experiment <ArrowRight />
+          </a>
+          <a className="underline font-semibold" href="#Experiments">
+            All {itemsFor("Experiments").length} experiments
+          </a>
+        </div>
+      </div>
+      <div className="homegrid">
+        <div>
+          <h2 className="mb-4">Learning labs</h2>
+          <div className="lab-list">
+            {categories.map((topic, index) => {
+              const Icon = topicIcons[index];
+              return (
+                <div key={topic} className="lab-card">
+                  <div className="lab-title">
+                    <span className={"badge b" + index}>
+                      <Icon aria-hidden />
+                    </span>
+                    <div>
+                      <h3>{topic}</h3>
+                      <p>{descriptions[index]}</p>
+                    </div>
+                  </div>
+                  <div className="lab-links">
+                    {kinds.map((kind) => {
+                      const items = itemsFor(kind, topic),
+                        Symbol = typeIcons[kind];
+                      if (!items.length) return null;
+                      const n = items.filter((i) =>
+                        progress.passed.includes(i.id),
+                      ).length;
+                      const count = n + " / " + items.length;
+                      const name = labels[kind].toLowerCase() + "s";
+                      return (
+                        <a
+                          key={kind}
+                          className={kind}
+                          aria-label={topic + " " + count + " " + name}
+                          href={"#" + kind + "/" + topic}
+                        >
+                          <Symbol aria-hidden />
+                          <span>
+                            <b>{count}</b> {name}
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="overview-side">
+          <ProgressSummary progress={progress} />
+          <a className="card resume" href={"#" + latest.id}>
+            <small>
+              {progress.recent.length ? "Continue learning" : "Start learning"}
+            </small>
+            <h3>{latest.title} →</h3>
+            <ActivityLabel item={latest} />
+          </a>
+          <a className="link" href="#Progress">
+            View progress →
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function ProgressPage({ progress }: { progress: Progress }) {
+  const next = recommend(catalogue, progress.passed);
+  const recent = progress.recent.map((id) => byId(id)!);
+  return (
+    <>
+      <p>Each activity counts once, however many times you try it.</p>
+      <div className="homegrid mt-6">
+        <section className="skills">
+          <h2>Skills demonstrated</h2>
+          <p>
+            {progress.passed
+              .filter((id) =>
+                ["Demonstrated", "Mastered"].includes(skill(progress, id)),
+              )
+              .map((id) => byId(id)?.title)
+              .join(" · ") ||
+              "Try a design without hints or predict before revealing the result."}
+          </p>
+          <h2>Mastered</h2>
+          <p>
+            {progress.passed
+              .filter((id) => skill(progress, id) === "Mastered")
+              .map((id) => byId(id)?.title)
+              .join(" · ") ||
+              "Pass two different configurations independently where available. Single-solution repairs stop at Demonstrated."}
+          </p>
+          <h2>Needs practice</h2>
+          <p>
+            {recent
+              .filter((i) => skill(progress, i.id) === "Needs practice")
+              .map((i) => i.title)
+              .join(" · ") || "No outstanding retries."}
+          </p>
+          <a className="link" href={"#" + (next ?? catalogue[0]).id}>
+            {next ? "Next practice" : "Review"} · {(next ?? catalogue[0]).title}{" "}
+            →
+          </a>
+        </section>
+        <ProgressSummary progress={progress} />
+      </div>
+      <h2 className="mt-6 mb-4">Recently explored</h2>
+      {recent.length ? (
+        <ActivityList items={recent} progress={progress} />
+      ) : (
+        <p>Change a setting or check an answer to start your history.</p>
+      )}
+    </>
+  );
+}

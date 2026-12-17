@@ -101,7 +101,9 @@ test("independent tabs preserve both achievements", async ({
   await expect(page.getByText(`2 of ${catalogue.length}`)).toBeVisible();
 });
 import { catalogue } from "../content";
-test("all lessons render and replay on a narrow screen", async ({ page }) => {
+test("every activity has the right introduction and replays on a narrow screen", async ({
+  page,
+}) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 360, height: 800 });
   for (const item of catalogue) {
@@ -109,6 +111,26 @@ test("all lessons render and replay on a narrow screen", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: item.title, exact: true }),
     ).toBeVisible();
+    if (item.domain === "Experiments") {
+      for (const name of ["Theory", "Practical"])
+        await expect(
+          page.getByRole("heading", { name, exact: true }),
+        ).toBeVisible();
+      await expect(
+        page.getByText(item.guide!.theory, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByText(item.guide!.practical, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Check design" }),
+      ).toBeVisible();
+    } else if (item.domain !== "Debugging") {
+      await expect(
+        page.getByRole("heading", { name: "Knowledge check" }),
+      ).toBeVisible();
+      await expect(page.getByPlaceholder("Your prediction")).toBeVisible();
+    }
     await page.getByText("Finish", { exact: true }).click();
     await expect(page.getByText("Final results")).toBeVisible();
     expect(

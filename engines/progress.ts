@@ -103,3 +103,34 @@ export function restore(raw: unknown, items: Lesson[]): Progress {
   }
   return safe;
 }
+
+// Merge attempts made without a database into the last durable snapshot.
+// The caller is responsible for applying a batch exactly once.
+export function combine(previous: Progress, delta: Progress): Progress {
+  const practice = { ...previous.practice };
+  for (const [id, incoming] of Object.entries(delta.practice)) {
+    const before = practice[id];
+    const independent = [...(before?.independent ?? [])];
+    for (const values of incoming.independent) {
+      if (
+        independent.length < 2 &&
+        !independent.some((v) => v.join() === values.join())
+      )
+        independent.push(values);
+    }
+    practice[id] = {
+      last: incoming.last,
+      attempts: Math.min(
+        Number.MAX_SAFE_INTEGER,
+        (before?.attempts ?? 0) + incoming.attempts,
+      ),
+      independent,
+    };
+  }
+  return {
+    passed: [...new Set([...previous.passed, ...delta.passed])],
+    recent: [...new Set([...delta.recent, ...previous.recent])],
+    values: { ...previous.values, ...delta.values },
+    practice,
+  };
+}

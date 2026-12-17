@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { empty, record, skill, restore } from "../engines/progress";
+import { combine, empty, record, skill, restore } from "../engines/progress";
 import { catalogue } from "../content";
 const item = catalogue[0],
   id = item.id;
@@ -34,4 +34,18 @@ it("migrates legacy data and ignores malformed fields", () => {
       catalogue,
     ),
   ).toEqual({ ...empty, passed: [id] });
+});
+it("combines offline checks with existing progress without counting duplicate designs toward mastery", () => {
+  const pass = (n: number) =>
+    record(empty, { item, values: [n], outcome: "independent" });
+  const original = pass(0);
+  const repeat = combine(original, pass(0));
+  expect(skill(repeat, id)).toBe("Demonstrated");
+  const both = combine(repeat, pass(1));
+  expect(skill(both, id)).toBe("Mastered");
+  expect(both.practice[id].attempts).toBe(3);
+  expect(both.values[id]).toEqual([1]);
+  expect(both.passed).toEqual([id]);
+  expect(combine(empty, both)).toEqual(both);
+  expect(original).toEqual(pass(0));
 });

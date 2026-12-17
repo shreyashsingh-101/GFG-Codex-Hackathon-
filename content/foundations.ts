@@ -128,16 +128,16 @@ export const foundations = [
   d(
     "NEXT-003",
     "Streaming and Suspense",
-    "catalogue",
+    "productsPrediction",
     ["NEXT-002", "JS-003"],
-    "Suspense allows the server to send fallback HTML while content resolves. Each resource has its own boundary. Progressive client fetching after hydration does not stream HTML. Compare matched data delays. See the live route below for actual server rendering.",
+    "Suspense lets the server send fallback HTML while data loads. In this model, server reads cost one network round trip and client reads cost two. Products load first or alongside stock. Progressive delivery reveals products as soon as they are ready. Blocking delivery waits for both reads. A warm cache removes read time. Client updates after hydration are separate from server streaming.",
     [latency, source, stock, strategy, parallel, stream, warm],
-    "Make cold content faster than serial client fetching with an early shell. Use delays ≥100 ms.",
+    "Predict when products first become visible in ms",
     [
-      "Overlap independent reads.",
-      "Deliver the shell before all data resolves.",
+      "Start with one network round trip for Server or two for Client.",
+      "For blocking delivery, add both sequential reads or the longer parallel read. Progressive delivery only waits for products.",
     ],
-    "Server fetching avoids a browser round trip. Streaming can improve visibility without shortening the longest read.",
+    "Progressive delivery can reveal products while stock is still loading. Compare the Products and Full times in the final results.",
     next + "fetching-data",
   ),
   d(

@@ -36,7 +36,8 @@ export function orbitLink(adapter: string, values: number[]) {
       "&progressive=0"
     );
   }
-  if (adapter !== "catalogue") return "/orbit";
+  if (adapter !== "catalogue" && adapter !== "productsPrediction")
+    return "/orbit";
   const [, products, stock, client, parallel, progressive, warm] = values;
   return (
     "/orbit?" +

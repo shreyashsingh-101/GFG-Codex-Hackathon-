@@ -36,7 +36,9 @@ test("discover all experiments, filter by topic and revisit the full-stack URL",
     page.getByRole("link", { name: /Full-Stack · EXP-001 ·/ }),
   ).toBeVisible();
   await page.goto("/#JavaScript");
-  await expect(page.locator("main section")).toHaveCount(13);
+  await expect(page.locator("main section")).toHaveCount(3);
+  await expect(page.getByRole("status")).toHaveText("3 lessons in JavaScript");
+  await expect(page.locator('main a[href^="#EXP-"]')).toHaveCount(0);
   await page.getByRole("link", { name: "10 experiments →" }).click();
   await expect(page.getByRole("status")).toHaveText(
     "10 experiments in JavaScript",
@@ -55,8 +57,7 @@ for (const category of categories) {
         .filter({
           has: page.getByRole("heading", { name: category, exact: true }),
         })
-        .getByRole("link")
-        .first()
+        .getByRole("link", { name: /experiments/ })
         .click();
       await expect(page.getByRole("status")).toHaveText(
         "10 experiments in " + category,

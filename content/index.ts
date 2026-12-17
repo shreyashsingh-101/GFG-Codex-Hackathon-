@@ -1,5 +1,6 @@
 import { originals, studies } from "./challenges";
 import { experiments } from "./experiments";
+import { guides } from "./guides";
 import { define, choice } from "./define";
 import { foundations } from "./foundations";
 import { missions } from "./missions";
@@ -37,6 +38,7 @@ const limits: Record<keyof typeof implementations, number[]> = {
   overload: [6, 80, 1],
   search: [20, 500, 800, 300, 1, 60],
   catalogue: [500, 900, 900, 1, 1, 1, 1],
+  productsPrediction: [500, 900, 900, 1, 1, 1, 1],
   sale: [100, 8, 40, 80, 60, 100, 1],
 };
 export const adapters: Record<string, Adapter> = Object.fromEntries(
@@ -69,10 +71,11 @@ export const catalogue = validate(
     ...foundations,
     ...missions.map((m) => ({
       ...m,
+      ...(m.domain === "Experiments" ? { guide: guides[m.id] } : {}),
       category: m.domain === "Experiments" ? "Full-Stack" : originals[m.id],
     })),
     ...studies.map((s) => s.item),
-    ...experiments.map((s) => s.item),
+    ...experiments.map(({ item }) => ({ ...item, guide: guides[item.id] })),
   ],
   adapters,
 );

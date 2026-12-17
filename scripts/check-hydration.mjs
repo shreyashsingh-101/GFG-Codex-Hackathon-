@@ -40,6 +40,11 @@ try {
       inject,
     );
     assert.deepEqual(errors, []);
+    await page.getByLabel("Toggle theme").click();
+    await page.reload();
+    await page.getByRole("button", { name: "Step", exact: true }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    assert.deepEqual(errors, []);
     console.log(inject ? "PASS with injected root class" : "PASS clean page");
     await page.close();
   }
