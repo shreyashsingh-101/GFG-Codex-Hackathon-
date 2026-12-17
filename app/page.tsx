@@ -1,7 +1,7 @@
 "use client";
 import { KnowledgeMap } from "../components/KnowledgeMap";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import {
   Layers,
   LayoutDashboard,
@@ -59,6 +59,7 @@ function subscribe(f: () => void) {
   return () => window.removeEventListener("hashchange", f);
 }
 export default function Page() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const route = useSyncExternalStore(subscribe, hash, () => nav[0]),
     page = route.startsWith("Knowledge map/")
       ? "Knowledge map"
@@ -120,6 +121,9 @@ export default function Page() {
     progress = page === "Progress",
     map = page === "Knowledge map";
   const debugging = page === "Debugging";
+  const title =
+    item?.title ??
+    (home ? "Engineering Playground" : debugging ? "Debug challenges" : page);
   const list = (
     progress
       ? p.recent.map((id) => byId(id)!)
@@ -174,19 +178,16 @@ export default function Page() {
     </section>
   );
   return (
-    <div className={dark ? "dark shell" : "shell"}>
-      <aside
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            toggle(false);
-            document
-              .querySelector<HTMLElement>('button[aria-controls="sidebar"]')
-              ?.focus();
-          }
-        }}
-        id="sidebar"
-        className={menu ? "open" : ""}
-      >
+    <div
+      className={dark ? "dark shell" : "shell"}
+      onKeyDown={(e) => {
+        if (menu && e.key === "Escape") {
+          toggle(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <aside id="sidebar" className={menu ? "open" : ""}>
         <a className="brand" href="#Overview" onClick={() => toggle(false)}>
           <Layers />
           Engineering
@@ -222,9 +223,16 @@ export default function Page() {
           })}
         </nav>
       </aside>
-      <div className="body">
+      <div
+        className="body"
+        onFocus={(e) => {
+          // The trigger handles its own click after receiving focus.
+          if (menu && !menuButton.current?.contains(e.target)) toggle(false);
+        }}
+      >
         <header>
           <button
+            ref={menuButton}
             className="mobile"
             aria-expanded={menu}
             aria-controls="sidebar"
@@ -249,7 +257,7 @@ export default function Page() {
             {dark ? <Sun /> : <Moon />}
           </button>
         </header>
-        <main tabIndex={-1}>
+        <main tabIndex={-1} aria-label={title}>
           {error && (
             <p role="alert">
               Storage unavailable. Changes may only last this session.
@@ -271,7 +279,7 @@ export default function Page() {
             <KnowledgeMap id={route.split("/")[1]} progress={p} />
           ) : home ? (
             <>
-              <h1>Engineering Playground</h1>
+              <h1>{title}</h1>
               <p>Don&apos;t just learn the code. Understand the system.</p>
               <div className="hero">
                 <small>
@@ -346,7 +354,7 @@ export default function Page() {
             </>
           ) : (
             <>
-              <h1>{debugging ? "Debug challenges" : page}</h1>
+              <h1>{title}</h1>
               {debugging && (
                 <>
                   <p>

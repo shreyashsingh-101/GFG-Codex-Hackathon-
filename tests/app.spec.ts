@@ -402,6 +402,31 @@ test("dark mobile navigation opens and dismisses from keyboard", async ({
     (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
   ).toEqual([]);
 });
+test("leaving mobile navigation keeps the focused action visible", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 810 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Navigation" });
+  const launch = page.getByRole("link", { name: "Launch experiment" });
+  await expect(launch).toBeVisible();
+  await menu.press("Enter");
+  const navigation = page.getByRole("navigation");
+  await expect(navigation.getByRole("link").first()).toBeFocused();
+  await navigation.getByRole("link").last().press("Tab");
+  await expect(menu).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Toggle theme" }),
+  ).toBeFocused();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toBeHidden();
+  await launch.press("Enter");
+  const title = "The search bar that overwhelmed a server";
+  await expect(page.getByRole("main", { name: title })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+});
+
 test("filter case studies, deep link and restore a repair", async ({
   page,
 }) => {
