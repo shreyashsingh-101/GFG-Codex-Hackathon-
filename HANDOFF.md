@@ -20,6 +20,8 @@ Open [the challenge library](http://localhost:3000/#Debugging) on the default de
 
 For an existing checkout, inspect `git status` first. Preserve changes before fetching and fast-forwarding the branch. Use a fresh clone if histories have diverged. Do not copy node_modules or .next between machines. A mismatched pnpm store path can trigger a noninteractive reinstall failure.
 
+Windows was also tested with Node 24.14.1 and pnpm 11.25.0. PowerShell can use `pnpm.cmd` if script execution is restricted. Text files use LF on all platforms. If an older Windows checkout still has CRLF, review local edits first and run `pnpm format` to normalise formatted files. The evidence checker accepts either line ending.
+
 ## Done
 
 - 12 foundations, 50 debugging cases and 3 cross-layer experiments. Each of the five categories has ten repairs. The six original IDs still work. All scenarios use synthetic data.
@@ -47,11 +49,18 @@ pnpm exec playwright test tests/challenge-matrix.spec.ts --reporter=list
 
 For a complete archive check from a clean Git tree on Linux, run `pnpm release:verify`. See [release notes](docs/RELEASE.md) for system tools and manual steps.
 
+For the Windows cross-browser suite, use Playwright-managed browsers with the CHROMIUM override unset. Build first, then run
+
+```sh
+pnpm exec playwright install chromium firefox webkit
+pnpm e2e --browser=all --workers=3 --reporter=list
+```
+
 ## Remaining work, in order
 
-1. Confirm the official competition window against the recorded development start and current participation rules. Review the remote Actions run for the commit. Public access requires a separate visibility decision. Record accessible evidence links.
-2. With web access, check each external reference and the provisional competitor analysis. Record primary sources and access dates. Review third-party notices and the reporting channel.
-3. With more browsers or devices, retest the category filters, radio choices and stored progress in Firefox, WebKit and a screen reader. Ask an independent reviewer to assess the cases and explanations.
+1. Confirm the workshop date against the recorded start and check the submission form. The [organiser](https://www.geeksforgeeks.org/build-with-codex-access-code) measures one month from workshop day. See the [checklist](docs/evidence/SUBMISSION.md).
+2. Review third-party notices, evidence privacy and private reporting before publication. [Verify run 3](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667) passed for ace1c05. Newer commits are local. A later push and any visibility change require explicit permission.
+3. Check the [screen-reader walkthrough](docs/evidence/VERIFICATION.md#screen-reader-walkthrough) on an installed reader, then test touch and Safari on devices. Obtain independent educational feedback on the cases and explanations.
 4. Hosting and submission need separate participant decisions. Before any deployment check resource limits, headers, streamed responses and the live demo. Keep hosted results separate from local evidence.
 
 Read [AGENTS.md](AGENTS.md), [state](docs/PROJECT_STATE.md), [backlog](docs/BACKLOG.md), [architecture](docs/ARCHITECTURE.md) and [limitations](docs/KNOWN_ISSUES.md) before resuming development. Continue the [session log](docs/evidence/README.md) with a new session ID. No automated continuation is configured.

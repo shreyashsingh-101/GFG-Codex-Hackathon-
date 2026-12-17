@@ -12,9 +12,18 @@ Exactly twelve foundations (event loop, closures, promises, state, effects, memo
 
 The participant revised the initial six-case scope for 0.2.0. Each category has ten repairs. Use JavaScript, React, Next.js, System Design and Full-Stack, the five visible labs. Require a minimum of three checks per case and a reproducible cross-machine handoff.
 
-## Market scan • provisional
+## Market scan • 17 December 2026
 
-Public positioning from prior knowledge, pending source checks. [Scrimba](https://scrimba.com) pairs instruction with interactive code, [Educative](https://www.educative.io) offers browser exercises, [react.gg](https://react.gg) and [Joy of React](https://www.joyofreact.com) focus on React practice, [CodeCrafters](https://codecrafters.io) uses implementation projects. Borrow the principle of active feedback. Our comparison question is whether the same input can be followed from a render through a queue to a sale. No exclusivity claim. Proxy denied these sites and the [challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) with 403. Check FrontendX, VisualizeJS, Code Executives, Under the Hood, SeeItFlow, Sysdojo, System Design Visualized and PRISM with confirmed URLs before drawing conclusions.
+This comparison uses public descriptions from the linked publishers. We did not evaluate paid content or measure learning outcomes. The links identify the specific products considered where names overlap.
+
+| Learning task              | What peers offer                                                                                                                                                                                                                                                                                                                                        | What to test in Orbit                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Learn by practising        | [Scrimba](https://scrimba.com/) combines projects and coding challenges. [Educative](https://www.educative.io/) offers interview preparation and system design courses. [CodeCrafters](https://codecrafters.io/) checks implementations submitted through Git.                                                                                          | Can learners explain a failed fixture and predict which other input breaks their proposed repair?                                   |
+| Understand the frontend    | [FrontendX](https://frontendx.dev/learn/javascript-foundations) asks learners to predict JavaScript output. [react.gg](https://react.gg/) and [The Joy of React](https://www.joyofreact.com/) teach React through interactive challenges and projects.                                                                                                  | Ask learners to compare their predicted callback order with an actual worker run and explain any difference.                        |
+| Visualise internals        | [VisualizeJS](https://visualizejs.com/about) and [Code Executives](https://github.com/mnaimfaizy/code-executives) cover multiple technologies visually. [Under the Hood](https://omarradwann.github.io/under-the-hood/) covers asynchronous work, React and Next.js. [SeeItFlow](https://seeitflow.com/) pairs explanations with animated walkthroughs. | Can learners follow one search input through the trace and distinguish an observed typing interval from a simulated database event? |
+| Explore failure under load | [sysdojo](https://learnsystem.design/playground/) exposes simulator parameters. [System Design Visualized](https://systemdesignvisualized.com/) demonstrates server and cache behaviour. [PRISM](https://www.prismhld.com/) simulates traffic on a proposed architecture.                                                                               | Hold shopper arrivals constant, change debounce, and ask learners to account for the difference in database queries.                |
+
+Interactive visuals and simulations are common. Our hypothesis centres on transfer across the same shop. A learner who fixes a stale search result should be able to explain why the change might leave backend load unchanged, then test a separate load reduction in EXP-001. An independent learner review is still needed.
 
 ## Evaluating the initial release
 
@@ -122,7 +131,37 @@ The cloud-02 continuation used the same disclosed model family and unknown effor
 
 Cloud-03 used GPT-6 as described by the Codex environment. Reasoning effort was not exposed. No model switch is claimed. C1–C2 used repository inspection, multi-file edits and terminal tests for policy evaluation. High effort would suit the outcome review. C3 used production Chromium, axe, screenshot inspection and regression tests. C4 used Git, release tooling and documentation generation for handoff. Medium effort would suit that packaging work. See SESSION_LOG.jsonl and CHALLENGE_VERIFICATION.md.
 
-# Verification record • 2026-12-16 UTC
+Windows C5 and G2 used the disclosed GPT-6 family with unknown effort. The GitHub connector checked the pushed SHA. Web browsing resolved the organiser, competitor and teaching sources. PowerShell and Playwright reproduced a keyboard failure across engines. An isolated Git export tested evidence portability. See [verification](VERIFICATION.md) and SESSION_LOG.jsonl.
+
+# Verification record
+
+## Windows continuation • 2026-12-17 UTC
+
+The GitHub connector returned **success** for [Verify run 3](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667), queried by push SHA ace1c051d6ea0668f37ef6d1a357f3d0698c74c3. The following checks cover newer local code through 68d13b7 on Windows x64, Node 24.14.1 and pnpm 11.25.0.
+
+| Check                          | Observed                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Frozen install and development | Clean dependency install. The dev server returned HTTP 200 at / and the SHA-256 of AGENTS.md was unchanged before and after serving.                                                                                                                                                                                                       |
+| Dependencies                   | Peer check passed. Both production and full pnpm audits reported no known vulnerabilities. All 68 Windows production package names, versions and declared licenses matched the amended inventory.                                                                                                                                          |
+| Static and unit checks         | Format, ESLint, strict TypeScript and 95 Vitest tests passed. Engine coverage reached 450/451 lines and 396/404 branches.                                                                                                                                                                                                                  |
+| Production                     | Next.js 16.5.2 webpack build passed. Playwright ran 39 tests per engine in Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. All 117 passed with three workers.                                                                                                                                                                       |
+| Interaction matrix             | 450 journeys across 50 cases, three widths (1440, 820 and 375 px) and three engines. Includes the rendered reference destination, starter failure, repair, result, layout, reset and retry. Separate tests exercised filters, keyboard operation, axe samples, immediate reload, duplicate recovery, storage failure and cross-tab writes. |
+
+**Windows portability, bc42a02.** The original checkout used automatic CRLF conversion. Prettier flagged 86 files including a participant prompt. The evidence assertion also showed a CRLF/LF mismatch. Git now checks out LF and the evidence reader normalises CRLF. The formatter excludes the participant prompt. An isolated index export passed the evidence check, still passed after converting the product spec and summary to CRLF, then failed as expected after adding a sentence to the spec.
+
+**Reference review, ea9748b.** On 17 December the web tool resolved all 38 original activity destinations. Eleven repairs linked to two general indexes. Reviewed replacements on MDN for DEBUG-008–016, [nearest-rank percentiles](https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function) for DEBUG-039 and [ordering versioned messages](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html) for DEBUG-044. The latter two illustrate related techniques. Orbit computes exact ranks on small arrays and models complete stock snapshots. All 46 distinct final destinations across the 65 definitions were in the reviewed set. The [market scan](../PRODUCT_SPEC.md) covers all 13 names in the brief. This was a source and topic review. Independent assessment of teaching quality remains open.
+
+**Keyboard regression, 68d13b7.** The original 114 browser tests passed. At 375 px, moving from the last menu link through Navigation to Toggle theme left the sidebar expanded over content. An initial test assumed identical link tab stops in WebKit. The revised test checks the common button path and reproduced the stale expanded state in all three engines. Focus outside the navigation and its trigger now closes the sidebar. Escape restores trigger focus. The destination main landmark carries the page title. Strict compilation caught an incompatible element comparison during the fix. The final containment check and the new browser test passed.
+
+### Screen-reader walkthrough
+
+Pending manual verification. Record OS, reader and browser versions, exact speech, focus and any missing or repeated announcements. No reader speech was captured in the automated run.
+
+1. In a fresh browser profile, open /#Debugging at a narrow width. Open Navigation and dismiss it with Escape. Confirm the trigger regains focus and announces its collapsed state.
+2. Select JavaScript and search for “free shipping”. Check that the updated count is announced. Open The disappearing zero and confirm the destination title and Implementation group are discoverable.
+3. Submit the starter, listen for retry feedback, then select fee ?? 9 and check again. Confirm the pass is announced. Reload, verify selection and progress, then reset and verify the earned pass remains.
+
+## Original archive • 2026-12-16 UTC
 
 **Local release candidate 0c85296**. Exported tracked sources using git archive into a fresh directory, separate from the working tree. Node 24.22.3, pnpm 11.25.0, Linux, system Chromium. Used the shared package store with no copied node_modules, .next or browser storage.
 
@@ -284,23 +323,25 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 
 # Limitations and remaining review
 
-- The participant must verify the official dates, current rules, public repository status, licenses and permitted submission format. The outbound proxy denied direct challenge, competitor, MDN, React and Next documentation pages. The Next package includes official documentation locally. External link reachability, the comparative research and independent educational review remain incomplete.
+- The [official page](https://www.geeksforgeeks.org/build-with-codex-access-code) specifies one month from the workshop. The workshop date and submission form details are still unconfirmed. Check eligibility, visibility, licenses and reporting before release. The [market scan](PRODUCT_SPEC.md) and reference review use publisher descriptions. Independent educational review remains open.
 - These are bounded teaching exercises. Build covers designing configurations and editing short schedules in JS-001. The editor accepts four statement forms and saves only the latest valid draft. Debugging uses selectable implementations. No arbitrary JavaScript/React execution, remote judge or certification. Definitions use structured text. The controlled examples omit browser task-source selection, detailed scheduler behaviour and full distributed transaction semantics.
 - Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
 - Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
-- Automated accessibility checks sample Chromium screens. Full screen-reader, Safari, Firefox, touch-device and hosted streaming behaviour remain unverified. No independent penetration testing or external review. Production requires host-level abuse limits.
+- Automated accessibility checks sample Playwright Chromium, Firefox and WebKit. Screen-reader speech, Safari, touch devices and hosted streaming still require direct testing. No independent penetration testing or external review. Production requires host-level abuse limits.
 - Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
 - Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the persistent store.
 
 # Participant checklist and judging map
 
-| Criterion from participant brief | Weight | Inspect                                                               |
-| -------------------------------- | ------ | --------------------------------------------------------------------- |
-| Lifecycle coverage and depth     | 30%    | LIFECYCLE_MATRIX.md, SESSION_LOG.jsonl and VERIFICATION.md            |
-| Codex capability fit             | 25%    | MODEL_USAGE.md and regressions in tests/app.spec.ts                   |
-| Model and effort discipline      | 20%    | MODEL_USAGE.md distinguishes recommendations from observations        |
-| Working result and craft         | 15%    | docs/RELEASE.md, tests/catalogue.test.ts and .github/workflows/ci.yml |
-| Problem and originality          | 10%    | docs/PRODUCT_SPEC.md, engines/shop.ts and content/missions.ts         |
+The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) was checked on 17 December 2026. It gives one month from the participant's workshop day, calls for solo work across eight stages and lists the weights below. It requires a public GitHub repository with history and AGENTS.md, a Codex evidence pack documenting stages and models, and either a live URL or a runnable release. The linked submission form was inaccessible to the research tool. Verify the fields and any additional terms before submission.
+
+| Judging criterion            | Weight | Inspect                                                               |
+| ---------------------------- | ------ | --------------------------------------------------------------------- |
+| Lifecycle coverage and depth | 30%    | LIFECYCLE_MATRIX.md, SESSION_LOG.jsonl and VERIFICATION.md            |
+| Codex capability fit         | 25%    | MODEL_USAGE.md and regressions in tests/app.spec.ts                   |
+| Model and effort discipline  | 20%    | MODEL_USAGE.md distinguishes recommendations from observations        |
+| Working result and craft     | 15%    | docs/RELEASE.md, tests/catalogue.test.ts and .github/workflows/ci.yml |
+| Problem and originality      | 10%    | docs/PRODUCT_SPEC.md, engines/shop.ts and content/missions.ts         |
 
 ## Three-minute demo
 
@@ -315,9 +356,11 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
-- [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
-- [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
-- [ ] Verify public repository visibility and inspect hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
+- [x] Check the public judging criteria, deliverables and deadline rule. Review [peer products](../PRODUCT_SPEC.md) and activity references.
+- [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
+- [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
+- [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
+- [ ] Obtain permission for public visibility, verify CI on the final public commit and record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.
 
 # Session checkpoints
@@ -401,3 +444,15 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - 2026-12-16T18:35:49.931Z · Review / C5 — Hosted annotations in 49873097886 identified one failed E2E check. A wrong prediction showed New instead of Needs practice after immediate reload. All 15 challenge groups passed.
 
 - 2026-12-16T18:39:00.627Z · Test / C5 — Reproduced the lost repair on a935089 with a competing tab. Early commit failed under contention 3/3. A session-scoped recovery list and transactional receipts passed 15/15 focused runs, the 95-test quality gate, build and all three repeated challenge runs.
+
+- 2026-12-17T07:08:17.841Z · Understand / C5 — GitHub push run for ace1c05 completed successfully. Windows checkout uses CRLF and has no pnpm on PATH.
+
+- 2026-12-17T07:15:43.465Z · Build / G2 — Reviewed the challenge page and all 38 distinct destinations. Replaced 11 broad index links with topic references and made each case source mandatory. The participant window is unconfirmed.
+
+- 2026-12-17T07:17:39.069Z · Plan / C5 — Self-review found no dismissal on focus leaving the sidebar. The fixed overlay can cover keyboard targets.
+
+- 2026-12-17T07:22:26.053Z · Test / C5 — A clean index export and mixed CRLF/LF passed. A substantive change correctly failed freshness verification. The participant prompt is unchanged.
+
+- 2026-12-17T07:22:26.095Z · Review / G2 — Resolved all 46 final reference destinations and reviewed 13 peer descriptions. Checked the official public requirements. Peer checks and both audits passed.
+
+- 2026-12-17T07:22:26.145Z · Test / C5 — The new test failed on all three engines before the fix. Build, 95 unit tests and 117 browser tests passed after correction, including 450 repair journeys.

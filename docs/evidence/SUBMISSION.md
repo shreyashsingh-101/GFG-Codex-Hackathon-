@@ -1,12 +1,14 @@
 # Participant checklist and judging map
 
-| Criterion from participant brief | Weight | Inspect                                                               |
-| -------------------------------- | ------ | --------------------------------------------------------------------- |
-| Lifecycle coverage and depth     | 30%    | LIFECYCLE_MATRIX.md, SESSION_LOG.jsonl and VERIFICATION.md            |
-| Codex capability fit             | 25%    | MODEL_USAGE.md and regressions in tests/app.spec.ts                   |
-| Model and effort discipline      | 20%    | MODEL_USAGE.md distinguishes recommendations from observations        |
-| Working result and craft         | 15%    | docs/RELEASE.md, tests/catalogue.test.ts and .github/workflows/ci.yml |
-| Problem and originality          | 10%    | docs/PRODUCT_SPEC.md, engines/shop.ts and content/missions.ts         |
+The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) was checked on 17 December 2026. It gives one month from the participant's workshop day, calls for solo work across eight stages and lists the weights below. It requires a public GitHub repository with history and AGENTS.md, a Codex evidence pack documenting stages and models, and either a live URL or a runnable release. The linked submission form was inaccessible to the research tool. Verify the fields and any additional terms before submission.
+
+| Judging criterion            | Weight | Inspect                                                               |
+| ---------------------------- | ------ | --------------------------------------------------------------------- |
+| Lifecycle coverage and depth | 30%    | LIFECYCLE_MATRIX.md, SESSION_LOG.jsonl and VERIFICATION.md            |
+| Codex capability fit         | 25%    | MODEL_USAGE.md and regressions in tests/app.spec.ts                   |
+| Model and effort discipline  | 20%    | MODEL_USAGE.md distinguishes recommendations from observations        |
+| Working result and craft     | 15%    | docs/RELEASE.md, tests/catalogue.test.ts and .github/workflows/ci.yml |
+| Problem and originality      | 10%    | docs/PRODUCT_SPEC.md, engines/shop.ts and content/missions.ts         |
 
 ## Three-minute demo
 
@@ -21,7 +23,9 @@
 
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
-- [ ] Participant confirms official one-month window includes actual development, individual status, current rules and submission format. Check model settings only if independently available.
-- [ ] Review the third-party inventory and verify source references, complete market checks and private reporting setup. Review evidence for privacy.
-- [ ] Verify public repository visibility and inspect hosted CI, record public commit and release links. Optional hosted deployment requires separate permission.
+- [x] Check the public judging criteria, deliverables and deadline rule. Review [peer products](../PRODUCT_SPEC.md) and activity references.
+- [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
+- [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
+- [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
+- [ ] Obtain permission for public visibility, verify CI on the final public commit and record public commit and release links. Optional hosted deployment requires separate permission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.

@@ -2,20 +2,20 @@
 
 See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_MATRIX.md) for checkpoints.
 
-| ID  | Priority | Depends     | Acceptance                                                                                                | Status                                                    |
-| --- | -------- | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| M0  | P0       | none        | Baseline and scope recorded                                                                               | Local baseline done, external research blocked            |
-| M1  | P0       | M0          | Strict app, catalogue, storage, CI                                                                        | Local checks pass, see C5 for hosted checks               |
-| M2  | P0       | M1          | Predict and replay event loop, persist success                                                            | Verified 8e945a4 and regression suite                     |
-| M3  | P0       | M2          | Bounded deterministic adapters and graph tests                                                            | Verified 92c7d58 and subsequent coverage gates            |
-| M4  | P1       | M3          | 12 lessons and six behaviour checks                                                                       | Implemented via aa86668 and tested                        |
-| M5  | P1       | M3          | Three comparable workloads and invariants                                                                 | Verified controlled scope, live search and stock examples |
-| M6  | P0       | M4 M5       | Release gates, review and evidence                                                                        | Local release workflow in R6, external gates open         |
-| G1  | P0       | Participant | Verify official window and current rules, review material for public disclosure                           | Pending                                                   |
-| G2  | P1       | Web access  | Verify competitor links and educational references against primary sources                                | Blocked by proxy                                          |
-| G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Pending                                                   |
-| G4  | P1       | G3          | Verify hosted accessibility, independent educational review and participant sign-off                      | Pending                                                   |
-| M7  | P2       | G1–4        | Choose one missing prerequisite and validate before expansion                                             | On hold                                                   |
+| ID  | Priority | Depends     | Acceptance                                                                                                | Status                                                                  |
+| --- | -------- | ----------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| M0  | P0       | none        | Baseline and scope recorded                                                                               | Done, see G1 and G2 for external checks                                 |
+| M1  | P0       | M0          | Strict app, catalogue, storage, CI                                                                        | Local checks pass, see C5 for hosted checks                             |
+| M2  | P0       | M1          | Predict and replay event loop, persist success                                                            | Verified 8e945a4 and regression suite                                   |
+| M3  | P0       | M2          | Bounded deterministic adapters and graph tests                                                            | Verified 92c7d58 and subsequent coverage gates                          |
+| M4  | P1       | M3          | 12 lessons and six behaviour checks                                                                       | Implemented via aa86668 and tested                                      |
+| M5  | P1       | M3          | Three comparable workloads and invariants                                                                 | Verified controlled scope, live search and stock examples               |
+| M6  | P0       | M4 M5       | Release gates, review and evidence                                                                        | Local release workflow in R6, external gates open                       |
+| G1  | P0       | Participant | Verify official window and current rules, review material for public disclosure                           | Public rules checked. Workshop date, form and disclosure review pending |
+| G2  | P1       | Web access  | Verify competitor links and educational references against primary sources                                | Done ea9748b and [market scan](PRODUCT_SPEC.md)                         |
+| G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Pending                                                                 |
+| G4  | P1       | G3          | Verify hosted accessibility, independent educational review and participant sign-off                      | Pending                                                                 |
+| M7  | P2       | G1–4        | Choose one missing prerequisite and validate before expansion                                             | On hold                                                                 |
 
 ## Second local release pass
 
@@ -28,16 +28,16 @@ See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_
 | R5  | P1       | Apply observed typing cadence to a matched simulated workload and inspect individual request paths.     |
 | R6  | P0       | Test a clean source archive, record local evidence, update handover and provide ZIP.                    |
 
-R1–R5 implemented and verified. See [lifecycle records](evidence/LIFECYCLE_MATRIX.md) and [test review](evidence/VERIFICATION.md). R6 outcome is recorded in PROJECT_STATE.md. G1–G4 remain external deliverables.
+R1–R5 implemented and verified. See [lifecycle records](evidence/LIFECYCLE_MATRIX.md) and [test review](evidence/VERIFICATION.md). R6 outcome is recorded in PROJECT_STATE.md. G1, G3 and G4 remain open.
 
 ## 0.2.0 participant-requested challenge expansion
 
-| ID  | Priority | Depends | Acceptance                                                                                           | Status                                                         |
-| --- | -------- | ------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| C1  | P0       | R6      | Preserve six IDs, add bounded fixtures and first two tracks                                          | Done d97ebca                                                   |
-| C2  | P0       | C1      | Ten cases in each of five labs with independent answer expectations                                  | Done 50f3c86                                                   |
-| C3  | P0       | C2      | Filter, restore, test all 50 three times, inspect keyboard paths and layout                          | Done a935089, [matrix](evidence/CHALLENGE_VERIFICATION.md)     |
-| C4  | P0       | C3      | Rebuild cleanly, provide completed and remaining tasks and transfer source                           | Pushed 7d21229, fresh clone verified. [Handoff](../HANDOFF.md) |
-| C5  | P1       | C4      | Confirm remote workflow, screen-reader behaviour, cross-browser results and current external sources | Open, requires additional access                               |
+| ID  | Priority | Depends | Acceptance                                                                                           | Status                                                               |
+| --- | -------- | ------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| C1  | P0       | R6      | Preserve six IDs, add bounded fixtures and first two tracks                                          | Done d97ebca                                                         |
+| C2  | P0       | C1      | Ten cases in each of five labs with independent answer expectations                                  | Done 50f3c86                                                         |
+| C3  | P0       | C2      | Filter, restore, test all 50 three times, inspect keyboard paths and layout                          | Done a935089, [matrix](evidence/CHALLENGE_VERIFICATION.md)           |
+| C4  | P0       | C3      | Rebuild cleanly, provide completed and remaining tasks and transfer source                           | Pushed 7d21229, fresh clone verified. [Handoff](../HANDOFF.md)       |
+| C5  | P1       | C4      | Confirm remote workflow, screen-reader behaviour, cross-browser results and current external sources | CI ace1c05 and three engines 68d13b7 verified. Screen reader pending |
 
 The participant explicitly approved this expansion and GitHub push. G1–G4 still apply to public delivery and submission. The original M4 describes the initial milestone.

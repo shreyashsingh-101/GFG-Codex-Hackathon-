@@ -1,4 +1,32 @@
-# Verification record • 2026-12-16 UTC
+# Verification record
+
+## Windows continuation • 2026-12-17 UTC
+
+The GitHub connector returned **success** for [Verify run 3](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667), queried by push SHA ace1c051d6ea0668f37ef6d1a357f3d0698c74c3. The following checks cover newer local code through 68d13b7 on Windows x64, Node 24.14.1 and pnpm 11.25.0.
+
+| Check                          | Observed                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Frozen install and development | Clean dependency install. The dev server returned HTTP 200 at / and the SHA-256 of AGENTS.md was unchanged before and after serving.                                                                                                                                                                                                       |
+| Dependencies                   | Peer check passed. Both production and full pnpm audits reported no known vulnerabilities. All 68 Windows production package names, versions and declared licenses matched the amended inventory.                                                                                                                                          |
+| Static and unit checks         | Format, ESLint, strict TypeScript and 95 Vitest tests passed. Engine coverage reached 450/451 lines and 396/404 branches.                                                                                                                                                                                                                  |
+| Production                     | Next.js 16.5.2 webpack build passed. Playwright ran 39 tests per engine in Chromium 160.0.8195.19, Firefox 162.0 and WebKit 27.2. All 117 passed with three workers.                                                                                                                                                                       |
+| Interaction matrix             | 450 journeys across 50 cases, three widths (1440, 820 and 375 px) and three engines. Includes the rendered reference destination, starter failure, repair, result, layout, reset and retry. Separate tests exercised filters, keyboard operation, axe samples, immediate reload, duplicate recovery, storage failure and cross-tab writes. |
+
+**Windows portability, bc42a02.** The original checkout used automatic CRLF conversion. Prettier flagged 86 files including a participant prompt. The evidence assertion also showed a CRLF/LF mismatch. Git now checks out LF and the evidence reader normalises CRLF. The formatter excludes the participant prompt. An isolated index export passed the evidence check, still passed after converting the product spec and summary to CRLF, then failed as expected after adding a sentence to the spec.
+
+**Reference review, ea9748b.** On 17 December the web tool resolved all 38 original activity destinations. Eleven repairs linked to two general indexes. Reviewed replacements on MDN for DEBUG-008–016, [nearest-rank percentiles](https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function) for DEBUG-039 and [ordering versioned messages](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html) for DEBUG-044. The latter two illustrate related techniques. Orbit computes exact ranks on small arrays and models complete stock snapshots. All 46 distinct final destinations across the 65 definitions were in the reviewed set. The [market scan](../PRODUCT_SPEC.md) covers all 13 names in the brief. This was a source and topic review. Independent assessment of teaching quality remains open.
+
+**Keyboard regression, 68d13b7.** The original 114 browser tests passed. At 375 px, moving from the last menu link through Navigation to Toggle theme left the sidebar expanded over content. An initial test assumed identical link tab stops in WebKit. The revised test checks the common button path and reproduced the stale expanded state in all three engines. Focus outside the navigation and its trigger now closes the sidebar. Escape restores trigger focus. The destination main landmark carries the page title. Strict compilation caught an incompatible element comparison during the fix. The final containment check and the new browser test passed.
+
+### Screen-reader walkthrough
+
+Pending manual verification. Record OS, reader and browser versions, exact speech, focus and any missing or repeated announcements. No reader speech was captured in the automated run.
+
+1. In a fresh browser profile, open /#Debugging at a narrow width. Open Navigation and dismiss it with Escape. Confirm the trigger regains focus and announces its collapsed state.
+2. Select JavaScript and search for “free shipping”. Check that the updated count is announced. Open The disappearing zero and confirm the destination title and Implementation group are discoverable.
+3. Submit the starter, listen for retry feedback, then select fee ?? 9 and check again. Confirm the pass is announced. Reload, verify selection and progress, then reset and verify the earned pass remains.
+
+## Original archive • 2026-12-16 UTC
 
 **Local release candidate 0c85296**. Exported tracked sources using git archive into a fresh directory, separate from the working tree. Node 24.22.3, pnpm 11.25.0, Linux, system Chromium. Used the shared package store with no copied node_modules, .next or browser storage.
 
