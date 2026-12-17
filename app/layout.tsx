@@ -5,7 +5,9 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // Browser tools can add a "hydrated" class before React attaches.
+    // Tolerate root attributes only. Keep body and app diagnostics active.
+    <html lang="en" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
