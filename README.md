@@ -4,7 +4,7 @@
 
 Why would changing a React handler reduce database load? Follow a search in a synthetic shop, compare the same workload with different policies and test a fix. Twelve foundations, 50 experiments and 50 debugging challenges share a prerequisite map, step-through traces and local checks.
 
-![Workspace with the search experiment and progress panel](docs/evidence/experiment-home.png)
+![Workspace with the search experiment and progress panel](docs/evidence/catalogue-dashboard.png)
 
 [Continue on another machine](HANDOFF.md) · [50-case verification matrix](docs/evidence/CHALLENGE_VERIFICATION.md)
 
@@ -19,7 +19,9 @@ pnpm dev
 
 Open the address printed by Next. No account, secrets, paid service or database required. For production use `pnpm build` then `pnpm start`. See [release notes](docs/RELEASE.md).
 
-Choose **Experiments** in the sidebar or **All 50 experiments** on the dashboard. Each lab has ten. For example, open [React experiments](http://localhost:3000/#Experiments/React) and select **Show the correct subtotal immediately**. Compare commits and stale frames when deriving the total during render with two edits per group. Press **Check design**, then **Finish** to see the totals. [Browse the library screenshot](docs/evidence/experiment-library.png) or [view the experiment](docs/evidence/experiment-react.png).
+Each topic on the dashboard has separate progress links. [Lessons](docs/evidence/catalogue-lessons.png) introduce a concept and ask for a prediction. Experiments pair **Theory** with a **Practical** comparison and a design target. Debug challenges ask you to reproduce and repair an incident. The first four topics have three lessons each. Full-Stack applies those ideas in experiments and challenges.
+
+Choose **Experiments** in the sidebar or **All 50 experiments** on the dashboard. Each lab has ten. For example, open [React experiments](http://localhost:3000/#Experiments/React) and select **Show the correct subtotal immediately**. Compare commits and stale frames when deriving the total during render with three edits per group. Press **Check design**, then **Finish** to see the totals. [Browse the library screenshot](docs/evidence/catalogue-experiments.png) or [view the experiment](docs/evidence/guide-experiment.png).
 
 1. Start JavaScript → Event loop. Predict console order before stepping. In the editor, schedule four logs to produce DABC using all three scheduling categories.
 2. Open Debug challenges. Each of JavaScript, React, Next.js, System Design and Full-Stack has ten cases. Try Full-Stack → The search race condition. Inspect both arrivals, repair and check.
@@ -27,6 +29,8 @@ Choose **Experiments** in the sidebar or **All 50 experiments** on the dashboard
 4. Change server versus client reads, parallelism and progressive delivery in the catalogue experiment. Open the live example and compare its measured read times with the model.
 
 [Challenge library](docs/evidence/cases.png) · [Double checkout trace](docs/evidence/repair.png) · [Search lab screenshot](docs/evidence/search.png) · [Knowledge map screenshot](docs/evidence/map.png)
+
+Switch themes using the button at the top right. Your preference, completed checks, attempt counts and settings stay in the current browser on the same site. A phone, a different port or a hosted URL has separate storage. [See a mobile experiment in dark mode](docs/evidence/guide-mobile.png).
 
 ## Engineering
 

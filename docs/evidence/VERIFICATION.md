@@ -1,5 +1,28 @@
 # Verification record
 
+## Catalogue and reload checks • 17 December 2026
+
+Local app revision `34a561c` used Windows, Node 24.14.1 and pnpm 11.25.0. The development server was already running on port 3000. The browser tests launched the production build separately on port 3100.
+
+**Reproduction.** Before the changes the mobile dashboard acquired a solid outline on reload. The dark theme reset and a successful EXP-004 check returned to New with IndexedDB blocked. All three new regression tests failed against the previous build. Route focus now skips the first render. Keyboard focus remains visible on the navigation button after Tab. The development hydration script passed with a clean document and a browser-added HTML class, including a dark reload. AGENTS.md retained its SHA-256 hash.
+
+**Catalogue.** The [review sheet](CATALOGUE.md) was assembled from links in the rendered libraries. All 112 IDs and titles are unique. Every prerequisite resolves to an earlier item. The library test checks each group and verifies every lesson asks for a prediction and every experiment has a distinct concept, explanation and practical question. NEXT-003 predicts product visibility, while EXP-002 checks the delivery design. The earlier pass history stays intact.
+
+| Topic         | Lessons | Experiments | Debug challenges | Total |
+| ------------- | ------: | ----------: | ---------------: | ----: |
+| JavaScript    |       3 |          10 |               10 |    23 |
+| React         |       3 |          10 |               10 |    23 |
+| Next.js       |       3 |          10 |               10 |    23 |
+| System Design |       3 |          10 |               10 |    23 |
+| Full-Stack    |       0 |          10 |               10 |    20 |
+| Total         |      12 |          50 |               50 |   112 |
+
+**Verification.** Frozen install, formatting, lint, strict type checks and production build passed. Peer checks reported no issues. The dependency audit reported no known vulnerabilities. All 148 Vitest tests passed across nine files. Coverage for the instrumented engine files was 654/656 lines and 522/528 branches. The first three-engine run exposed two failures in 153 checks. A topic change remounted the filter controls and could clear an immediate search. Keeping the controls mounted within one library corrected the problem. Added regressions for search scope and 129 offline edits.
+
+`pnpm e2e --browser=all --workers=3 --reporter=list` then passed 159/159 tests in 1.8 minutes. Each engine ran 53 tests including the 360 px replay of every activity, keyboard navigation, sampled axe checks, local storage fallback, recovery after missing or malformed storage, dark mode, progress and all 14 dashboard links. These automated checks leave physical-device testing, screen-reader speech, teaching quality and hosted behaviour for separate review.
+
+**Production screenshots.** [Dashboard](catalogue-dashboard.png) · [Lessons](catalogue-lessons.png) · [React experiments](catalogue-experiments.png) · [Theory and practical](guide-experiment.png) · [Mobile dark mode](guide-mobile.png)
+
 ## Experiment library and development hydration • 17 December 2026
 
 The [remote workflow on 9edb3ac](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50010615940) succeeded. The following results cover newer local code through 517f2f2. The participant clarified that ten per category meant experiments. C1–C4 had produced ten repairs per category and left only three experiments.

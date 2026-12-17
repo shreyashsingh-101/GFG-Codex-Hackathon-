@@ -31,7 +31,9 @@ Start at JS-001 and compare a prediction with browser callbacks. Correct an out-
 
 # Architecture at 0.2.0
 
-The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, five topic accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+
+The dashboard, libraries and map group the same validated registry by activity kind and topic through content/library.ts. Topic bookmarks lead to lessons where available. Full-Stack opens its experiment list. The catalogue order used for recommendations stays independent of presentation. The search and difficulty controls survive a topic change within a library. Switching libraries clears those controls. Initial load leaves focus alone. Internal navigation focuses the named main landmark, with keyboard outlines on interactive controls.
 
 ## Registration and checking
 
@@ -48,7 +50,9 @@ components/Lab.tsx validates controls and memoizes execution. Adapters are synch
 
 ## Persistence and trust
 
-IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
+The root layout sets the theme from the allowlisted localStorage preference `playground:theme` before the first paint. The toggle reads that attribute after hydration and follows storage events from other tabs. It warns when a new preference cannot persist.
+
+IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. After a successful transaction a validated copy of progress and recent receipts goes to `playground:progress:v1` in localStorage. This can seed a missing database. If IndexedDB fails, the workspace loads the copy and records a compact per-activity batch in `playground:offline`. Recovery merges the batch into the database with a receipt and removes the saved batch on completion. The existing sessionStorage journal still covers interrupted writes. If storage is blocked, the workspace warns and remains usable in memory. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
 
 ## Release 0.1.0 changes
 
@@ -119,6 +123,10 @@ A second review reopened build and test after the alpha. The participant asked t
 
 The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT_SPEC.md and decision 8. C1 (d97ebca) introduced shared case fixtures. C2 (50f3c86) filled all tracks and added the test key. C3 (a935089) added category views and a production browser matrix to the existing E2E command. C4 covers archive verification, the [per-case report](CHALLENGE_VERIFICATION.md) and [handoff](../../HANDOFF.md). Remote Actions and public hosting require separate verification.
 
+## Local catalogue and storage
+
+After the experiment count correction at 517f2f2, P1 at 34a561c covered the reported reload outline, progress persistence, activity types and experiment introductions. See the [112-activity review sheet](CATALOGUE.md), [browser checks](VERIFICATION.md) and [handoff](../../HANDOFF.md). The review sheet is an inventory for the participant. Educational sign-off is pending.
+
 # Model and capability matrix
 
 E1–E2 used the disclosed GPT-6 family, with effort unknown. Local logs, the installed Next.js documentation and a Playwright injection isolated the hydration warning. Typed models, Vitest, browser regression tests and screenshot review checked the experiment correction. The GitHub connector checked the preceding remote commit and web browsing verified two new source links. See [verification](VERIFICATION.md).
@@ -141,7 +149,32 @@ Cloud-03 used GPT-6 as described by the Codex environment. Reasoning effort was 
 
 Windows C5 and G2 used the disclosed GPT-6 family with unknown effort. The GitHub connector checked the pushed SHA. Web browsing resolved the organiser, competitor and teaching sources. PowerShell and Playwright reproduced a keyboard failure across engines. An isolated Git export tested evidence portability. See [verification](VERIFICATION.md) and SESSION_LOG.jsonl.
 
+Windows P1 used the disclosed GPT-6 family with effort unavailable. Parallel Codex agents drafted topic guides and helped audit the catalogue and knowledge map. The main session integrated these changes, checked the local Next.js theme guidance, inspected desktop and mobile screenshots, reproduced the reload failures and tested the production build across three browser engines. The participant’s independent teaching review remains open.
+
 # Verification record
+
+## Catalogue and reload checks • 17 December 2026
+
+Local app revision `34a561c` used Windows, Node 24.14.1 and pnpm 11.25.0. The development server was already running on port 3000. The browser tests launched the production build separately on port 3100.
+
+**Reproduction.** Before the changes the mobile dashboard acquired a solid outline on reload. The dark theme reset and a successful EXP-004 check returned to New with IndexedDB blocked. All three new regression tests failed against the previous build. Route focus now skips the first render. Keyboard focus remains visible on the navigation button after Tab. The development hydration script passed with a clean document and a browser-added HTML class, including a dark reload. AGENTS.md retained its SHA-256 hash.
+
+**Catalogue.** The [review sheet](CATALOGUE.md) was assembled from links in the rendered libraries. All 112 IDs and titles are unique. Every prerequisite resolves to an earlier item. The library test checks each group and verifies every lesson asks for a prediction and every experiment has a distinct concept, explanation and practical question. NEXT-003 predicts product visibility, while EXP-002 checks the delivery design. The earlier pass history stays intact.
+
+| Topic         | Lessons | Experiments | Debug challenges | Total |
+| ------------- | ------: | ----------: | ---------------: | ----: |
+| JavaScript    |       3 |          10 |               10 |    23 |
+| React         |       3 |          10 |               10 |    23 |
+| Next.js       |       3 |          10 |               10 |    23 |
+| System Design |       3 |          10 |               10 |    23 |
+| Full-Stack    |       0 |          10 |               10 |    20 |
+| Total         |      12 |          50 |               50 |   112 |
+
+**Verification.** Frozen install, formatting, lint, strict type checks and production build passed. Peer checks reported no issues. The dependency audit reported no known vulnerabilities. All 148 Vitest tests passed across nine files. Coverage for the instrumented engine files was 654/656 lines and 522/528 branches. The first three-engine run exposed two failures in 153 checks. A topic change remounted the filter controls and could clear an immediate search. Keeping the controls mounted within one library corrected the problem. Added regressions for search scope and 129 offline edits.
+
+`pnpm e2e --browser=all --workers=3 --reporter=list` then passed 159/159 tests in 1.8 minutes. Each engine ran 53 tests including the 360 px replay of every activity, keyboard navigation, sampled axe checks, local storage fallback, recovery after missing or malformed storage, dark mode, progress and all 14 dashboard links. These automated checks leave physical-device testing, screen-reader speech, teaching quality and hosted behaviour for separate review.
+
+**Production screenshots.** [Dashboard](catalogue-dashboard.png) · [Lessons](catalogue-lessons.png) · [React experiments](catalogue-experiments.png) · [Theory and practical](guide-experiment.png) · [Mobile dark mode](guide-mobile.png)
 
 ## Experiment library and development hydration • 17 December 2026
 
@@ -339,6 +372,8 @@ See [selected runner output](artifacts/a935089.txt), [logic checks](../../tests/
 
 **Local correction after 9edb3ac.** The dashboard now opens ten experiments per category. The three original Full-Stack experiments and 47 new exercises bring the total to 112 activities including 12 lessons and 50 repairs. Prior progress remains keyed by ID, so the percentage can fall. The previously pushed release and older ZIP files do not include this correction.
 
+The local catalogue pass separates predictions, design experiments and repair cases. All 50 experiments include a concept explanation and a practical comparison. NEXT-003 now checks product visibility timing. Earlier passes carry forward. Check the theme and a completed activity after a reload on the same origin. See [verification](evidence/VERIFICATION.md).
+
 The initial 0.2.0 milestone added 44 interview-style repairs, bringing that library to ten per lab. Browse, filter and follow progress by category. The original 12 lessons, six repairs and three experiments keep their IDs and saved choices. See [handoff](../HANDOFF.md) and [per-case verification](evidence/CHALLENGE_VERIFICATION.md). Reproduce using Node 24 and pnpm 11.25.0 on a clean source checkout. The earlier 0.1.0 release added the bounded callback editor, live React and Next.js observations, measured typing input, a linked topic map and practice history. It fixed reversed flash-sale policies in the alpha. Repeat EXP-003 if you used that version.
 
 From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm release:verify`. It creates a uniquely named sibling folder, tests the ZIP, prints its SHA-256 digest and runs the full sequence inside the extracted tree. Provide an installed Playwright browser or set CHROMIUM to a compatible system executable. The script requires a writable parent. Downloaded ZIPs contain source, not Git metadata. For those, follow the manual instructions below.
@@ -356,10 +391,10 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - The [official page](https://www.geeksforgeeks.org/build-with-codex-access-code) specifies one month from the workshop. The workshop date and submission form details are still unconfirmed. Check eligibility, visibility, licenses and reporting before release. The [market scan](PRODUCT_SPEC.md) and reference review use publisher descriptions. Independent educational review remains open.
 - These are bounded teaching exercises. Build covers designing configurations and editing short schedules in JS-001. The editor accepts four statement forms and saves only the latest valid draft. Debugging uses selectable implementations. No arbitrary JavaScript/React execution, remote judge or certification. Definitions use structured text. The controlled examples omit browser task-source selection, detailed scheduler behaviour and full distributed transaction semantics.
 - Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
-- Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs see changes after reload.
+- Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs pick up theme changes immediately and progress after reload. NEXT-003 now checks a prediction. Earlier passes and settings are retained.
 - Automated accessibility checks sample Playwright Chromium, Firefox and WebKit. Screen-reader speech, Safari, touch devices and hosted streaming still require direct testing. No independent penetration testing or external review. Production requires host-level abuse limits.
 - Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
-- Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the persistent store.
+- Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the primary store. localStorage carries a validated backup and an offline batch when possible. Multiple tabs editing the fallback concurrently can overwrite one another. Editor drafts require IndexedDB.
 - The development log showed a browser-added class on the HTML element. The layout tolerates root attribute mismatches, including future differences on that element. The exact injector is unknown. The development check covers clean and modified documents. Body and descendant diagnostics remain enabled.
 - EXP-004 to EXP-050 model finite two-control scenarios. Their timings and operation counts illustrate assumptions in each exercise. No new live browser instrumentation or real backend workloads were added.
 
@@ -385,6 +420,11 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 - 2:35–3:00. Show real test output, the multi-tab regression and the evidence matrix. Explain how a single decision propagates across layers.
 
 ## Before submitting
+
+The participant plans to submit on 21 December 2026. The organiser’s exact deadline still depends on the workshop date.
+
+- [ ] Finish physical-device testing and the [catalogue review](CATALOGUE.md). Confirm keyboard focus, reload behaviour and the visibility of every experiment’s two sections on a phone.
+- [ ] Check the participant's deployed URL, if provided, on a fresh browser. Local progress belongs to the original origin.
 
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
@@ -496,3 +536,7 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 - 2026-12-17T08:45:45.959Z · Review / E1 — Development Chromium passed the clean and injected class checks with root-only tolerance. The exact injector remains unknown. AGENTS.md retained the same hash.
 
 - 2026-12-17T08:45:46.001Z · Test / E2 — All 309 new option combinations exercised. Fixed the reversed subtotal policy and test selectors. Build, 143 Vitest and 135 browser tests passed locally across three engines. GitHub Verify succeeded on the preceding 9edb3ac.
+
+- 2026-12-17T08:56:46.575Z · Understand / P1 — The current catalogue reports 112 activities. The dashboard focuses main on initial mount and theme state starts in memory.
+
+- 2026-12-17T12:19:19.384Z · Test / P1 — Reproduced the dashboard outline, theme reset and missing fallback progress. Fixed category search losing input. All 148 unit and 159 browser tests passed locally. Verified 12 lessons, 50 guided experiments and 50 challenges.

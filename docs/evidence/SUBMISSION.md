@@ -21,6 +21,11 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 
 ## Before submitting
 
+The participant plans to submit on 21 December 2026. The organiser’s exact deadline still depends on the workshop date.
+
+- [ ] Finish physical-device testing and the [catalogue review](CATALOGUE.md). Confirm keyboard focus, reload behaviour and the visibility of every experiment’s two sections on a phone.
+- [ ] Check the participant's deployed URL, if provided, on a fresh browser. Local progress belongs to the original origin.
+
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [x] Check the public judging criteria, deliverables and deadline rule. Review [peer products](../PRODUCT_SPEC.md) and activity references.

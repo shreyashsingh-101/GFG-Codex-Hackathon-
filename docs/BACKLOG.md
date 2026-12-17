@@ -52,3 +52,7 @@ The participant clarified the intended scope after 9edb3ac. Earlier C1–C4 work
 | E2  | P0       | Ten experiments per lab, accessible from the dashboard and sidebar, with progress and working targets | Implemented locally, see [verification](evidence/VERIFICATION.md) |
 
 The remaining release gates still apply to further expansion, publishing and submission.
+
+## Local catalogue review
+
+P1 completed at 34a561c. The dashboard keeps focus off the page on reload. Theme, settings and progress survive browser reload where storage is available. The three libraries share a verified inventory. Every experiment has a theory explanation, practical comparison and design target. See [test evidence](evidence/VERIFICATION.md). Physical-device testing is in progress. Participant educational review, screen-reader testing and hosted checks remain open. Keep the revision local pending approval after testing.

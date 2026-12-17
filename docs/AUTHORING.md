@@ -4,7 +4,7 @@ See JS-001 in content/index.ts and its matching tests/core.test.ts. Use define w
 
 ## Worked registration
 
-Compare NEXT-003 in content/foundations.ts and EXP-002 in content/missions.ts. Both reuse shop.catalogue. NEXT-003 introduces delivery and EXP-002 reframes it as a design constraint. The seven controls have the same order (network, products, stock, render location, parallel reads, progressive delivery, warm cache). The default blocking server model fails early visibility. The EXP-002 test uses [100, 200, 300, 1, 1, 0, 0]. A client shell appears at 100 ms and parallel reads finish at 500 ms, beating the 700 ms serial baseline. The corresponding scheduling logic and trace lanes require no second component.
+Compare NEXT-003 in content/foundations.ts and EXP-002 in content/missions.ts. Both use the same waterfall model. NEXT-003 asks the learner to predict when products first appear via shop.productsPrediction. With the default settings the answer is 950 ms. Changing only delivery to Progressive gives 450 ms. EXP-002 uses shop.catalogue to check a design constraint. The seven controls have the same order (network, products, stock, render location, parallel reads, progressive delivery, warm cache). The default blocking server model fails early visibility. The EXP-002 test uses [100, 200, 300, 1, 1, 0, 0]. A client shell appears at 100 ms and parallel reads finish at 500 ms, beating the 700 ms serial baseline. The corresponding scheduling logic and trace lanes require no second component.
 
 To add ordinary content after the scope gate opens, append a define call to the relevant array using a compatible adapter. Add its independent expected outcome to tests/catalogue.test.ts as part of the reviewed inventory change. Add targeted tests for newly introduced semantics. Use pnpm check, pnpm build and pnpm e2e. Never edit the release-count expectations to hide an unexpected removal.
 
@@ -19,7 +19,8 @@ Start with EXP-004 in [javascript.ts](../content/experiments/javascript.ts) and 
 1. Define the pure calculation in [experiments.ts](../engines/experiments.ts). Reuse a compatible adapter with fixed workload parameters, or use an illustrative sequence for ordered steps. Never mark a computed result as a browser observation.
 2. Define two finite option lists. Numbers supply numeric parameters and strings supply zero-based indices. The first pair is the starter. Preserve positions after release because they are saved locally.
 3. Supply a nonempty list of numeric metric targets. Require a result that fails at the starter and succeeds for a reachable design. Check that reducing the workload or dropping requests cannot produce an unintended pass.
-4. Calculate a solution independently in [experiment-answers.ts](../tests/experiment-answers.ts). Include a before and after value. Exercise every combination in the unit suite and check the library, keyboard controls, reset and progress in the browser. Update the inventory and handoff for the approved change.
+4. Add a guide under the same ID in [content/guides](../content/guides/index.ts). Supply a concise concept, an explanation of the mechanism and a practical comparison with valid control values and an observation question. Separate the comparison from the design target. Verify the predicted effect against the model. Catalogue validation requires guides for experiments only.
+5. Calculate a solution independently in [experiment-answers.ts](../tests/experiment-answers.ts). Include a before and after value. Exercise every combination in the unit suite and check the library, keyboard controls, reset and progress in the browser. Update the inventory and handoff for the approved change.
 
 ## Add a repair case
 

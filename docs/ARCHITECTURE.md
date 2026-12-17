@@ -1,6 +1,8 @@
 # Architecture at 0.2.0
 
-The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, four domain accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, five topic accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
+
+The dashboard, libraries and map group the same validated registry by activity kind and topic through content/library.ts. Topic bookmarks lead to lessons where available. Full-Stack opens its experiment list. The catalogue order used for recommendations stays independent of presentation. The search and difficulty controls survive a topic change within a library. Switching libraries clears those controls. Initial load leaves focus alone. Internal navigation focuses the named main landmark, with keyboard outlines on interactive controls.
 
 ## Registration and checking
 
@@ -17,7 +19,9 @@ components/Lab.tsx validates controls and memoizes execution. Adapters are synch
 
 ## Persistence and trust
 
-IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. Unavailable storage warns and retains in-memory state. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
+The root layout sets the theme from the allowlisted localStorage preference `playground:theme` before the first paint. The toggle reads that attribute after hydration and follows storage events from other tabs. It warns when a new preference cannot persist.
+
+IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. After a successful transaction a validated copy of progress and recent receipts goes to `playground:progress:v1` in localStorage. This can seed a missing database. If IndexedDB fails, the workspace loads the copy and records a compact per-activity batch in `playground:offline`. Recovery merges the batch into the database with a receipt and removes the saved batch on completion. The existing sessionStorage journal still covers interrupted writes. If storage is blocked, the workspace warns and remains usable in memory. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
 
 ## Release 0.1.0 changes
 
