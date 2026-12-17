@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ArrowRight,
+  BriefcaseBusiness,
   Check,
   Lightbulb,
   RotateCcw,
@@ -145,7 +146,16 @@ export function Tutorial() {
       </div>
       <section className="mt-4">
         <h2>Choose your next activity</h2>
-        <div className="grid gap-x-5 md:grid-cols-3">
+        <p>
+          Open the{" "}
+          <a className="link underline" href="#Curriculum">
+            curriculum
+          </a>{" "}
+          and choose one of seven tracks. Expand a module to see the topics,
+          prerequisites, sources and available practice. Search across tracks by
+          skill or problem title.
+        </p>
+        <div className="grid gap-x-5 md:grid-cols-2">
           {kinds.map((kind) => {
             const Icon = typeIcons[kind];
             return (
@@ -157,6 +167,18 @@ export function Tutorial() {
               </div>
             );
           })}
+          <div>
+            <a href="#Interviews" className="kind Interviews">
+              <BriefcaseBusiness aria-hidden /> Interview problem{" "}
+              <ArrowRight aria-hidden />
+            </a>
+            <p>
+              Read the brief, then solve it in your own editor with JavaScript
+              or SQL, or sketch the requested design. Use the example and tick
+              each review criterion you meet. Your checklist stays in this
+              browser, separate from your passed checks.
+            </p>
+          </div>
         </div>
         <p>
           Follow the experiments from Beginner through Intermediate to Advanced.

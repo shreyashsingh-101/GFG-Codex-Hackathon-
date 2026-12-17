@@ -1,9 +1,16 @@
 "use client";
 import { KnowledgeMap } from "../components/KnowledgeMap";
+import { Curriculum, trackIcons } from "../components/Curriculum";
+import { InterviewLibrary, ProblemPage } from "../components/Interviews";
+import { useReviews } from "../components/reviews";
+import { interviewFor, trackFor } from "../content/study";
+import { tracks } from "../content/curriculum";
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import {
   GraduationCap,
+  BriefcaseBusiness,
+  ListTree,
   Layers,
   LayoutDashboard,
   BookOpen,
@@ -19,12 +26,14 @@ import { empty, record, skill, type Activity } from "../engines/progress";
 import { Lab } from "../components/Lab";
 import { categories } from "../content/challenges/case";
 import { byId, kindOf, libraryRoute, topicOf } from "../content/library";
-import { Dashboard, ProgressPage, topicIcons } from "../components/Dashboard";
+import { Dashboard, ProgressPage } from "../components/Dashboard";
 import { Library } from "../components/Library";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { Tutorial } from "../components/Tutorial";
 const nav = [
   "Overview",
+  "Curriculum",
+  "Interviews",
   "Lessons",
   "Experiments",
   "Debugging",
@@ -34,15 +43,17 @@ const nav = [
 ];
 const icons = [
   LayoutDashboard,
+  ListTree,
+  BriefcaseBusiness,
   BookOpen,
   FlaskConical,
   Bug,
   Waypoints,
   ChartNoAxesColumn,
   GraduationCap,
-  ...topicIcons,
+  ...trackIcons,
 ];
-const pages = [...nav, ...categories];
+const pages = [...nav, ...tracks.map((t) => t.title)];
 const hash = () => location.hash.slice(1).replaceAll("%20", " ") || nav[0];
 function subscribe(f: () => void) {
   window.addEventListener("hashchange", f);
@@ -51,21 +62,38 @@ function subscribe(f: () => void) {
 export default function Page() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const route = useSyncExternalStore(subscribe, hash, () => nav[0]);
+  const review = useReviews();
   const library = libraryRoute(route);
+  const [view, slug, unit] = route.split("/");
+  const problem = interviewFor(route);
+  const track = trackFor(slug);
+  const directory =
+    (view === "Curriculum" || view === "Interviews") &&
+    (!slug || track) &&
+    (!unit ||
+      (view === "Curriculum" && track?.modules.some((u) => u.id === unit))) &&
+    route.split("/").length <= 3;
   const wholeCourse = /^Course\/EXP-\d{3}$/.test(route);
   const item = byId(wholeCourse ? route.split("/")[1] : route);
   const map = route === "Knowledge map" || route.startsWith("Knowledge map/");
-  const page = library?.kind ?? (map ? "Knowledge map" : route);
+  const page =
+    library?.kind ??
+    (map ? "Knowledge map" : problem ? "Interviews" : directory ? view : route);
   const title =
     item?.title ??
+    problem?.title ??
     (page === "Debugging"
       ? "Debug challenges"
       : page === "Overview"
         ? "Engineering Playground"
-        : page);
+        : page === "Interviews"
+          ? "Interview problems"
+          : page);
   const active = item
     ? kindOf(item)
-    : (categories.find((c) => c === route) ?? page);
+    : page === "Curriculum" && track
+      ? track.title
+      : (categories.find((c) => c === route) ?? page);
   const previous = useRef(route);
   const [menu, toggle] = useState(false),
     [p, set] = useState(empty),
@@ -146,14 +174,19 @@ export default function Page() {
             const Icon = icons[i] ?? BookOpen;
             return (
               <div key={d}>
-                {i === nav.length && <small>Learning labs</small>}
+                {i === nav.length && <small>Study tracks</small>}
                 <a
-                  href={"./#" + d}
+                  href={
+                    "./#" +
+                    (i < nav.length
+                      ? d
+                      : "Curriculum/" + tracks[i - nav.length].id)
+                  }
                   aria-current={active === d ? "page" : undefined}
                   onClick={() => toggle(false)}
                 >
                   <Icon />
-                  {i === 3 ? "Debug challenges" : d}
+                  {d === "Debugging" ? "Debug challenges" : d}
                 </a>
               </div>
             );
@@ -214,16 +247,32 @@ export default function Page() {
               practice={skill(p, item.id)}
             />
           ) : map ? (
-            <KnowledgeMap id={route.split("/")[1]} progress={p} />
+            <KnowledgeMap
+              id={route.split("/")[1]}
+              progress={p}
+              reviews={review.reviews}
+            />
+          ) : problem ? (
+            <ProblemPage problem={problem} review={review} />
           ) : (
             <>
               <h1>{title}</h1>
               {page === "Overview" ? (
-                <Dashboard progress={p} />
+                <Dashboard progress={p} reviews={review.reviews} />
+              ) : page === "Curriculum" ? (
+                <Curriculum
+                  key={route}
+                  track={track ?? tracks[0]}
+                  selected={unit}
+                  passed={p.passed}
+                  reviews={review.reviews}
+                />
+              ) : page === "Interviews" ? (
+                <InterviewLibrary track={track} reviews={review.reviews} />
               ) : page === "Tutorial" ? (
                 <Tutorial />
               ) : page === "Progress" ? (
-                <ProgressPage progress={p} />
+                <ProgressPage progress={p} reviews={review.reviews} />
               ) : library ? (
                 <Library key={library.kind} {...library} progress={p} />
               ) : (

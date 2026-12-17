@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  BriefcaseBusiness,
+  ListTree,
   Atom,
   Boxes,
   Braces,
@@ -8,6 +10,15 @@ import {
   Server,
 } from "lucide-react";
 import { catalogue } from "../content";
+import { interviews } from "../content/interviews";
+import { tracks } from "../content/curriculum";
+import {
+  reviewedCount,
+  reviewState,
+  trackProblems,
+  units,
+  type Reviews,
+} from "../content/study";
 import { categories } from "../content/challenges/case";
 import {
   byId,
@@ -71,7 +82,8 @@ function ProgressSummary({ progress }: { progress: Progress }) {
   );
 }
 
-export function Dashboard({ progress }: { progress: Progress }) {
+type OverviewProps = { progress: Progress; reviews: Reviews };
+export function Dashboard({ progress, reviews }: OverviewProps) {
   const next = recommend(learningOrder, progress.passed) ?? catalogue[0];
   const latest = byId(progress.recent[0]) ?? next;
   const nextExperiment = course.find((i) => !progress.passed.includes(i.id));
@@ -113,6 +125,29 @@ export function Dashboard({ progress }: { progress: Progress }) {
             All {itemsFor("Experiments").length} experiments
           </a>
         </div>
+      </div>
+      <div className="study-entry">
+        <a href="#Curriculum">
+          <ListTree aria-hidden />
+          <span>
+            <b>Explore the curriculum</b>
+            <span>
+              {tracks.length} tracks · {units.length} modules
+            </span>
+          </span>
+          <ArrowRight aria-hidden />
+        </a>
+        <a href="#Interviews">
+          <BriefcaseBusiness aria-hidden />
+          <span>
+            <b>Senior interview problems</b>
+            <span>
+              {reviewedCount(interviews, reviews)} of {interviews.length}{" "}
+              self-reviewed
+            </span>
+          </span>
+          <ArrowRight aria-hidden />
+        </a>
       </div>
       <div className="homegrid">
         <div>
@@ -186,7 +221,10 @@ export function Dashboard({ progress }: { progress: Progress }) {
   );
 }
 
-export function ProgressPage({ progress }: { progress: Progress }) {
+export function ProgressPage({ progress, reviews }: OverviewProps) {
+  const partial = interviews.filter(
+    (problem) => reviewState(problem, reviews) === "In review",
+  );
   const next = recommend(learningOrder, progress.passed);
   const recent = progress.recent.map((id) => byId(id)!);
   return (
@@ -226,6 +264,40 @@ export function ProgressPage({ progress }: { progress: Progress }) {
         </section>
         <ProgressSummary progress={progress} />
       </div>
+      <section className="mt-6">
+        <div className="track-heading">
+          <h2>Interview self-reviews</h2>
+          <a href="#Interviews" className="link">
+            All problems <ArrowRight aria-hidden />
+          </a>
+        </div>
+        <p>
+          {reviewedCount(interviews, reviews)} of {interviews.length} reviewed.
+          These do not change your automated check score.
+        </p>
+        {partial.map((problem) => (
+          <a
+            key={problem.id}
+            href={"#" + problem.id}
+            className="link block mb-2"
+          >
+            Continue reviewing {problem.title} →
+          </a>
+        ))}
+        <div className="grid gap-x-6 sm:grid-cols-2">
+          {tracks.map((t) => {
+            const list = trackProblems(t.id);
+            return (
+              <a className="stat" key={t.id} href={"#Interviews/" + t.id}>
+                {t.title}{" "}
+                <b>
+                  {reviewedCount(list, reviews)} / {list.length}
+                </b>
+              </a>
+            );
+          })}
+        </div>
+      </section>
       <h2 className="mt-6 mb-4">Recently explored</h2>
       {recent.length ? (
         <ActivityList items={recent} progress={progress} />
