@@ -3,13 +3,21 @@ import {
   Atom,
   Boxes,
   Braces,
-  FlaskConical,
+  GraduationCap,
   Layers,
   Server,
 } from "lucide-react";
 import { catalogue } from "../content";
 import { categories } from "../content/challenges/case";
-import { byId, itemsFor, kinds, labels } from "../content/library";
+import {
+  byId,
+  course,
+  experimentLink,
+  learningOrder,
+  itemsFor,
+  kinds,
+  labels,
+} from "../content/library";
 import { recommend } from "../engines/core";
 import { skill, type Progress } from "../engines/progress";
 import { ActivityLabel, ActivityList, typeIcons } from "./Library";
@@ -64,25 +72,42 @@ function ProgressSummary({ progress }: { progress: Progress }) {
 }
 
 export function Dashboard({ progress }: { progress: Progress }) {
-  const next = recommend(catalogue, progress.passed) ?? catalogue[0];
+  const next = recommend(learningOrder, progress.passed) ?? catalogue[0];
   const latest = byId(progress.recent[0]) ?? next;
-  const feature = byId("EXP-001")!;
+  const nextExperiment = course.find((i) => !progress.passed.includes(i.id));
+  const step = nextExperiment ? course.indexOf(nextExperiment) + 1 : 1;
   return (
     <>
       <p>Explore how code, requests and data move through Orbit Shop.</p>
       <div className="hero">
         <small>
-          <FlaskConical />
-          Featured experiment
+          <GraduationCap aria-hidden />
+          Experiment course · {course.length} steps
         </small>
-        <h2>{feature.title}</h2>
+        <h2>
+          {nextExperiment && step > 1
+            ? "Continue your course"
+            : "From beginner to advanced"}
+        </h2>
         <p>
-          Trace a keystroke from React to the database and see how debouncing
-          changes server load.
+          {step > 1 && nextExperiment
+            ? "Step " + step + " · " + nextExperiment.title
+            : "Start with two shopping baskets. Work up to a flash sale with a database under load."}
         </p>
         <div className="flex flex-wrap items-center gap-4">
-          <a className="primary" href={"#" + feature.id}>
-            Launch experiment <ArrowRight />
+          <a
+            className="primary"
+            href={experimentLink(nextExperiment ?? course[0], true)}
+          >
+            {!nextExperiment
+              ? "Review course"
+              : step === 1
+                ? "Start course"
+                : "Continue course"}{" "}
+            <ArrowRight aria-hidden />
+          </a>
+          <a className="underline font-semibold" href="#Tutorial">
+            Take the tutorial
           </a>
           <a className="underline font-semibold" href="#Experiments">
             All {itemsFor("Experiments").length} experiments
@@ -145,6 +170,13 @@ export function Dashboard({ progress }: { progress: Progress }) {
             <h3>{latest.title} →</h3>
             <ActivityLabel item={latest} />
           </a>
+          <div className="card featured">
+            <small>Featured · {byId("EXP-001")?.difficulty}</small>
+            <h3>{byId("EXP-001")?.title}</h3>
+            <a className="link" href="#EXP-001">
+              Launch experiment <ArrowRight aria-hidden />
+            </a>
+          </div>
           <a className="link" href="#Progress">
             View progress →
           </a>
@@ -155,7 +187,7 @@ export function Dashboard({ progress }: { progress: Progress }) {
 }
 
 export function ProgressPage({ progress }: { progress: Progress }) {
-  const next = recommend(catalogue, progress.passed);
+  const next = recommend(learningOrder, progress.passed);
   const recent = progress.recent.map((id) => byId(id)!);
   return (
     <>

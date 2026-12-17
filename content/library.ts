@@ -1,4 +1,4 @@
-import type { Lesson } from "../engines/core";
+import { levels, type Lesson } from "../engines/core";
 import { catalogue } from ".";
 import { categories } from "./challenges/case";
 
@@ -17,9 +17,26 @@ export function kindOf(item: Lesson): Kind {
 export const topicOf = (item: Lesson) => item.category ?? item.domain;
 export const byId = (id: string) => catalogue.find((i) => i.id === id);
 
-// Keep recommendation order and stored IDs independent of display order.
+// IDs are stable bookmarks. Group the path by level, then topic and authored step.
+export const course = catalogue
+  .filter((i) => i.guide)
+  .sort(
+    (a, b) =>
+      levels.indexOf(a.guide!.level) - levels.indexOf(b.guide!.level) ||
+      categories.findIndex((c) => c === a.category) -
+        categories.findIndex((c) => c === b.category) ||
+      a.guide!.order - b.guide!.order,
+  );
+export const learningOrder = [
+  ...catalogue.filter((i) => kindOf(i) === "Lessons"),
+  ...course,
+  ...catalogue.filter((i) => kindOf(i) === "Debugging"),
+];
+export function experimentLink(item: Lesson, wholeCourse: boolean) {
+  return (wholeCourse ? "#Course/" : "#") + item.id;
+}
 export function itemsFor(kind: Kind, category?: string) {
-  return catalogue.filter(
+  return (kind === "Experiments" ? course : catalogue).filter(
     (i) => kindOf(i) === kind && (!category || topicOf(i) === category),
   );
 }

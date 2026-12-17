@@ -48,8 +48,6 @@ export function lab(category: Category) {
       ),
       category,
       technology: category + " model",
-      difficulty:
-        goals.length === 1 ? ("Starter" as const) : ("Intermediate" as const),
       minutes: goals.length === 1 ? 5 : 8,
     };
     return {

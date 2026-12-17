@@ -71,11 +71,17 @@ export const catalogue = validate(
     ...foundations,
     ...missions.map((m) => ({
       ...m,
-      ...(m.domain === "Experiments" ? { guide: guides[m.id] } : {}),
+      ...(m.domain === "Experiments"
+        ? { guide: guides[m.id], difficulty: guides[m.id]?.level }
+        : {}),
       category: m.domain === "Experiments" ? "Full-Stack" : originals[m.id],
     })),
     ...studies.map((s) => s.item),
-    ...experiments.map(({ item }) => ({ ...item, guide: guides[item.id] })),
+    ...experiments.map(({ item }) => ({
+      ...item,
+      guide: guides[item.id],
+      difficulty: guides[item.id]?.level,
+    })),
   ],
   adapters,
 );

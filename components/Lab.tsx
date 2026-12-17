@@ -1,4 +1,6 @@
 import { RequestPath } from "./RequestPath";
+import { course, itemsFor } from "../content/library";
+import { CourseLinks } from "./Course";
 import { ActivityLabel } from "./Library";
 import { orbitLink } from "../engines/orbit";
 import dynamic from "next/dynamic";
@@ -29,7 +31,9 @@ export function Lab({
   update,
   passed,
   practice,
+  wholeCourse = false,
 }: {
+  wholeCourse?: boolean;
   item: Lesson;
   initial?: number[];
   db?: IDBDatabase;
@@ -79,12 +83,18 @@ export function Lab({
       <div className="flex flex-wrap gap-3 my-2">
         <a
           className="link"
-          href={"#" + item.domain + (item.category ? "/" + item.category : "")}
+          href={
+            wholeCourse
+              ? "#Experiments"
+              : "#" + item.domain + (item.category ? "/" + item.category : "")
+          }
         >
           ←{" "}
-          {item.category
-            ? item.category + (exp ? " experiments" : " challenges")
-            : item.domain}
+          {wholeCourse
+            ? "All experiments"
+            : item.category
+              ? item.category + (exp ? " experiments" : " challenges")
+              : item.domain}
         </a>
         {item.requires.map((id) => (
           <a key={id} href={"#" + id} className="link">
@@ -92,6 +102,16 @@ export function Lab({
           </a>
         ))}
       </div>
+      {item.guide && (
+        <div className={"step-label " + item.difficulty}>
+          {wholeCourse ? "Full course" : item.category} · Step{" "}
+          {wholeCourse ? course.indexOf(item) + 1 : item.guide.order} of{" "}
+          {wholeCourse
+            ? course.length
+            : itemsFor("Experiments", item.category).length}{" "}
+          · {item.difficulty}
+        </div>
+      )}
       <h1>{item.title}</h1>
       {item.guide ? (
         <div className="guide">
@@ -136,6 +156,12 @@ export function Lab({
               <RotateCcw /> Reset
             </button>
           </div>
+          {item.guide && (
+            <div className="goal">
+              <strong>What to check</strong>
+              {item.guide.check}
+            </div>
+          )}
           {item.controls.map((c, i) =>
             c.radio && c.options ? (
               <fieldset className="variants" key={c.label}>
@@ -154,10 +180,17 @@ export function Lab({
                 ))}
               </fieldset>
             ) : (
-              <label key={c.label}>
-                {c.label}
+              <div className="setting" key={c.label}>
+                <label htmlFor={"setting-" + i}>{c.label}</label>
+                {item.guide && (
+                  <p id={"help-" + i} className="control-help">
+                    {item.guide.controls[c.label]}
+                  </p>
+                )}
                 {c.options ? (
                   <select
+                    id={"setting-" + i}
+                    aria-describedby={item.guide ? "help-" + i : undefined}
                     value={values[i]}
                     onChange={(e) => change(values.with(i, +e.target.value))}
                   >
@@ -170,7 +203,8 @@ export function Lab({
                 ) : (
                   <div className="range-control">
                     <input
-                      aria-label={c.label}
+                      id={"setting-" + i}
+                      aria-describedby={item.guide ? "help-" + i : undefined}
                       type="range"
                       min={0}
                       max={c.max}
@@ -180,7 +214,7 @@ export function Lab({
                     <b>{values[i]}</b>
                   </div>
                 )}
-              </label>
+              </div>
             ),
           )}
           {result.code && <pre>{result.code}</pre>}
@@ -310,6 +344,10 @@ export function Lab({
           {result.comparison && (
             <div className="comparison">
               <h3>Starter vs current</h3>
+              <p className="control-help">
+                Starter uses the original settings. Current updates as you
+                change a control. Compare the two values for each target.
+              </p>
               {result.comparison.map(({ key, start, current }) => (
                 <div key={key}>
                   <b>{key}</b>
@@ -344,8 +382,13 @@ export function Lab({
             </p>
           ) : (
             <>
+              <p id="trace-help" className="control-help">
+                Drag the trace slider or press the arrow keys to revisit an
+                event. Moving it pauses playback and keeps your settings.
+              </p>
               <input
                 aria-label="Trace position"
+                aria-describedby="trace-help"
                 type="range"
                 min={0}
                 max={last}
@@ -402,6 +445,7 @@ export function Lab({
           )}
         </section>
       </div>
+      {exp && <CourseLinks item={item} wholeCourse={wholeCourse} />}
       <div className="mt-4" key={epoch}>
         {item.adapter === "loop" && (
           <LoopEditor
@@ -420,32 +464,46 @@ export function Lab({
             delay={values[2]}
             apply={(ms) => {
               change(values.with(1, ms));
-              document
-                .querySelector<HTMLInputElement>(
-                  'input[aria-label="Key interval (ms)"]',
-                )
-                ?.focus();
+              document.getElementById("setting-1")?.focus();
             }}
           />
         )}
         {item.adapter === "memo" && (
           <Measure key={values.join()} stable={!!values[1]} work={values[2]} />
         )}
-        {(item.domain === "Next.js" || item.adapter === "catalogue") && (
-          <a
-            className="link"
-            target="_blank"
-            rel="noreferrer"
-            href={
-              orbitLink(item.adapter, values) +
-              (orbitLink(item.adapter, values).includes("?") ? "&" : "?") +
-              "from=" +
-              item.id
-            }
-          >
-            Open live Next.js example ↗
-          </a>
-        )}
+        {(item.domain === "Next.js" || item.adapter === "catalogue") &&
+          (process.env.NEXT_PUBLIC_PAGES_BASE ? (
+            <section>
+              <h2>See static delivery</h2>
+              <p>
+                This GitHub Pages edition serves prebuilt HTML. Run the full
+                Next.js app locally to observe server streaming, live reads and
+                regeneration with these settings.
+              </p>
+              <a
+                className="link"
+                href={process.env.NEXT_PUBLIC_PAGES_BASE + "/orbit/static/"}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open static catalogue ↗
+              </a>
+            </section>
+          ) : (
+            <a
+              className="link"
+              target="_blank"
+              rel="noreferrer"
+              href={
+                orbitLink(item.adapter, values) +
+                (orbitLink(item.adapter, values).includes("?") ? "&" : "?") +
+                "from=" +
+                item.id
+              }
+            >
+              Open live Next.js example ↗
+            </a>
+          ))}
       </div>
     </>
   );

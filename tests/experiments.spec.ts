@@ -20,7 +20,7 @@ test("discover all experiments, filter by topic and revisit the full-stack URL",
   await expect(page.getByRole("status")).toHaveText("1 experiment in Next.js");
   await page
     .getByRole("combobox", { name: "Difficulty" })
-    .selectOption("Starter");
+    .selectOption("Advanced");
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.getByRole("status")).toHaveText(
     "10 experiments in Next.js",
@@ -68,7 +68,7 @@ for (const category of categories) {
       );
       for (const [index, item] of items.entries())
         await test.step(item.id, async () => {
-          await page.locator('main a[href="#' + item.id + '"]').click();
+          await page.locator('main section a[href="#' + item.id + '"]').click();
           const check = page.getByRole("button", { name: "Check design" });
           await check.click();
           await expect(page.getByRole("status")).toContainText("Try again.");

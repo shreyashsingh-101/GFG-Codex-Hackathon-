@@ -76,7 +76,9 @@ export function LoopEditor({
     }
     const commands = program;
     try {
-      const worker = new Worker("/schedule.js");
+      const worker = new Worker(
+        (process.env.NEXT_PUBLIC_PAGES_BASE ?? "") + "/schedule.js",
+      );
       busy(true);
       function stop() {
         clearTimeout(timeout);

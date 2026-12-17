@@ -66,9 +66,15 @@ export function Search({
       });
       record(run.current.rows.slice(-20));
       try {
-        const r = await fetch("/api/products?prefix=" + query, {
-          signal: controller.signal,
-        });
+        const base = process.env.NEXT_PUBLIC_PAGES_BASE;
+        const r = await fetch(
+          base
+            ? base + "/prefix/" + query + ".json"
+            : "/api/products?prefix=" + query,
+          {
+            signal: controller.signal,
+          },
+        );
         if (!r.ok) throw Error();
         const data = await r.json();
         if (!controller.signal.aborted) show(data.products.join(", "));
@@ -86,8 +92,11 @@ export function Search({
       <small>Observed · browser fetch calls</small>
       <h3>Orbit search</h3>
       <p>
-        Type “orbit” one letter at a time. Only these prefixes are sent. Uses
-        the selected delay. Separate from simulated users.
+        Type “orbit” one letter at a time.{" "}
+        {process.env.NEXT_PUBLIC_PAGES_BASE
+          ? "The browser fetches a static product list for each prefix."
+          : "Only these prefixes are sent."}{" "}
+        Uses the selected delay. Separate from simulated users.
       </p>
       <label>
         Product search

@@ -3,6 +3,7 @@ import { KnowledgeMap } from "../components/KnowledgeMap";
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import {
+  GraduationCap,
   Layers,
   LayoutDashboard,
   BookOpen,
@@ -21,6 +22,7 @@ import { byId, kindOf, libraryRoute, topicOf } from "../content/library";
 import { Dashboard, ProgressPage, topicIcons } from "../components/Dashboard";
 import { Library } from "../components/Library";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { Tutorial } from "../components/Tutorial";
 const nav = [
   "Overview",
   "Lessons",
@@ -28,6 +30,7 @@ const nav = [
   "Debugging",
   "Knowledge map",
   "Progress",
+  "Tutorial",
 ];
 const icons = [
   LayoutDashboard,
@@ -36,6 +39,7 @@ const icons = [
   Bug,
   Waypoints,
   ChartNoAxesColumn,
+  GraduationCap,
   ...topicIcons,
 ];
 const pages = [...nav, ...categories];
@@ -48,7 +52,8 @@ export default function Page() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const route = useSyncExternalStore(subscribe, hash, () => nav[0]);
   const library = libraryRoute(route);
-  const item = byId(route);
+  const wholeCourse = /^Course\/EXP-\d{3}$/.test(route);
+  const item = byId(wholeCourse ? route.split("/")[1] : route);
   const map = route === "Knowledge map" || route.startsWith("Knowledge map/");
   const page = library?.kind ?? (map ? "Knowledge map" : route);
   const title =
@@ -116,6 +121,20 @@ export default function Page() {
       }}
     >
       <aside id="sidebar" className={menu ? "open" : ""}>
+        <a
+          className="skip"
+          href="#workspace"
+          onClick={(event) => {
+            event.preventDefault();
+            toggle(false);
+            window.scrollTo(0, 0);
+            document
+              .getElementById("workspace")
+              ?.focus({ preventScroll: true });
+          }}
+        >
+          Skip to content
+        </a>
         <a className="brand" href="#Overview" onClick={() => toggle(false)}>
           <Layers />
           Engineering
@@ -127,9 +146,9 @@ export default function Page() {
             const Icon = icons[i] ?? BookOpen;
             return (
               <div key={d}>
-                {i === 6 && <small>Learning labs</small>}
+                {i === nav.length && <small>Learning labs</small>}
                 <a
-                  href={"#" + d}
+                  href={"./#" + d}
                   aria-current={active === d ? "page" : undefined}
                   onClick={() => toggle(false)}
                 >
@@ -174,7 +193,7 @@ export default function Page() {
           </b>
           <ThemeToggle />
         </header>
-        <main tabIndex={-1} aria-label={title}>
+        <main id="workspace" tabIndex={-1} aria-label={title}>
           {error && (
             <p role="alert">
               Storage unavailable for drafts. Progress can still be saved if
@@ -186,6 +205,7 @@ export default function Page() {
           ) : item ? (
             <Lab
               db={db}
+              wholeCourse={wholeCourse}
               item={item}
               key={item.id}
               initial={p.values[item.id]}
@@ -200,6 +220,8 @@ export default function Page() {
               <h1>{title}</h1>
               {page === "Overview" ? (
                 <Dashboard progress={p} />
+              ) : page === "Tutorial" ? (
+                <Tutorial />
               ) : page === "Progress" ? (
                 <ProgressPage progress={p} />
               ) : library ? (

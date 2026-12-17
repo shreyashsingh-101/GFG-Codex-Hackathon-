@@ -1,5 +1,6 @@
 import { z } from "zod";
 const name = z.string().min(1);
+export const levels = ["Beginner", "Intermediate", "Advanced"] as const;
 export const control = z
   .object({
     label: name,
@@ -22,11 +23,21 @@ export const schema = z.object({
   domain: name,
   category: name.optional(),
   topic: name,
-  difficulty: z.enum(["Starter", "Intermediate"]),
+  difficulty: z.enum(["Starter", ...levels]),
   minutes: z.number().positive(),
   requires: z.array(name),
   description: name,
-  guide: z.object({ concept: name, theory: name, practical: name }).optional(),
+  guide: z
+    .object({
+      concept: name,
+      theory: name,
+      practical: name,
+      level: z.enum(levels),
+      order: z.number().int().positive(),
+      controls: z.record(name, z.string().trim().min(1)),
+      check: name,
+    })
+    .optional(),
   objective: name,
   modes: z
     .array(z.enum(["Understand", "Experiment", "Break and Fix", "Build"]))
@@ -55,6 +66,16 @@ export function validate(items: unknown[], adapters: Record<string, Adapter>) {
       throw Error("Missing definition or adapter " + id);
     if ((item.domain === "Experiments") !== Boolean(item.guide))
       throw Error("Expected a guide for experiments only " + id);
+    const guide = item.guide;
+    if (
+      guide &&
+      (guide.level !== item.difficulty ||
+        Object.keys(guide.controls).length !== item.controls.length ||
+        item.controls.some((c) => !Object.hasOwn(guide.controls, c.label)))
+    )
+      throw Error(
+        "Experiment guide does not match controls or difficulty " + id,
+      );
     const bounds = adapters[item.adapter].limits;
     if (
       bounds &&

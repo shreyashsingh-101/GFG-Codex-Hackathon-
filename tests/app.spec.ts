@@ -112,6 +112,18 @@ test("every activity has the right introduction and replays on a narrow screen",
       page.getByRole("heading", { name: item.title, exact: true }),
     ).toBeVisible();
     if (item.domain === "Experiments") {
+      await expect(
+        page.getByText(item.guide!.check, { exact: false }),
+      ).toBeVisible();
+      for (const c of item.controls) {
+        const field = page.getByRole(c.options ? "combobox" : "slider", {
+          name: c.label,
+          exact: true,
+        });
+        await expect(field).toHaveAccessibleDescription(
+          item.guide!.controls[c.label],
+        );
+      }
       for (const name of ["Theory", "Practical"])
         await expect(
           page.getByRole("heading", { name, exact: true }),

@@ -10,7 +10,8 @@ import {
   topicsFor,
   type Kind,
 } from "../content/library";
-import type { Lesson } from "../engines/core";
+import { levels, type Lesson } from "../engines/core";
+import { CourseList } from "./Course";
 import { skill, type Progress } from "../engines/progress";
 
 export const typeIcons = {
@@ -22,7 +23,7 @@ const introductions = {
   Lessons:
     "Learn one concept, predict the outcome and use the trace to check your reasoning.",
   Experiments:
-    "Read the theory, compare two runs and adjust the settings to meet a design target.",
+    "Follow the full course from Beginner to Advanced, or choose a topic for a ten-step path.",
   Debugging: "Reproduce an Orbit Shop bug, find its cause and test a repair.",
 };
 
@@ -146,8 +147,11 @@ export function Library({
           onChange={(e) => filter(e.target.value)}
         >
           <option value="">All levels</option>
-          <option>Starter</option>
-          <option>Intermediate</option>
+          {(kind === "Experiments" ? levels : ["Starter", "Intermediate"]).map(
+            (value) => (
+              <option key={value}>{value}</option>
+            ),
+          )}
         </select>
       </div>
       <div className="library-links">
@@ -179,21 +183,30 @@ export function Library({
           </button>
         </div>
       )}
-      {topics.map((topic) => {
-        const items = list.filter((i) => topicOf(i) === topic);
-        return items.length ? (
-          <div key={topic} className={"topic " + kind}>
-            <h2 className={category ? "sr-only" : undefined}>
-              {topic}{" "}
-              <span>
-                · {items.length} {labels[kind].toLowerCase()}
-                {items.length === 1 ? "" : "s"}
-              </span>
-            </h2>
-            <ActivityList items={items} progress={progress} />
-          </div>
-        ) : null;
-      })}
+      {kind === "Experiments" ? (
+        <CourseList
+          items={list}
+          category={category}
+          progress={progress}
+          filtered={!!query.trim() || !!level}
+        />
+      ) : (
+        topics.map((topic) => {
+          const items = list.filter((i) => topicOf(i) === topic);
+          return items.length ? (
+            <div key={topic} className={"topic " + kind}>
+              <h2 className={category ? "sr-only" : undefined}>
+                {topic}{" "}
+                <span>
+                  · {items.length} {labels[kind].toLowerCase()}
+                  {items.length === 1 ? "" : "s"}
+                </span>
+              </h2>
+              <ActivityList items={items} progress={progress} />
+            </div>
+          ) : null;
+        })
+      )}
     </>
   );
 }

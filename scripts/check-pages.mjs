@@ -1,0 +1,101 @@
+import { chromium, expect } from "@playwright/test";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { once } from "node:events";
+import process from "node:process";
+import console from "node:console";
+import { URL } from "node:url";
+
+// Exercise the export at a repository subpath, with no Next.js server.
+const repo =
+  process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "GFG-Codex-Hackathon-";
+const prefix = "/" + repo + "/";
+const root = resolve(".next/pages-project/out");
+const mime = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".svg": "image/svg+xml",
+  ".json": "application/json",
+};
+const server = createServer(async (req, res) => {
+  const path = new URL(req.url, "http://localhost").pathname;
+  const file = resolve(
+    root,
+    path.slice(prefix.length) + (path.endsWith("/") ? "index.html" : ""),
+  );
+  if (path.startsWith(prefix) && file.startsWith(root + sep)) {
+    try {
+      const data = await readFile(file);
+      res.writeHead(200, {
+        "Content-Type":
+          (mime[extname(file)] ?? "text/plain") + "; charset=utf-8",
+      });
+      res.end(data);
+      return;
+    } catch {
+      /* No dynamic fallback. */
+    }
+  }
+  res.writeHead(404).end();
+});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+try {
+  if (!process.env.PAGES_URL) {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+  }
+  const url =
+    process.env.PAGES_URL ??
+    "http://127.0.0.1:" + server.address().port + prefix;
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+  });
+  await page.goto(url);
+  await page.getByText("Take the tutorial").click();
+  await expect(
+    page.getByRole("heading", { name: "Fill two baskets" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Start course" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Two baskets, two closures" }),
+  ).toBeVisible();
+  await page.getByLabel("Adds to A").selectOption({ label: "5" });
+  await page.getByLabel("Adds to B").selectOption({ label: "2" });
+  await page.getByRole("button", { name: "Check design" }).click();
+  await expect(page.getByRole("status")).toContainText("Passed.");
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Passed");
+  await page.goto(url + "#Experiments");
+  await expect(page.locator(".sequence section")).toHaveCount(50);
+  await page.goto(url + "#JS-001");
+  await page.getByText("Run in worker").click();
+  await expect(page.getByText("Observed output · ADCB")).toBeVisible();
+  await page.goto(url + "#EXP-001");
+  await page.getByPlaceholder("orbit").fill("orbit");
+  await expect(page.getByText("Orbit hat", { exact: true })).toBeVisible();
+  await page.goto(url + "#NEXT-003");
+  const staticLink = await page
+    .getByRole("link", { name: /Open static catalogue/ })
+    .getAttribute("href");
+  await page.goto(new URL(staticLink, url).href);
+  await page.getByText(/Add hat/).click();
+  await expect(page.getByText(/Client total \$12/)).toBeVisible();
+  await page.getByText(/Return to rendering/).click();
+  await expect(
+    page.getByRole("heading", { name: "Rendering strategies" }),
+  ).toBeVisible();
+  expect(errors).toEqual([]);
+  console.log(
+    "Passed Pages navigation, 50 experiments, reload, worker, search and cart at " +
+      url,
+  );
+} finally {
+  await browser.close();
+  if (server.listening) server.close();
+}
