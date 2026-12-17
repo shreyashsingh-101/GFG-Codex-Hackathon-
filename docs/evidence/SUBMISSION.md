@@ -24,7 +24,7 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 The participant plans to submit on 21 December 2026. The organiser’s exact deadline still depends on the workshop date.
 
 - [ ] Finish physical-device testing and the [catalogue review](CATALOGUE.md). Confirm keyboard focus, reload behaviour and the visibility of every experiment’s two sections on a phone.
-- [ ] Check the participant's deployed URL, if provided, on a fresh browser. Local progress belongs to the original origin.
+- [ ] Review the [GitHub Pages site](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/) on a physical device. Local progress belongs to the original origin.
 
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
@@ -32,5 +32,6 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
 - [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
 - [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
-- [ ] Obtain permission for public visibility, verify CI on the final public commit and record public commit and release links. Optional hosted deployment requires separate permission.
+- [x] Participant authorised the public [source repository](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-) and Pages deployment. Private vulnerability reporting is enabled.
+- [ ] Verify CI on the final submission commit and record the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) and [site](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/) links for the submission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.

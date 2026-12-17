@@ -31,3 +31,7 @@ The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT
 ## Local catalogue and storage
 
 After the experiment count correction at 517f2f2, P1 at 34a561c covered the reported reload outline, progress persistence, activity types and experiment introductions. See the [112-activity review sheet](CATALOGUE.md), [browser checks](VERIFICATION.md) and [handoff](../../HANDOFF.md). The review sheet is an inventory for the participant. Educational sign-off is pending.
+
+## Graded course release
+
+P2 (5d8f0bd) covers the requested ordering, control explanations, tutorial and Pages build. The workflow separates read-only verification from the main-branch deployment job. See the [local verification](VERIFICATION.md), [release procedure](../RELEASE.md), [GitHub workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) and [review sheet](CATALOGUE.md).

@@ -84,12 +84,21 @@ The HTML root tolerates attributes that browser tools inject before hydration. R
 
 Before queuing an IndexedDB write, save its random operation ID, activity ID, numeric settings and outcome in sessionStorage for the current tab. Retain up to 128 pending writes. A readwrite transaction merges them into the shared v1 snapshot and updates the latest 256 operation receipts under a separate key. On completion remove only the acknowledged entries. Loading replays validated pending operations and ignores recent duplicates, including the case where a transaction commits just before its tab reloads. This handles interrupted callbacks without changing the database version. No source text or identifiers shared across sites are recorded.
 
+## Graded experiment paths
+
+The ordered guides in content/guides define difficulty and topic step separately from stable IDs. Validating each guide also verifies the control labels. content/library.ts orders the full course by difficulty, topic and authored step. Topic filters retain the authored order. The path and its neighbours use the unfiltered positions even when a learner searches. `#Course/EXP-004` starts the full course. `#EXP-004` starts its JavaScript path. Both share progress. The tutorial uses a fresh copy of the first experiment's configuration and never writes to the progress store.
+
+## GitHub Pages edition
+
+The Pages build copies the interactive workspace and static catalogue into an isolated Next project under .next. Next exports only static routes using the repository name as its base path. The five allowed shop search prefixes resolve to generated JSON files. The worker and assets are served from the same project path. Full Next.js server builds keep their API handlers, streamed example, response headers and regeneration. The Pages version points to a prebuilt catalogue and explains the difference. The check script exercises the exported site on a local HTTP server, or uses PAGES_URL to verify the hosted copy.
+
 # Threat model and reporting
 
 Protect browser-local progress, server resources and the integrity of displayed results. A visitor can tamper with local storage and self-award checks. Do not use these records for credentials. Site data removal loses local progress.
 
 - The editor accepts four exact JavaScript statement forms with uppercase letter literals, at most eight lines and 640 characters. It parses locally. No eval, dynamic functions, HTML rendering, third-party executor or cross-window messaging. Valid drafts stay in IndexedDB. Only a validated array of operation names crosses to a disposable same-origin worker. The fixed worker runs callbacks without learner text. Its own response CSP denies connections, imports and nested workers. The host rejects malformed, duplicate, missing and out-of-order timestamps, checks index bounds and terminates on completion, cancellation, error, unmount or 2.5 s timeout. The worker is not an origin or memory sandbox. Do not generalise this design to arbitrary code. React escapes input. Numeric controls are validated before execution. Bound simulations and timers stay local. Live prefixes are a five-value allowlist checked again at the read-only route. Only synthetic records are returned. The instrumented server delay is fixed. No credentials or tracking are required.
-- Production response headers restrict framing, destinations, base URLs, objects, referrers and MIME sniffing. Inline script and style allowances support framework bootstrapping and dynamic styles. This CSP cannot prevent every injection. Development also allows eval for tooling. Never expose the development server publicly.
+- In the full Next.js server build, production response headers restrict framing, destinations, base URLs, objects, referrers and MIME sniffing. Inline script and style allowances support framework bootstrapping and dynamic styles. This CSP cannot prevent every injection. Development also allows eval for tooling. Never expose the development server publicly.
+- GitHub Pages serves prebuilt static assets. It cannot apply the custom Next.js response headers described above. The static site retains the bounded parser, operation-only worker and fixed product-prefix fixtures. Projects on the same GitHub Pages host can share browser storage. Do not enter private content.
 - Remaining risks include malicious dependencies, abusive traffic and same-origin storage tampering. Review lock changes, enforce host quotas on public routes, review host request logging and add nonce-based CSP before accepting rich user input. No independent security certification.
 - Report privately through GitHub Security Advisories if enabled or directly to the maintainer via a private channel. Include version, impact and minimal reproduction. Omit secrets and personal data. Avoid posting unresolved vulnerabilities publicly. Enable private reporting before launch.
 
@@ -127,6 +136,10 @@ The follow-up brief authorised 10 cases per lab and GitHub transfer. See PRODUCT
 
 After the experiment count correction at 517f2f2, P1 at 34a561c covered the reported reload outline, progress persistence, activity types and experiment introductions. See the [112-activity review sheet](CATALOGUE.md), [browser checks](VERIFICATION.md) and [handoff](../../HANDOFF.md). The review sheet is an inventory for the participant. Educational sign-off is pending.
 
+## Graded course release
+
+P2 (5d8f0bd) covers the requested ordering, control explanations, tutorial and Pages build. The workflow separates read-only verification from the main-branch deployment job. See the [local verification](VERIFICATION.md), [release procedure](../RELEASE.md), [GitHub workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) and [review sheet](CATALOGUE.md).
+
 # Model and capability matrix
 
 E1–E2 used the disclosed GPT-6 family, with effort unknown. Local logs, the installed Next.js documentation and a Playwright injection isolated the hydration warning. Typed models, Vitest, browser regression tests and screenshot review checked the experiment correction. The GitHub connector checked the preceding remote commit and web browsing verified two new source links. See [verification](VERIFICATION.md).
@@ -151,7 +164,19 @@ Windows C5 and G2 used the disclosed GPT-6 family with unknown effort. The GitHu
 
 Windows P1 used the disclosed GPT-6 family with effort unavailable. Parallel Codex agents drafted topic guides and helped audit the catalogue and knowledge map. The main session integrated these changes, checked the local Next.js theme guidance, inspected desktop and mobile screenshots, reproduced the reload failures and tested the production build across three browser engines. The participant’s independent teaching review remains open.
 
+Windows P2 used GPT-6 with effort unavailable. Parallel Codex agents reviewed the five topic tracks, wrote descriptions for the controls and helped build the interactive tutorial. The main session assembled the ordered course, reviewed the static export documentation, tested the production and Pages builds and used Git and GitHub to prepare publication.
+
 # Verification record
+
+## Graded course and tutorial • 17 December 2026
+
+Local app revision `5d8f0bd` has 15 Beginner, 21 Intermediate and 14 Advanced experiments. The full course and five topic paths retain the same activity IDs. All 114 controls have explanatory text associated with their accessible names. The checks ensure a contiguous 1–10 order within each topic, verify the full course progresses by difficulty, and check earlier prerequisites, guide keys and distinct objectives. Full-Stack steps 1–7 now point to foundational material. The tutorial uses the real first adapter without saving an attempt.
+
+**Local checks.** Frozen install, peer checks, advisory audit, formatting, lint, strict TypeScript, 150 unit tests and both builds passed on Windows with Node 24.14.1 and pnpm 11.25.0. The first browser pass exposed a navigation issue. After the Tutorial link was added, axe treated the final sidebar hash as a missing skip destination. The revised sidebar uses project-relative routes plus a real Skip to content link. The final run passed 168/168 Playwright checks in Chromium, Firefox and WebKit. The development hydration checks passed and AGENTS.md retained its SHA-256 hash.
+
+**Publishing.** GitHub rejected Pages for the private repository on the current plan. The participant approved making the source public and deploying Pages. A scan of tracked paths and common credential patterns found no matches. This was a targeted check. GitHub confirmed public visibility, HTTPS, Pages workflow mode and private vulnerability reporting. The local exported-site check exercised the tutorial, saved design, all 50 listed experiments, worker, search results and static cart at the repository subpath. The [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) records publication separately.
+
+**Screenshots.** [Dashboard](course-home.png) · [Tutorial](course-tutorial.png) · [Ordered path](course-library.png) · [Control guidance](course-controls.png) · [Phone width](course-phone.png)
 
 ## Catalogue and reload checks • 17 December 2026
 
@@ -382,9 +407,13 @@ From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm rel
 2. Run `pnpm check`, `pnpm build`, `pnpm exec playwright install --with-deps chromium` and `pnpm e2e`. A compatible system Chromium can be selected via CHROMIUM. Check recorded outcomes in docs/evidence.
 3. Run `pnpm start` and navigate to the printed origin. Launch search, raise debounce over 120 ms, choose coalescing and finish. At 12 users expect 12 simulated requests, one query. Verify /orbit shows stock and client total after adding an item.
 4. Run `pnpm evidence` and inspect the generated summary. From a reviewed commit, package with `git archive --format=zip --prefix=engineering-playground/ HEAD -o ../engineering-playground.zip`. The archive contains sources and lockfile. Repeat installation after extracting.
-5. Public deployment is pending authorisation. For an approved Next host, use Node 24, the frozen install and production build above with normal Next server support. Do not use a static export. Verify headers, streaming, error behaviour and progress on the actual origin. Retain the previous known-good build for rollback.
+5. For the full server experience, run `pnpm start` after the production build. Check headers, streaming, error behaviour and progress on the actual origin. Retain the previous known-good build for rollback.
 
-See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
+## GitHub Pages
+
+The participant authorised a public repository and Pages deployment for the graded course. [Open the tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial). For a local reproduction, run `pnpm build:pages` followed by `node scripts/check-pages.mjs`. The exported project lives under `.next/pages-project/out`. Its base path comes from GITHUB_REPOSITORY or the original repository name. Set PAGES_URL to the published project root with its trailing slash to run the same smoke test on the hosted site.
+
+On pushes to main, Verify runs the full build, Chromium checks, Pages export and static smoke test before uploading the Pages artifact. Only the deploy job has Pages write and ID-token permissions. Pull requests cannot publish. Check the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) for the actual result. Use the normal Next server for live API reads, streaming, custom response headers and regeneration. See KNOWN_ISSUES.md and SECURITY.md.
 
 # Limitations and remaining review
 
@@ -393,7 +422,7 @@ See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
 - Results tagged illustrative or simulated are intentionally simplified. Memo counts in the live example measure commit effects. Strict Mode in development can add invocations. No live infrastructure benchmarking, performance guarantee or production traffic. The live warm preset removes the artificial read delay. It does not establish a production cache hit. Intermediaries can buffer server HTML.
 - Progress is local per browser and origin. The latest edited scenario is retained, not a history of every run. Opening or reading alone earns nothing. A pass after playback or a requested hint counts toward completion. Independent results use a per-attempt heuristic. Users can retry after seeing the output. Old flash-sale choices retain numeric behaviour with corrected labels. Anyone who practised on the alpha should repeat that activity. Other tabs pick up theme changes immediately and progress after reload. NEXT-003 now checks a prediction. Earlier passes and settings are retained.
 - Automated accessibility checks sample Playwright Chromium, Firefox and WebKit. Screen-reader speech, Safari, touch devices and hosted streaming still require direct testing. No independent penetration testing or external review. Production requires host-level abuse limits.
-- Source was pushed to the private GitHub repository. Public access requires a separate decision. No hosted app, PR, scheduled automation or submission is claimed. Pause further expansion pending review.
+- The participant authorised publication and GitHub Pages deployment. The Pages edition uses static product responses and a prebuilt catalogue. It does not run live API handlers, custom server headers, streaming or incremental regeneration. These remain available in the standard Next.js build. No competition submission is claimed.
 - Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the primary store. localStorage carries a validated backup and an offline batch when possible. Multiple tabs editing the fallback concurrently can overwrite one another. Editor drafts require IndexedDB.
 - The development log showed a browser-added class on the HTML element. The layout tolerates root attribute mismatches, including future differences on that element. The exact injector is unknown. The development check covers clean and modified documents. Body and descendant diagnostics remain enabled.
 - EXP-004 to EXP-050 model finite two-control scenarios. Their timings and operation counts illustrate assumptions in each exercise. No new live browser instrumentation or real backend workloads were added.
@@ -424,7 +453,7 @@ The [organiser's challenge page](https://www.geeksforgeeks.org/build-with-codex-
 The participant plans to submit on 21 December 2026. The organiser’s exact deadline still depends on the workshop date.
 
 - [ ] Finish physical-device testing and the [catalogue review](CATALOGUE.md). Confirm keyboard focus, reload behaviour and the visibility of every experiment’s two sections on a phone.
-- [ ] Check the participant's deployed URL, if provided, on a fresh browser. Local progress belongs to the original origin.
+- [ ] Review the [GitHub Pages site](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/) on a physical device. Local progress belongs to the original origin.
 
 - [x] Record development start, baseline, local history, synthetic data, MIT license and author guidance.
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
@@ -432,7 +461,8 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
 - [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
 - [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
-- [ ] Obtain permission for public visibility, verify CI on the final public commit and record public commit and release links. Optional hosted deployment requires separate permission.
+- [x] Participant authorised the public [source repository](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-) and Pages deployment. Private vulnerability reporting is enabled.
+- [ ] Verify CI on the final submission commit and record the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) and [site](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/) links for the submission.
 - [ ] Participant reviews final demo, evidence and deliverables and submits through official channel.
 
 # Session checkpoints
@@ -540,3 +570,7 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-17T08:56:46.575Z · Understand / P1 — The current catalogue reports 112 activities. The dashboard focuses main on initial mount and theme state starts in memory.
 
 - 2026-12-17T12:19:19.384Z · Test / P1 — Reproduced the dashboard outline, theme reset and missing fallback progress. Fixed category search losing input. All 148 unit and 159 browser tests passed locally. Verified 12 lessons, 50 guided experiments and 50 challenges.
+
+- 2026-12-17T12:27:05.809Z · Understand / P2 — Current experiments use a two-level heuristic and GitHub CI builds the dynamic app without publishing a site.
+
+- 2026-12-17T12:41:07.286Z · Test / P2 — Implemented 15 beginner, 21 intermediate and 14 advanced experiments with help for 114 controls. Fixed the sidebar accessibility issue. Both builds, 150 unit tests, 168 browser tests, hydration checks and a Pages smoke test passed. The participant authorised public visibility and Pages. GitHub confirmed settings.

@@ -1,5 +1,15 @@
 # Verification record
 
+## Graded course and tutorial • 17 December 2026
+
+Local app revision `5d8f0bd` has 15 Beginner, 21 Intermediate and 14 Advanced experiments. The full course and five topic paths retain the same activity IDs. All 114 controls have explanatory text associated with their accessible names. The checks ensure a contiguous 1–10 order within each topic, verify the full course progresses by difficulty, and check earlier prerequisites, guide keys and distinct objectives. Full-Stack steps 1–7 now point to foundational material. The tutorial uses the real first adapter without saving an attempt.
+
+**Local checks.** Frozen install, peer checks, advisory audit, formatting, lint, strict TypeScript, 150 unit tests and both builds passed on Windows with Node 24.14.1 and pnpm 11.25.0. The first browser pass exposed a navigation issue. After the Tutorial link was added, axe treated the final sidebar hash as a missing skip destination. The revised sidebar uses project-relative routes plus a real Skip to content link. The final run passed 168/168 Playwright checks in Chromium, Firefox and WebKit. The development hydration checks passed and AGENTS.md retained its SHA-256 hash.
+
+**Publishing.** GitHub rejected Pages for the private repository on the current plan. The participant approved making the source public and deploying Pages. A scan of tracked paths and common credential patterns found no matches. This was a targeted check. GitHub confirmed public visibility, HTTPS, Pages workflow mode and private vulnerability reporting. The local exported-site check exercised the tutorial, saved design, all 50 listed experiments, worker, search results and static cart at the repository subpath. The [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) records publication separately.
+
+**Screenshots.** [Dashboard](course-home.png) · [Tutorial](course-tutorial.png) · [Ordered path](course-library.png) · [Control guidance](course-controls.png) · [Phone width](course-phone.png)
+
 ## Catalogue and reload checks • 17 December 2026
 
 Local app revision `34a561c` used Windows, Node 24.14.1 and pnpm 11.25.0. The development server was already running on port 3000. The browser tests launched the production build separately on port 3100.

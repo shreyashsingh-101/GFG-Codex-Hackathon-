@@ -1,17 +1,17 @@
 # Resume Engineering Playground
 
-**Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The first verified challenge archive is `a935089`. The current local app is `34a561c`. It includes the 50-experiment correction at `517f2f2`, new guides, grouped libraries and local storage recovery. A clone of the previous commit `9edb3ac` will only show three experiments. Use the updated local checkout or its source archive.
+**Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The first verified challenge archive is `a935089`. The graded course and Pages support landed in `5d8f0bd`. Try the [tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial) or [browse all experiments](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Experiments).
 
 ## Get running
 
-While testing is in progress, use the existing checkout. The clone instructions apply after the local changes are pushed. If the ancestry check fails, the checkout lacks the current revision. The repository was private when last verified. Authenticate Git with a GitHub account that has repository access. Install Git and Node 24. The tested toolchain used Node 24.22.3 and pnpm 11.25.0. Install the pinned pnpm version if necessary.
+The participant approved publication of this repository and deployment to GitHub Pages. Install Git and Node 24. The tested toolchain used Node 24.22.3 and pnpm 11.25.0. Install the pinned pnpm version if necessary.
 
 ```sh
 npm install -g pnpm@11.25.0
 git clone https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-.git
 cd GFG-Codex-Hackathon-
 git log -4 --oneline
-git merge-base --is-ancestor 34a561c HEAD
+git merge-base --is-ancestor 5d8f0bd HEAD
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -24,6 +24,8 @@ Windows was also tested with Node 24.14.1 and pnpm 11.25.0. PowerShell can use `
 
 ## Done
 
+- P2 introduced a guided practice round, a 50-step path and five 10-step topic paths. Each experiment has a level, a written design check and descriptions for every control. Completing a step preserves progress across both paths.
+- Run `pnpm build:pages` and `node scripts/check-pages.mjs` to test the static edition. Set PAGES_URL to the deployed project URL to check that origin. The standard Next build retains live server examples. See [release instructions](docs/RELEASE.md).
 - 12 foundations, 50 debugging cases and 50 experiments. Each of the five categories has ten experiments and ten repairs. Original IDs and settings are preserved. All scenarios use synthetic data.
 - The three libraries and the knowledge map group activities by topic. Lessons have a prediction check, experiments have Theory, Practical and a design check, and challenges require a repair. The first four topics have three lessons each. Full-Stack has experiments and challenges. NEXT-003 asks for product visibility time. Saved settings and earlier passes continue to work.
 - See the [case-by-case checks](docs/evidence/CHALLENGE_VERIFICATION.md), [review](docs/evidence/VERIFICATION.md) and [source guide](docs/AUTHORING.md). Original cases are practical interview exercises inspired by engineering failure patterns. No claim of company interviews or customer incidents.
@@ -60,11 +62,11 @@ pnpm e2e --browser=all --workers=3 --reporter=list
 
 ## Remaining work
 
-The participant is testing on physical devices and targeting 21 December 2026 for submission. Complete the [educational review sheet](docs/evidence/CATALOGUE.md) before release. Keep changes local until the participant authorises a push after testing. The participant is handling deployment separately.
+The participant is testing on physical devices and targeting 21 December 2026 for submission. Complete the [educational review sheet](docs/evidence/CATALOGUE.md) before release. Future pushes require participant approval. Pushing to main triggers verified Pages deployment.
 
 1. Confirm the workshop date against the recorded start and check the submission form. The [organiser](https://www.geeksforgeeks.org/build-with-codex-access-code) measures one month from workshop day. See the [checklist](docs/evidence/SUBMISSION.md).
-2. Review third-party notices, evidence privacy and private reporting before publication. [GitHub Verify](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50010615940) passed for 9edb3ac. Newer commits are local. A later push and any visibility change require explicit permission.
+2. Check [GitHub Actions](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) on the final SHA. Verify the site and its dependency notices. Private vulnerability reporting is enabled.
 3. Check the [screen-reader walkthrough](docs/evidence/VERIFICATION.md#screen-reader-walkthrough) on an installed reader, then test touch and Safari on devices. Obtain independent educational feedback on the cases and explanations.
-4. Hosting and submission need separate participant decisions. Before any deployment check resource limits, headers, streamed responses and the live demo. Keep hosted results separate from local evidence.
+4. Confirm the participant's final demo and submission. Server streaming and regeneration require the full Next server. Submission remains a participant decision.
 
 Read [AGENTS.md](AGENTS.md), [state](docs/PROJECT_STATE.md), [backlog](docs/BACKLOG.md), [architecture](docs/ARCHITECTURE.md) and [limitations](docs/KNOWN_ISSUES.md) before resuming development. Continue the [session log](docs/evidence/README.md) with a new session ID. No automated continuation is configured.

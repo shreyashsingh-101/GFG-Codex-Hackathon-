@@ -13,7 +13,7 @@ See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_
 | M6  | P0       | M4 M5       | Release gates, review and evidence                                                                        | Local release workflow in R6, external gates open                       |
 | G1  | P0       | Participant | Verify official window and current rules, review material for public disclosure                           | Public rules checked. Workshop date, form and disclosure review pending |
 | G2  | P1       | Web access  | Verify competitor links and educational references against primary sources                                | Done ea9748b and [market scan](PRODUCT_SPEC.md)                         |
-| G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Pending                                                                 |
+| G3  | P1       | G1          | Review host protections and private reporting, authorise public repository, record CI and smoke-test URLs | Public visibility and reporting confirmed. Check latest Pages workflow  |
 | G4  | P1       | G3          | Verify hosted accessibility, independent educational review and participant sign-off                      | Pending                                                                 |
 | M7  | P2       | G1–4        | Choose one missing prerequisite and validate before expansion                                             | On hold                                                                 |
 
@@ -55,4 +55,8 @@ The remaining release gates still apply to further expansion, publishing and sub
 
 ## Local catalogue review
 
-P1 completed at 34a561c. The dashboard keeps focus off the page on reload. Theme, settings and progress survive browser reload where storage is available. The three libraries share a verified inventory. Every experiment has a theory explanation, practical comparison and design target. See [test evidence](evidence/VERIFICATION.md). Physical-device testing is in progress. Participant educational review, screen-reader testing and hosted checks remain open. Keep the revision local pending approval after testing.
+P1 completed at 34a561c. The dashboard keeps focus off the page on reload. Theme, settings and progress survive browser reload where storage is available. The three libraries share a verified inventory. Every experiment has a theory explanation, practical comparison and design target. See [test evidence](evidence/VERIFICATION.md). Physical-device testing is in progress. Participant educational review, screen-reader testing and hosted checks remain open. Push and public Pages deployment were approved in P2.
+
+## Graded course and tutorial
+
+P2 implemented in 5d8f0bd. All 50 experiments have authored levels, control descriptions, pass criteria and ordered navigation. The tutorial exercises a real model without awarding credit. GitHub Pages serves the static edition, while a full Next.js build retains the dynamic examples. Review [hosted deployments](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) by SHA.

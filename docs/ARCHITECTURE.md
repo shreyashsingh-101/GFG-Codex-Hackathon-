@@ -52,3 +52,11 @@ The HTML root tolerates attributes that browser tools inject before hydration. R
 ### Recovery on reload
 
 Before queuing an IndexedDB write, save its random operation ID, activity ID, numeric settings and outcome in sessionStorage for the current tab. Retain up to 128 pending writes. A readwrite transaction merges them into the shared v1 snapshot and updates the latest 256 operation receipts under a separate key. On completion remove only the acknowledged entries. Loading replays validated pending operations and ignores recent duplicates, including the case where a transaction commits just before its tab reloads. This handles interrupted callbacks without changing the database version. No source text or identifiers shared across sites are recorded.
+
+## Graded experiment paths
+
+The ordered guides in content/guides define difficulty and topic step separately from stable IDs. Validating each guide also verifies the control labels. content/library.ts orders the full course by difficulty, topic and authored step. Topic filters retain the authored order. The path and its neighbours use the unfiltered positions even when a learner searches. `#Course/EXP-004` starts the full course. `#EXP-004` starts its JavaScript path. Both share progress. The tutorial uses a fresh copy of the first experiment's configuration and never writes to the progress store.
+
+## GitHub Pages edition
+
+The Pages build copies the interactive workspace and static catalogue into an isolated Next project under .next. Next exports only static routes using the repository name as its base path. The five allowed shop search prefixes resolve to generated JSON files. The worker and assets are served from the same project path. Full Next.js server builds keep their API handlers, streamed example, response headers and regeneration. The Pages version points to a prebuilt catalogue and explains the difference. The check script exercises the exported site on a local HTTP server, or uses PAGES_URL to verify the hosted copy.

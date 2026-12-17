@@ -12,6 +12,10 @@ From a clean Git checkout on Linux with Bash, unzip and sha256sum, run `pnpm rel
 2. Run `pnpm check`, `pnpm build`, `pnpm exec playwright install --with-deps chromium` and `pnpm e2e`. A compatible system Chromium can be selected via CHROMIUM. Check recorded outcomes in docs/evidence.
 3. Run `pnpm start` and navigate to the printed origin. Launch search, raise debounce over 120 ms, choose coalescing and finish. At 12 users expect 12 simulated requests, one query. Verify /orbit shows stock and client total after adding an item.
 4. Run `pnpm evidence` and inspect the generated summary. From a reviewed commit, package with `git archive --format=zip --prefix=engineering-playground/ HEAD -o ../engineering-playground.zip`. The archive contains sources and lockfile. Repeat installation after extracting.
-5. Public deployment is pending authorisation. For an approved Next host, use Node 24, the frozen install and production build above with normal Next server support. Do not use a static export. Verify headers, streaming, error behaviour and progress on the actual origin. Retain the previous known-good build for rollback.
+5. For the full server experience, run `pnpm start` after the production build. Check headers, streaming, error behaviour and progress on the actual origin. Retain the previous known-good build for rollback.
 
-See KNOWN_ISSUES.md and SECURITY.md before publication. No public URL claimed.
+## GitHub Pages
+
+The participant authorised a public repository and Pages deployment for the graded course. [Open the tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial). For a local reproduction, run `pnpm build:pages` followed by `node scripts/check-pages.mjs`. The exported project lives under `.next/pages-project/out`. Its base path comes from GITHUB_REPOSITORY or the original repository name. Set PAGES_URL to the published project root with its trailing slash to run the same smoke test on the hosted site.
+
+On pushes to main, Verify runs the full build, Chromium checks, Pages export and static smoke test before uploading the Pages artifact. Only the deploy job has Pages write and ID-token permissions. Pull requests cannot publish. Check the [workflow](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions) for the actual result. Use the normal Next server for live API reads, streaming, custom response headers and regeneration. See KNOWN_ISSUES.md and SECURITY.md.
