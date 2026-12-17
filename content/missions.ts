@@ -8,11 +8,6 @@ import {
   stream,
   warm,
 } from "./foundations";
-const react = "https://react.dev/reference/react/useEffect",
-  cache =
-    "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
-  scale =
-    "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling";
 export const missions = [
   d(
     "DEBUG-001",
@@ -34,7 +29,6 @@ export const missions = [
       "Read a fresh value or accumulate outside the snapshot.",
     ],
     "The updater reads pending state. A synchronized ref also works for this single writer.",
-    react,
   ),
   d(
     "DEBUG-002",
@@ -56,7 +50,6 @@ export const missions = [
       "Total has no external system to synchronise.",
     ],
     "Derive quantity times price directly to remove the feedback loop.",
-    react,
   ),
   d(
     "DEBUG-003",
@@ -79,7 +72,6 @@ export const missions = [
       "Use issuance order or cancel obsolete work.",
     ],
     "Ignore stale IDs or abort the prior request before committing.",
-    react,
   ),
   d(
     "DEBUG-004",
@@ -98,7 +90,6 @@ export const missions = [
     "Match initial markup and show local time after mount.",
     ["Hydration expects matching text.", "Defer browser-dependent output."],
     "Render an identical placeholder first and localise after hydration.",
-    "https://nextjs.org/docs/messages/react-hydration-error",
   ),
   d(
     "DEBUG-005",
@@ -121,7 +112,6 @@ export const missions = [
       "Scope the repair to the updated key.",
     ],
     "Evict or refresh the specific key after a successful commit.",
-    cache,
   ),
   d(
     "DEBUG-006",
@@ -140,7 +130,6 @@ export const missions = [
       "Balance admission with two seconds of cached throughput.",
     ],
     "Three cached nodes can finish 60 in two batches. Four can handle all 80.",
-    scale,
   ),
   d(
     "EXP-001",
@@ -162,7 +151,6 @@ export const missions = [
       "Suppress intermediate sends and share final reads.",
     ],
     "Debounce reduces requests before they reach the network. Coalescing then collapses duplicate lookups.",
-    cache,
   ),
   d(
     "EXP-002",
@@ -177,7 +165,6 @@ export const missions = [
       "Remove the client waterfall or stream server results.",
     ],
     "Parallel work shortens the critical path. A shell can become useful before the last read finishes.",
-    "https://nextjs.org/docs/app/getting-started/fetching-data",
   ),
   d(
     "EXP-003",
@@ -197,6 +184,5 @@ export const missions = [
     "Use atomic stock of 25. Handle ≥50 buyers with no gate rejection, sell all stock and keep p95 ≤2 s.",
     ["Check oversell before scaling.", "Provision both tiers for two batches."],
     "Atomic reservation prevents overselling. Adding servers beyond database throughput cannot shorten the queue.",
-    scale,
   ),
 ];

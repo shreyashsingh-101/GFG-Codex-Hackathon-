@@ -50,7 +50,6 @@ export const schema = z.object({
   solution: name,
   related: z.array(name).optional(),
   technology: name,
-  reference: z.url().startsWith("https://"),
 });
 export type Lesson = z.infer<typeof schema>;
 export function validate(items: unknown[], adapters: Record<string, Adapter>) {

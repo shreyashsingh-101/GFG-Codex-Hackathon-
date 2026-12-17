@@ -66,7 +66,6 @@ export const catalogue = validate(
         "Drain microtasks before timers.",
       ],
       "A and D share the script stack. The promise reaction runs next, then the timer. Steps show order, not elapsed time.",
-      "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
     ),
     ...foundations,
     ...missions.map((m) => ({

@@ -1,8 +1,6 @@
 import type { Category } from "../challenges/case";
 import { choice, define } from "../define";
 import { experiment, trials, type Target } from "../../engines/experiments";
-import { foundations } from "../foundations";
-import { missions } from "../missions";
 
 export function axis(label: string, ...values: (number | string)[]) {
   return {
@@ -11,7 +9,6 @@ export function axis(label: string, ...values: (number | string)[]) {
   };
 }
 type Axis = ReturnType<typeof axis>;
-const sources = [...foundations, ...missions];
 export function lab(category: Category) {
   return function scenario(
     number: number,
@@ -24,11 +21,8 @@ export function lab(category: Category) {
     goals: [Target, ...Target[]],
     hint: string,
     solution: string,
-    reference?: string,
   ) {
     const id = "EXP-" + String(number).padStart(3, "0");
-    const source = sources.find((s) => s.id === prerequisite);
-    if (!source) throw Error("Unknown foundation " + prerequisite);
     const objective = "Target " + goals.map((g) => g.join(" ")).join(" · ");
     const item = {
       ...define(
@@ -44,7 +38,6 @@ export function lab(category: Category) {
           "Compare the starter and current values. Meet every target in the same run.",
         ],
         solution,
-        reference ?? source.reference,
       ),
       category,
       technology: category + " model",

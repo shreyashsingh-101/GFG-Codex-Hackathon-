@@ -22,7 +22,6 @@ export function casesFor(category: Category, technology: string) {
     hint: string,
     mechanism: string,
     explanation: string,
-    link: string,
   ) {
     const id = "DEBUG-" + String(number).padStart(3, "0");
     const adapter = "repair" + number;
@@ -44,7 +43,6 @@ export function casesFor(category: Category, technology: string) {
         objective,
         [hint, mechanism],
         explanation,
-        link,
       ),
       category,
       technology,

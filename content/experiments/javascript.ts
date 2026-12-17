@@ -1,6 +1,5 @@
 import { axis as a, lab } from "./define";
 const js = lab("JavaScript");
-const mdn = "https://developer.mozilla.org/en-US/docs/";
 export const javascript = [
   js(
     4,
@@ -58,7 +57,6 @@ export const javascript = [
     ],
     "Divide the 48 ms of work into four equal turns.",
     "Six rows take 12 ms. A task boundary between groups limits blocking without changing total work.",
-    mdn + "Web/API/HTML_DOM_API/Microtask_guide",
   ),
   js(
     8,
@@ -86,7 +84,6 @@ export const javascript = [
     [["Requests", "=", 1]],
     "Look for a timer that outlasts a gap.",
     "A delay longer than the gap absorbs intermediate prefixes. Ties dispatch in this model.",
-    mdn + "Glossary/Debounce",
   ),
   js(
     10,
@@ -103,7 +100,6 @@ export const javascript = [
     ],
     "Aim to reach recovery on the third attempt.",
     "With 100 ms then 200 ms of backoff the third call lands at 300 ms.",
-    "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
   ),
   js(
     11,
@@ -116,7 +112,6 @@ export const javascript = [
     [["Requests", "=", 2]],
     "Decide whether hat and HAT have the same key.",
     "Normalise before checking the pending set. Reusing exact strings alone misses case variants.",
-    mdn + "Web/JavaScript/Reference/Global_Objects/Set",
   ),
   js(
     12,
@@ -132,7 +127,6 @@ export const javascript = [
     ],
     "Settling the caller and stopping the fetch are separate actions.",
     "An early fallback bounds the wait. Explicit cancellation also stops the remaining work.",
-    "https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort",
   ),
   js(
     13,
@@ -145,6 +139,5 @@ export const javascript = [
     [["Cents", "=", 76]],
     "Check the integer conversion of 0.29 × 100.",
     "Round these small two-decimal lines before summing and include the negative refund. Prefer integer minor units at the source.",
-    mdn + "Web/JavaScript/Reference/Global_Objects/Number/EPSILON",
   ),
 ];

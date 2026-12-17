@@ -1,6 +1,8 @@
 # Register an activity
 
-See JS-001 in content/index.ts and its matching tests/core.test.ts. Use define with the next stable ID, a title, registered adapter key, prerequisite IDs, concept explanation, ordered controls (range or choice), measurable objective, escalating hints, explanation and HTTPS documentation. Never reuse an ID or change control order without migrating stored values. Reuse an adapter with the same inputs and objective. For new behaviour, supply a pure Adapter in engines that returns bounded ordered trace rows, final metrics and an expected prediction or behavioural pass flag. Register it beside loop. Test defaults, limits and an alternate outcome. Check keyboard access, replay and reset before shipping.
+See JS-001 in content/index.ts and its matching tests/core.test.ts. Use define with the next stable ID, a title, registered adapter key, prerequisite IDs, concept explanation, ordered controls (range or choice), measurable objective, escalating hints and explanation. Never reuse an ID or change control order without migrating stored values. Reuse an adapter with the same inputs and objective. For new behaviour, supply a pure Adapter in engines that returns bounded ordered trace rows, final metrics and an expected prediction or behavioural pass flag. Register it beside loop. Test defaults, limits and an alternate outcome. Check keyboard access, replay and reset before shipping.
+
+For each Orbit activity, add its ID to the readings in [sources.ts](../content/sources.ts). Choose a primary reference for the mechanism and a distinct article for further reading. Verify each article title, publisher and direct HTTPS link. Record the review in [SOURCES.md](evidence/SOURCES.md). Mark any separately adapted material with the adapted role and identify its actual source.
 
 ## Worked registration
 
@@ -14,7 +16,7 @@ When introducing a new adapter, register the implementation and its positional u
 
 ## Add a two-control experiment
 
-Start with EXP-004 in [javascript.ts](../content/experiments/javascript.ts) and the shared [factory](../content/experiments/define.ts). After a scope review, choose a stable number, category and prerequisite, then describe the workload and the assumption that matters to the learner. Include a direct source if the prerequisite reference does not cover the topic.
+Start with EXP-004 in [javascript.ts](../content/experiments/javascript.ts) and the shared [factory](../content/experiments/define.ts). After a scope review, choose a stable number, category and prerequisite, then describe the workload and the assumption that matters to the learner. Select readings for the experiment independently of its prerequisite.
 
 1. Define the pure calculation in [experiments.ts](../engines/experiments.ts). Reuse a compatible adapter with fixed workload parameters, or use an illustrative sequence for ordered steps. Never mark a computed result as a browser observation.
 2. Define two finite option lists. Numbers supply numeric parameters and strings supply zero-based indices. The first pair is the starter. Preserve positions after release because they are saved locally.

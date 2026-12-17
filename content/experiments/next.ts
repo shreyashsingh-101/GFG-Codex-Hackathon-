@@ -126,7 +126,6 @@ export const nextExperiments = [
     ],
     "Compare the currency at hydration before considering later updates.",
     "Use the same snapshot for the first render. Apply the preference in a later client update.",
-    "https://nextjs.org/docs/messages/react-hydration-error",
   ),
   next(
     33,

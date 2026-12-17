@@ -1,5 +1,4 @@
 import { casesFor } from "./case";
-const docs = "https://nextjs.org/docs/app/";
 const next = casesFor("Next.js", "Next.js 16 model");
 export const nextCases = [
   next<string[]>(
@@ -28,7 +27,6 @@ export const nextCases = [
     "Which components need event handlers?",
     "Marking a module as client includes its transitive imports.",
     "Keep the product parent on the server. Move the interactive leaves behind narrow boundaries. Real bundle sizes depend on shared imports.",
-    "https://nextjs.org/docs/app/getting-started/server-and-client-components",
   ),
   next<number[]>(
     26,
@@ -56,7 +54,6 @@ export const nextCases = [
     "Draw the two independent paths.",
     "The last read has exactly one dependency.",
     "Start reviews alongside the product promise. Chain recommendations from product and await both branches.",
-    docs + "getting-started/fetching-data",
   ),
   next<number[]>(
     27,
@@ -78,7 +75,6 @@ export const nextCases = [
     "Find the slowest promise in each boundary.",
     "Independent boundaries can reveal in either order.",
     "Start both reads without awaiting either in the parent. Sibling boundaries allow progressive HTML, subject to buffering.",
-    docs + "getting-started/fetching-data",
   ),
   next<string>(
     28,
@@ -113,7 +109,6 @@ export const nextCases = [
     "Repeated keys carry separate selections.",
     "The client hook exposes a read-only URLSearchParams interface.",
     "getAll preserves repeats and handles decoding. In an App Router page the server searchParams prop instead resolves to an object.",
-    docs + "api-reference/functions/use-search-params",
   ),
   next<number[]>(
     29,
@@ -141,7 +136,6 @@ export const nextCases = [
     "The interval is not a periodic rebuild timer.",
     "The stale request can trigger background generation.",
     "With time-based ISR, the next eligible request triggers regeneration. A successful replacement affects later requests.",
-    docs + "guides/incremental-static-regeneration",
   ),
   next<string[]>(
     30,
@@ -169,7 +163,6 @@ export const nextCases = [
     "React serialization and JSON have different supported types.",
     "Dates are supported. An ordinary captured function is not a Server Function.",
     "Pass a plain record instead of a custom instance. Define local interaction callbacks on the client. React supports Date values.",
-    "https://react.dev/reference/rsc/use-client",
   ),
   next<string>(
     31,
@@ -197,7 +190,6 @@ export const nextCases = [
     "Look for the start of a query or fragment.",
     "Protect delimiters only in the variable part of the path.",
     "Encode each raw segment once. Encoding a complete URL leaves structural delimiters intact.",
-    docs + "api-reference/file-conventions/dynamic-routes",
   ),
   next<string>(
     32,
@@ -225,7 +217,6 @@ export const nextCases = [
     "Should a client remove the product link during an outage?",
     "A retryable server failure differs from a missing resource.",
     "Use explicit Response statuses in the handler. A page rendering notFound has separate streaming semantics.",
-    docs + "getting-started/route-handlers",
   ),
   next<string[]>(
     33,
@@ -247,6 +238,5 @@ export const nextCases = [
     "Find the dimension that changes the rendered copy.",
     "A hit must be interchangeable with an origin read.",
     "Include every content-varying dimension in the key. Request memoisation and persistent caches have different lifetimes.",
-    docs + "getting-started/caching",
   ),
 ];

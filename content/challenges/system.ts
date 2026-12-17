@@ -1,7 +1,5 @@
 import { casesFor } from "./case";
 import { limit } from "../../engines/simulation";
-const patterns =
-  "https://learn.microsoft.com/en-us/azure/architecture/patterns/";
 const system = casesFor("System Design", "Deterministic infrastructure model");
 export const systemsCases = [
   system<number[]>(
@@ -36,7 +34,6 @@ export const systemsCases = [
     "Does time spent loading count toward freshness?",
     "The first fill completes at 100 and expires at 200.",
     "Single-flight work shares one pending result. Start the TTL at completion. In production also handle failed fills.",
-    patterns + "cache-aside",
   ),
   system<number[]>(
     35,
@@ -64,7 +61,6 @@ export const systemsCases = [
     "Check arrivals on both sides of a whole second.",
     "Continuous refill can admit a fourth request before a full second passes.",
     "A rolling log removes expired admissions and counts only the remaining accepted timestamps.",
-    "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit",
   ),
   system<number[]>(
     36,
@@ -89,7 +85,6 @@ export const systemsCases = [
     "Which layer becomes saturated first?",
     "Compute two limits separately.",
     "Pool limits bound application concurrency while the shared database must keep reserved connections available.",
-    patterns + "bulkhead",
   ),
   system<number[]>(
     37,
@@ -118,7 +113,6 @@ export const systemsCases = [
     "An upstream minimum may exceed your local cap.",
     "Cap local backoff before enforcing the provider floor.",
     "Use bounded retries with jitter in production. A server minimum must not be shortened by the local cap.",
-    patterns + "retry",
   ),
   system<number[]>(
     38,
@@ -140,7 +134,6 @@ export const systemsCases = [
     "Track what survives between batches.",
     "Admission runs before service in this model.",
     "Carry queue depth between ticks. Reject only overflow and never drain below zero.",
-    patterns + "queue-based-load-leveling",
   ),
   system<number[]>(
     39,
@@ -165,7 +158,6 @@ export const systemsCases = [
     "The highest sample need not be the 95th percentile.",
     "Nearest rank uses a one-based rank.",
     "Sort numerically, round the rank upward and subtract one for array indexing. Small samples can make p95 equal the maximum.",
-    "https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function",
   ),
   system<number[]>(
     40,
@@ -193,7 +185,6 @@ export const systemsCases = [
     "Consider each outage separately.",
     "An even split of traffic does not imply equal capacity.",
     "The guarantee is the minimum remaining capacity over all permitted failures. In production leave extra headroom.",
-    patterns + "geodes",
   ),
   system<string[]>(
     41,
@@ -215,7 +206,6 @@ export const systemsCases = [
     "Track the last read of A.",
     "Insertion order changes on a hit only if you explicitly refresh it.",
     "An LRU cache updates recency on reads and writes. FIFO ignores repeated reads.",
-    patterns + "cache-aside",
   ),
 ];
 function queue(a: number[], mode: number) {

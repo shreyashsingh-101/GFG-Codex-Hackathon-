@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { catalogue } from "../content";
+import { sourcesFor } from "../content/sources";
 import { categories } from "../content/challenges/case";
 import { solutions } from "./solutions";
 
@@ -18,9 +19,19 @@ for (const [round, width] of [1440, 820, 375].entries()) {
           await expect(
             page.getByRole("heading", { name: item.title, exact: true }),
           ).toBeVisible();
-          await expect(
-            page.getByRole("link", { name: /^Reference/ }),
-          ).toHaveAttribute("href", item.reference);
+          const sources = page.getByRole("group", {
+            name: "Sources",
+            exact: true,
+          });
+          await expect(sources).toContainText("Original Orbit Shop activity");
+          const links = sources.getByRole("link");
+          const entries = sourcesFor(item.id);
+          await expect(links).toHaveCount(entries.length);
+          for (const [index, source] of entries.entries()) {
+            await expect(links.nth(index)).toHaveAttribute("href", source.url);
+            await expect(links.nth(index)).toContainText(source.title);
+            await expect(sources).toContainText(source.publisher);
+          }
           const check = page.getByRole("button", { name: "Check fix" });
           const feedback = page.getByRole("status");
           await check.click();

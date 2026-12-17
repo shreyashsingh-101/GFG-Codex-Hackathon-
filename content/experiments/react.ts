@@ -1,7 +1,6 @@
 import { axis as a, lab } from "./define";
 const react = lab("React");
 const mode = a("Queue entries", "Snapshot replacement", "Functional updater");
-const keys = "https://react.dev/learn/preserving-and-resetting-state";
 export const reactExperiments = [
   react(
     14,
@@ -53,7 +52,6 @@ export const reactExperiments = [
     [["Row renders", "≤", 12]],
     "Count row renders separately from button renders.",
     "Local button changes skip the grid. With parent state, stable callbacks let the seven unaffected rows bail out.",
-    "https://react.dev/reference/react/useCallback",
   ),
   react(
     18,
@@ -66,7 +64,6 @@ export const reactExperiments = [
     [["Misplaced drafts", "=", 0]],
     "A key identifies a component among its siblings.",
     "A stable SKU follows a product through the rotation. Index keys preserve the old positions instead.",
-    "https://react.dev/learn/rendering-lists",
   ),
   react(
     19,
@@ -97,7 +94,6 @@ export const reactExperiments = [
     ],
     "Which transition changes the owner of the draft?",
     "A buyer key preserves state across tabs and remounts the form for a different buyer.",
-    keys,
   ),
   react(
     21,
@@ -113,7 +109,6 @@ export const reactExperiments = [
     ],
     "Check whether the subtotal needs its own state.",
     "Derive the subtotal from the current lines during render. Grouping at least two edits keeps total commits within four.",
-    "https://react.dev/learn/you-might-not-need-an-effect",
   ),
   react(
     22,
@@ -146,6 +141,5 @@ export const reactExperiments = [
     [["Total", "=", 120]],
     "Compare what changed after the snapshot.",
     "Removing only the failed line preserves the independent $20 update.",
-    "https://react.dev/reference/react/useOptimistic",
   ),
 ];

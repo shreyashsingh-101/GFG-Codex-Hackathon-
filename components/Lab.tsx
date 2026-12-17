@@ -1,4 +1,6 @@
 import { RequestPath } from "./RequestPath";
+import { Sources } from "./Sources";
+import { sourcesFor } from "../content/sources";
 import { course, itemsFor } from "../content/library";
 import { CourseLinks } from "./Course";
 import { ActivityLabel } from "./Library";
@@ -282,14 +284,8 @@ export function Lab({
               <p key={t}>{t}</p>
             ))}
           </form>
-          <a
-            className="link"
-            href={item.reference}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Reference ↗ · {item.technology}
-          </a>
+          <small>{item.technology}</small>
+          <Sources sources={sourcesFor(item.id)} original />
         </section>
         <section>
           <small>

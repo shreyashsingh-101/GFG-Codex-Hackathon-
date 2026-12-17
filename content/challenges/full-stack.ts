@@ -1,6 +1,4 @@
 import { casesFor } from "./case";
-const patterns =
-  "https://learn.microsoft.com/en-us/azure/architecture/patterns/";
 const full = casesFor("Full-Stack", "Orbit Shop model");
 export const fullStack = [
   full<string[]>(
@@ -26,7 +24,6 @@ export const fullStack = [
     "Separate repeated delivery from a new purchase.",
     "A stable key must survive retries without merging independent orders.",
     "Use a durable uniqueness constraint on the scoped operation and return the original result for a retry. A disabled button alone cannot enforce this.",
-    patterns + "retry",
   ),
   full<number[]>(
     43,
@@ -54,7 +51,6 @@ export const fullStack = [
     "Which mutation owns the failed increment?",
     "A stale snapshot can erase later successful edits.",
     "Track pending mutations independently. For additive operations undo just the rejected deltas and reconcile with server state.",
-    "https://react.dev/reference/react/useOptimistic",
   ),
   full<number[]>(
     44,
@@ -91,7 +87,6 @@ export const fullStack = [
     "The smallest quantity need not be the newest.",
     "Compare version metadata before applying a payload.",
     "Use a monotonic per-product revision for snapshots and updates. Delivery time alone cannot order reconnects.",
-    "https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html",
   ),
   full<number[]>(
     45,
@@ -126,7 +121,6 @@ export const fullStack = [
     "Count confirmations as well as the displayed quantity.",
     "A check followed by an independent write leaves a race.",
     "A single conditional update can claim a unit only while stock is positive. Confirm a purchase only after a successful reservation.",
-    patterns + "compensating-transaction",
   ),
   full<number[]>(
     46,
@@ -151,7 +145,6 @@ export const fullStack = [
     "Offsets shift as rows change.",
     "Use a strict boundary that works even if the cursor row is gone.",
     "Keyset pagination uses a stable unique ordering. A real nonunique timestamp also needs a tie-breaker.",
-    "https://learn.microsoft.com/en-us/ef/core/querying/pagination",
   ),
   full<number[]>(
     47,
@@ -176,7 +169,6 @@ export const fullStack = [
     "Two cards may share a vendor.",
     "Count distinct IDs and round up the number of batches.",
     "Gather vendor keys first, batch reads, then map results back to cards by key.",
-    "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying",
   ),
   full<number[]>(
     48,
@@ -211,7 +203,6 @@ export const fullStack = [
     "Advance only on success.",
     "The comparison must use the current server revision.",
     "A strong validator with If-Match prevents lost updates when the server enforces it atomically. On failure refetch and reconcile.",
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match",
   ),
   full<{ name?: string; phone?: string | null }>(
     49,
@@ -242,7 +233,6 @@ export const fullStack = [
     "Compare an absent key with a present null.",
     "Presence and value carry different instructions.",
     "Use an explicit patch contract. Check field presence before deciding to preserve or remove a stored value.",
-    "https://www.rfc-editor.org/rfc/rfc7396",
   ),
   full<string[]>(
     50,
@@ -281,6 +271,5 @@ export const fullStack = [
     "Test both orders of shipping and cancellation.",
     "Terminal states reject later transitions.",
     "Persist the state transition transactionally. Prevent duplicate events from re-running irreversible fulfilment work.",
-    patterns + "publisher-subscriber",
   ),
 ];

@@ -21,7 +21,6 @@ export const reactCases = [
     "Track the row that owned the input before the reorder.",
     "Keys identify siblings across renders. New keys remount rows.",
     "A stable SKU associates state with the item. Position keys associate it with a slot.",
-    "https://react.dev/learn/rendering-lists",
   ),
   react<number[]>(
     18,
@@ -46,7 +45,6 @@ export const reactCases = [
     "Observe whether the second update sees the first.",
     "Each replacement uses the same snapshot. Each updater consumes pending state.",
     "Use setBalance(prev => prev + delta) for updates depending on earlier queued results.",
-    "https://react.dev/learn/queueing-a-series-of-state-updates",
   ),
   react<number[]>(
     19,
@@ -90,7 +88,6 @@ export const reactCases = [
     "Check the old reference as well as the new length.",
     "Copying after mutation still corrupts the old snapshot.",
     "Build the next array from the untouched current state so shallow comparisons and history both work.",
-    "https://react.dev/learn/updating-arrays-in-state",
   ),
   react<string[]>(
     20,
@@ -112,7 +109,6 @@ export const reactCases = [
     "Distinguish object identity from room identity.",
     "The same ID can appear again after a different room.",
     "Create options inside the effect, depend on the primitive room ID and clean up the previous subscription.",
-    "https://react.dev/reference/react/useEffect",
   ),
   react<number[]>(
     21,
@@ -137,7 +133,6 @@ export const reactCases = [
     "Change only price, then only quantity.",
     "Every reactive read in the calculation affects its result.",
     "Include both inputs, or simply multiply during render when the computation is cheap.",
-    "https://react.dev/reference/react/useMemo",
   ),
   react<string[]>(
     22,
@@ -159,7 +154,6 @@ export const reactCases = [
     "An editor occupies the same position for two different customers.",
     "Going back does not restore unmounted local state.",
     "Using a customer-specific key remounts the editor only when identity changes.",
-    "https://react.dev/learn/preserving-and-resetting-state",
   ),
   react<number>(
     23,
@@ -181,7 +175,6 @@ export const reactCases = [
     "The left operand is a number.",
     "Zero is renderable. A null branch contributes no text.",
     "Use a boolean test before rendering optional UI to avoid outputting a numeric sentinel.",
-    "https://react.dev/learn/conditional-rendering",
   ),
   react<number[]>(
     24,
@@ -206,7 +199,6 @@ export const reactCases = [
     "Check both render frequency and captured values.",
     "A stable callback can still read stale state.",
     "useCallback with the product ID updates the capture when needed. Measure first because memoisation has overhead.",
-    "https://react.dev/reference/react/useCallback",
   ),
 ];
 function badge(n: number) {

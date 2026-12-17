@@ -21,7 +21,6 @@ export const javascript = [
     "Compare the first digit of 100 and 20.",
     "A negative comparator result puts the left argument first.",
     "Default sort compares strings. Numeric subtraction orders by value and returns zero for a tie.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
   ),
   js<number | null>(
     8,
@@ -43,7 +42,6 @@ export const javascript = [
     "List the falsy values in the feed.",
     "Only null or undefined should trigger a fallback.",
     "Nullish coalescing preserves a real zero. Logical OR treats zero as absent.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
   ),
   js<string[]>(
     9,
@@ -65,7 +63,6 @@ export const javascript = [
     "Sorting alters the pick route.",
     "A Set records the first insertion of a value.",
     "Iterating the Set eliminates repeat scans without reordering the surviving SKUs.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
   ),
   js<string>(
     10,
@@ -91,7 +88,6 @@ export const javascript = [
     "Parsing a prefix can leave a suffix.",
     "Check both ends of the string and require at least one digit.",
     "Validate the representation before converting. Number also accepts empty and exponent strings. Inputs here are small safe integers.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt",
   ),
   js<number[]>(
     11,
@@ -127,7 +123,6 @@ export const javascript = [
     "When is the variable actually read?",
     "A parameter binding is created for each map invocation.",
     "Closures retain bindings. Sharing a single reassigned binding makes every delayed read observe the last write.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
   ),
   js<number[]>(
     12,
@@ -155,7 +150,6 @@ export const javascript = [
     "The first response need not belong to index zero.",
     "Promise.all associates each fulfilment with the original position.",
     "Promise.all returns values in input order for successful independent requests. This model uses indices as values.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
   ),
   js<(string | null)[]>(
     13,
@@ -180,7 +174,6 @@ export const javascript = [
     "Failure is different from an empty label.",
     "Inspect each settlement status independently.",
     "Promise.allSettled lets the rail keep successful sources. The model marks rejected results with null.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
   ),
   js<number[]>(
     14,
@@ -212,7 +205,6 @@ export const javascript = [
     "Inspect 0.29 multiplied by 100.",
     "Use integer arithmetic after converting each small input.",
     "Binary floating point can fall just below an integer. In production prefer receiving integer minor units or a decimal representation directly.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON",
   ),
   js<number[]>(
     15,
@@ -249,7 +241,6 @@ export const javascript = [
     "Compare object identity below the root.",
     "An outer spread still references the same nested object.",
     "Copy each level along the changed path. This keeps previous snapshots usable without duplicating unrelated branches.",
-    "https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy",
   ),
   js<number[]>(
     16,
@@ -280,6 +271,5 @@ export const javascript = [
     "An idle gap can finish a save before the next edit.",
     "Replace the prior timer only while its deadline is in the future.",
     "Trailing debouncing emits once per burst. This deterministic timeline specifies tie order explicitly.",
-    "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
   ),
 ];

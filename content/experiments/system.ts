@@ -136,6 +136,5 @@ export const systemExperiments = [
     ],
     "Compare node throughput with the shared database limit.",
     "Caching and four nodes lift both ceilings to forty per second. Extra nodes alone cannot do this.",
-    "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
   ),
 ];

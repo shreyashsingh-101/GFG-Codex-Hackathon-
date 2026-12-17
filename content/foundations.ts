@@ -1,6 +1,4 @@
 import { define as d, choice as c, range as r } from "./define";
-const react = "https://react.dev/",
-  next = "https://nextjs.org/docs/app/getting-started/";
 export const latency = r("Network round trip (ms)", 150, 500),
   source = r("Products (ms)", 300, 900),
   stock = r("Stock (ms)", 500, 900),
@@ -19,7 +17,6 @@ export const foundations = [
     "Predict the final value of A",
     ["Trace only A’s scope.", "Add its call count to its initial value."],
     "Increment mutates a captured binding. B has a different one.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
   ),
   d(
     "JS-003",
@@ -39,7 +36,6 @@ export const foundations = [
       "Concurrent durations overlap. Ignore scheduling overhead.",
     ],
     "Sequential success adds delays. Parallel completion takes the longer delay. An early rejection can settle the caller sooner.",
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
   ),
   d(
     "REACT-001",
@@ -54,7 +50,6 @@ export const foundations = [
       "Updaters receive the previous queued result.",
     ],
     "Repeated replacements write one. Functional updates accumulate.",
-    react + "learn/queueing-a-series-of-state-updates",
   ),
   d(
     "REACT-002",
@@ -70,7 +65,6 @@ export const foundations = [
     "How many timers remain after unmount?",
     ["Count setup calls.", "Subtract each matching cleanup."],
     "Every subscription needs a matching disposal, including the final one.",
-    react + "reference/react/useEffect",
   ),
   d(
     "REACT-003",
@@ -89,7 +83,6 @@ export const foundations = [
       "Stable props allow skipping subsequent calls.",
     ],
     "Only a stable prop permits the assumed bailout. Compare measured commits separately.",
-    react + "reference/react/memo",
   ),
   d(
     "NEXT-001",
@@ -107,7 +100,6 @@ export const foundations = [
       "Keep private inventory modules on the server.",
     ],
     "Move interaction to a client leaf. Pass data across the boundary as serializable props.",
-    next + "server-and-client-components",
   ),
   d(
     "NEXT-002",
@@ -123,7 +115,6 @@ export const foundations = [
     "Predict product visibility (ms)",
     ["Count network trips.", "Static and stale hits serve prepared content."],
     "CSR pays two round trips and one read. SSR removes one trip. Cached pages trade freshness for latency.",
-    "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
   ),
   d(
     "NEXT-003",
@@ -138,7 +129,6 @@ export const foundations = [
       "For blocking delivery, add both sequential reads or the longer parallel read. Progressive delivery only waits for products.",
     ],
     "Progressive delivery can reveal products while stock is still loading. Compare the Products and Full times in the final results.",
-    next + "fetching-data",
   ),
   d(
     "SYS-001",
@@ -155,7 +145,6 @@ export const foundations = [
     "Predict total cache hits",
     ["The first request misses.", "Only a miss resets expiry."],
     "A hit saves a query but may return an old price until eviction or expiry.",
-    "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
   ),
   d(
     "SYS-002",
@@ -172,7 +161,6 @@ export const foundations = [
     "Predict rejections",
     ["Use healthy nodes only.", "Each node accepts twice its slots."],
     "Excess over combined running and queue slots is rejected. Scaling adds capacity only when shared dependencies keep up.",
-    "https://nginx.org/en/docs/http/load_balancing.html",
   ),
   d(
     "SYS-003",
@@ -192,6 +180,5 @@ export const foundations = [
       "Bucket capacity equals the limit. Each admission costs one token.",
     ],
     "A window boundary permits adjacent full fixed bursts. Sliding resists this. Tokens recover gradually.",
-    "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit",
   ),
 ];

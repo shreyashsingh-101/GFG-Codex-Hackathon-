@@ -20,7 +20,6 @@ export function define(
   question: string,
   hints: string[],
   solution: string,
-  reference: string,
 ): Lesson {
   const key = id.split("-")[0],
     domain: Record<string, string> = {
@@ -62,6 +61,5 @@ export function define(
         : key === "REACT"
           ? "React 19"
           : "Browser / model v1",
-    reference,
   };
 }
