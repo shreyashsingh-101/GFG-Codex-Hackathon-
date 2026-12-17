@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import console from "node:console";
 import process from "node:process";
 import { chromium } from "@playwright/test";
 
@@ -16,6 +17,7 @@ try {
     if (inject) {
       // Recreate the extra class before React starts, leaving the app tree untouched.
       await page.addInitScript(() => {
+        const { document, MutationObserver } = globalThis;
         const observer = new MutationObserver(() => {
           if (!document.documentElement) return;
           document.documentElement.classList.add("hydrated");

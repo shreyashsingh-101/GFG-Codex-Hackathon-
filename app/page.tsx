@@ -31,7 +31,7 @@ import { recommend } from "../engines/core";
 const nav = [
   "Overview",
   "Lessons",
-  "Full-Stack",
+  "Experiments",
   "Debugging",
   "Knowledge map",
   "Progress",
@@ -47,11 +47,12 @@ const icons = [
   Atom,
   Boxes,
   Server,
+  Layers,
 ];
 const domains = [...new Set(catalogue.map((i) => i.domain))].filter(
   (d) => !nav.includes(d),
 );
-const pages = [...nav, ...domains];
+const pages = [...nav, ...categories];
 const byId = (id: string) => catalogue.find((i) => i.id === id);
 const hash = () => location.hash.slice(1).replaceAll("%20", " ") || nav[0];
 function subscribe(f: () => void) {
@@ -61,12 +62,18 @@ function subscribe(f: () => void) {
 export default function Page() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const route = useSyncExternalStore(subscribe, hash, () => nav[0]),
-    page = route.startsWith("Knowledge map/")
-      ? "Knowledge map"
-      : route.startsWith("Debugging/")
-        ? "Debugging"
-        : route,
-    category = categories.find((c) => route === "Debugging/" + c),
+    page =
+      route.startsWith("Experiments/") || route === "Full-Stack"
+        ? "Experiments"
+        : route.startsWith("Knowledge map/")
+          ? "Knowledge map"
+          : route.startsWith("Debugging/")
+            ? "Debugging"
+            : route,
+    category =
+      route === "Full-Stack"
+        ? "Full-Stack"
+        : categories.find((c) => route === page + "/" + c),
     item = byId(page);
   const [dark, theme] = useState(false),
     [menu, toggle] = useState(false),
@@ -121,6 +128,11 @@ export default function Page() {
     progress = page === "Progress",
     map = page === "Knowledge map";
   const debugging = page === "Debugging";
+  const experiments = page === "Experiments";
+  const library = debugging || experiments;
+  const lab = domains.includes(page);
+  const inLab = (name: string) =>
+    group("Experiments").filter((i) => i.category === name);
   const title =
     item?.title ??
     (home ? "Engineering Playground" : debugging ? "Debug challenges" : page);
@@ -129,7 +141,9 @@ export default function Page() {
       ? p.recent.map((id) => byId(id)!)
       : page === "Lessons"
         ? catalogue.filter((i) => domains.includes(i.domain))
-        : group(page)
+        : lab
+          ? [...group(page), ...inLab(page)]
+          : group(page)
   ).filter(
     (i) =>
       progress ||
@@ -162,7 +176,7 @@ export default function Page() {
           <p>Checks passed</p>
         </div>
       </div>
-      {["Lessons", "Debugging", "Full-Stack"].map((d) => {
+      {["Lessons", "Experiments", "Debugging"].map((d) => {
         const set = catalogue.filter((i) =>
           d === "Lessons" ? domains.includes(i.domain) : i.domain === d,
         );
@@ -203,7 +217,12 @@ export default function Page() {
                 <a
                   href={"#" + d}
                   aria-current={
-                    (item?.domain ?? page) === d ? "page" : undefined
+                    (item?.domain ??
+                      (experiments && category === "Full-Stack"
+                        ? category
+                        : page)) === d
+                      ? "page"
+                      : undefined
                   }
                   onClick={() => {
                     toggle(false);
@@ -212,11 +231,7 @@ export default function Page() {
                   }}
                 >
                   <Icon />
-                  {i === 2
-                    ? "Full-Stack Lab"
-                    : i === 3
-                      ? "Debug challenges"
-                      : d}
+                  {i === 3 ? "Debug challenges" : d}
                 </a>
               </div>
             );
@@ -292,9 +307,14 @@ export default function Page() {
                     ? "Trace a keystroke from React to the database and see how debouncing changes server load."
                     : feature.objective}
                 </p>
-                <a className="primary" href={"#" + feature.id}>
-                  Launch experiment <ArrowRight />
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a className="primary" href={"#" + feature.id}>
+                    Launch experiment <ArrowRight />
+                  </a>
+                  <a className="underline font-semibold" href="#Experiments">
+                    All {group("Experiments").length} experiments
+                  </a>
+                </div>
               </div>
               <div className="homegrid">
                 <div>
@@ -305,38 +325,46 @@ export default function Page() {
                     </a>
                   </div>
                   <div className="cards">
-                    {domains.map((d, i) => {
+                    {categories.map((d, i) => {
                       const Icon = icons[i + 6] ?? BookOpen;
-                      const items = group(d),
+                      const items = inLab(d),
                         n = items.filter((i) => passed(i.id)).length;
                       return (
-                        <a className="card" key={d} href={"#" + d}>
-                          <div className="flex items-center justify-between">
-                            <span className={"badge b" + i}>
-                              <Icon />
-                            </span>
-                            <ChevronRight />
-                          </div>
-                          <h3>{d}</h3>
-                          <p>
-                            {
-                              [
-                                "Execution, scope & async",
-                                "State, effects & rendering",
-                                "Boundaries & data fetching",
-                                "Caching, traffic & scaling",
-                              ][i]
-                            }
-                          </p>
-                          <progress
-                            aria-label={d + " progress"}
-                            max={items.length}
-                            value={n}
-                          />
-                          <small>
-                            {n} / {items.length} lessons
-                          </small>
-                        </a>
+                        <div className="card lab-card" key={d}>
+                          <a className="block" href={"#Experiments/" + d}>
+                            <div className="flex items-center justify-between">
+                              <span className={"badge b" + i}>
+                                <Icon />
+                              </span>
+                              <ChevronRight />
+                            </div>
+                            <h3>{d}</h3>
+                            <p>
+                              {
+                                [
+                                  "Execution, scope & async",
+                                  "State, effects & rendering",
+                                  "Boundaries & data fetching",
+                                  "Caching, traffic & scaling",
+                                  "Search, delivery & checkout",
+                                ][i]
+                              }
+                            </p>
+                            <progress
+                              aria-label={d + " experiment progress"}
+                              max={items.length}
+                              value={n}
+                            />
+                            <small>
+                              {n} / {items.length} experiments
+                            </small>
+                          </a>
+                          {domains.includes(d) && (
+                            <a className="link" href={"#" + d}>
+                              View {group(d).length} lessons →
+                            </a>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
@@ -355,25 +383,44 @@ export default function Page() {
           ) : (
             <>
               <h1>{title}</h1>
-              {debugging && (
+              {lab && (
+                <p>
+                  {group(page).length} lessons ·{" "}
+                  <a className="link" href={"#Experiments/" + page}>
+                    {inLab(page).length} experiments →
+                  </a>
+                </p>
+              )}
+              {library && (
                 <>
-                  <p>
-                    Investigate an Orbit Shop incident. Reproduce the failure,
-                    compare approaches and check your repair.
-                  </p>
+                  {debugging ? (
+                    <p>
+                      Investigate an Orbit Shop incident. Reproduce the failure,
+                      compare approaches and check your repair.
+                    </p>
+                  ) : (
+                    <p>
+                      Change the settings, compare the results and check your
+                      design against the target.
+                    </p>
+                  )}
                   <div
                     className="tracks"
                     role="group"
-                    aria-label="Challenge categories"
+                    aria-label={
+                      debugging
+                        ? "Challenge categories"
+                        : "Experiment categories"
+                    }
                   >
                     {["All", ...categories].map((c) => {
-                      const items = group("Debugging").filter(
+                      const items = group(page).filter(
                         (i) => c === "All" || i.category === c,
                       );
                       return (
                         <a
                           key={c}
-                          href={c === "All" ? "#Debugging" : "#Debugging/" + c}
+                          href={"#" + page + (c === "All" ? "" : "/" + c)}
                           aria-current={
                             (category ?? "All") === c ? "page" : undefined
                           }
@@ -381,7 +428,8 @@ export default function Page() {
                           {c}{" "}
                           <span>
                             {items.filter((i) => passed(i.id)).length}/
-                            {items.length} solved
+                            {items.length}{" "}
+                            {debugging ? "solved" : "experiments"}
                           </span>
                         </a>
                       );
@@ -425,7 +473,11 @@ export default function Page() {
                     type="search"
                     aria-label="Search"
                     placeholder={
-                      debugging ? "Search cases or IDs" : "Search topics"
+                      debugging
+                        ? "Search cases or IDs"
+                        : experiments
+                          ? "Search experiments"
+                          : "Search topics"
                     }
                     value={query}
                     onChange={(e) => search(e.target.value)}
@@ -449,9 +501,10 @@ export default function Page() {
                   · {next.title} →
                 </a>
               )}
-              {debugging && (
+              {library && (
                 <p role="status">
-                  {list.length} {list.length === 1 ? "case" : "cases"}
+                  {list.length} {debugging ? "case" : "experiment"}
+                  {list.length === 1 ? "" : "s"}
                   {category && " in " + category}
                 </p>
               )}
@@ -470,6 +523,11 @@ export default function Page() {
               )}
               {list.map((i, index) => (
                 <div key={i.id}>
+                  {lab && i.domain !== list[index - 1]?.domain && (
+                    <h2 className="mt-6">
+                      {i.domain === "Experiments" ? "Experiments" : "Lessons"}
+                    </h2>
+                  )}
                   {page === "Lessons" &&
                     i.domain !== list[index - 1]?.domain && (
                       <h2 className="mt-6">{i.domain}</h2>
@@ -484,7 +542,11 @@ export default function Page() {
                         {passed(i.id) && <CircleCheck />} {i.title} →
                       </h2>
                     </a>
-                    <p>{debugging ? i.description : i.objective}</p>
+                    <p>
+                      {debugging || i.domain === "Experiments"
+                        ? i.description
+                        : i.objective}
+                    </p>
                     <p>
                       {skill(p, i.id)}
                       {p.practice[i.id] &&

@@ -118,6 +118,7 @@ export function trace(
   return { rows, add };
 }
 export type Result = {
+  comparison?: { key: string; start: number; current: number }[];
   rows: EventRow[];
   metrics: Metrics;
   answer: string;

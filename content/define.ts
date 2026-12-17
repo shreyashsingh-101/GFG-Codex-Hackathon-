@@ -29,7 +29,7 @@ export function define(
       NEXT: "Next.js",
       SYS: "System Design",
       DEBUG: "Debugging",
-      EXP: "Full-Stack",
+      EXP: "Experiments",
     };
   return {
     version: 1,

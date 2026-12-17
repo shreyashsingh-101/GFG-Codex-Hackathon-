@@ -58,7 +58,7 @@ export function Lab({
     }
   }, [active, step, last]);
   const debug = item.domain === "Debugging",
-    exp = item.domain === "Full-Stack",
+    exp = item.domain === "Experiments",
     row = result.rows[step];
   function change(v: number[]) {
     set(v);
@@ -79,7 +79,10 @@ export function Lab({
           className="link"
           href={"#" + item.domain + (item.category ? "/" + item.category : "")}
         >
-          ← {item.category ? item.category + " challenges" : item.domain}
+          ←{" "}
+          {item.category
+            ? item.category + (exp ? " experiments" : " challenges")
+            : item.domain}
         </a>
         {item.requires.map((id) => (
           <a key={id} href={"#" + id} className="link">
@@ -275,7 +278,31 @@ export function Lab({
               Finish
             </button>
           </div>
-          {(exp || item.adapter === "catalogue") && (
+          {result.comparison && (
+            <div className="comparison">
+              <h3>Starter vs current</h3>
+              {result.comparison.map(({ key, start, current }) => (
+                <div key={key}>
+                  <b>{key}</b>
+                  {(["Starter", "Current"] as const).map((label, index) => {
+                    const value = index ? current : start;
+                    return (
+                      <div key={label}>
+                        <span>{label}</span>
+                        <progress
+                          aria-label={key + " · " + label}
+                          max={Math.max(start, current, 1)}
+                          value={value}
+                        />
+                        <strong>{value}</strong>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          )}
+          {!result.comparison && (exp || item.adapter === "catalogue") && (
             <Diagram result={result} adapter={item.adapter} step={step} />
           )}
           {!row ? (

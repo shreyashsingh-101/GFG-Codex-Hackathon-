@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { solutions } from "./solutions";
+import { designs } from "./experiment-answers";
 import { catalogue, adapters } from "../content";
 import { execute, evaluate, recommend } from "../engines/core";
 const answers: Record<string, string | number[]> = {
@@ -29,6 +30,7 @@ it("matches exact release scope and unlocks the graph", () => {
   expect(catalogue.map((x) => x.id)).toEqual([
     ...Object.keys(answers),
     ...Object.keys(solutions).filter((id) => !Object.hasOwn(answers, id)),
+    ...Object.keys(designs),
   ]);
   const done: string[] = [];
   for (const i of catalogue) {

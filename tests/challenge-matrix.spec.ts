@@ -8,7 +8,9 @@ for (const [round, width] of [1440, 820, 375].entries()) {
     test(category + " repairs at " + width + "px", async ({ page }) => {
       test.setTimeout(120000);
       await page.setViewportSize({ width, height: 850 });
-      const items = catalogue.filter((item) => item.category === category);
+      const items = catalogue.filter(
+        (item) => item.domain === "Debugging" && item.category === category,
+      );
       expect(items).toHaveLength(10);
       for (const item of items)
         await test.step(item.id, async () => {
