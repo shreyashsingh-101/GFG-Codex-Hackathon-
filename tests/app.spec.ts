@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { catalogue } from "../content";
+import { topicOf } from "../content/library";
+
 test("prediction and persistence", async ({ page }) => {
   await page.goto("/");
   await page
@@ -102,66 +105,74 @@ test("independent tabs preserve both achievements", async ({
   await page.reload();
   await expect(page.getByText(`2 of ${catalogue.length}`)).toBeVisible();
 });
-import { catalogue } from "../content";
-test("every activity has the right introduction and replays on a narrow screen", async ({
-  page,
-}) => {
-  test.setTimeout(90000);
-  await page.setViewportSize({ width: 360, height: 800 });
-  for (const item of catalogue) {
-    await page.goto("/#" + item.id);
-    await expect(
-      page.getByRole("heading", { name: item.title, exact: true }),
-    ).toBeVisible();
-    if (item.domain === "Experiments") {
-      await expect(
-        page.getByText(item.guide!.check, { exact: false }),
-      ).toBeVisible();
-      for (const c of item.controls) {
-        const field = page.getByRole(c.options ? "combobox" : "slider", {
-          name: c.label,
-          exact: true,
-        });
-        await expect(field).toHaveAccessibleDescription(
-          item.guide!.controls[c.label],
-        );
-      }
-      for (const name of ["Theory", "Practical"])
+// Derive the groups from the full catalogue so every activity is replayed,
+// with a separate timeout and failure report per lab.
+for (const category of new Set(catalogue.map(topicOf))) {
+  test(
+    category +
+      " activities have the right introduction and replay on a narrow screen",
+    async ({ page }) => {
+      test.setTimeout(90000);
+      await page.setViewportSize({ width: 360, height: 800 });
+      for (const item of catalogue.filter(
+        (entry) => topicOf(entry) === category,
+      )) {
+        await page.goto("/#" + item.id);
         await expect(
-          page.getByRole("heading", { name, exact: true }),
+          page.getByRole("heading", { name: item.title, exact: true }),
         ).toBeVisible();
-      await expect(
-        page.getByText(item.guide!.theory, { exact: true }),
-      ).toBeVisible();
-      await expect(
-        page.getByText(item.guide!.practical, { exact: true }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("button", { name: "Check design" }),
-      ).toBeVisible();
-    } else if (item.domain !== "Debugging") {
-      await expect(
-        page.getByRole("heading", { name: "Knowledge check" }),
-      ).toBeVisible();
-      await expect(page.getByPlaceholder("Your prediction")).toBeVisible();
-    }
-    await page.getByText("Finish", { exact: true }).click();
-    await expect(page.getByText("Final results")).toBeVisible();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-      item.id,
-    ).toBeLessThanOrEqual(360);
-    if (["EXP-001", "DEBUG-006", "REACT-003", "EXP-003"].includes(item.id))
-      expect
-        .soft(
-          (await new AxeBuilder({ page }).analyze()).violations.map(
-            (v) => v.id,
-          ),
+        if (item.domain === "Experiments") {
+          await expect(
+            page.getByText(item.guide!.check, { exact: false }),
+          ).toBeVisible();
+          for (const c of item.controls) {
+            const field = page.getByRole(c.options ? "combobox" : "slider", {
+              name: c.label,
+              exact: true,
+            });
+            await expect(field).toHaveAccessibleDescription(
+              item.guide!.controls[c.label],
+            );
+          }
+          for (const name of ["Theory", "Practical"])
+            await expect(
+              page.getByRole("heading", { name, exact: true }),
+            ).toBeVisible();
+          await expect(
+            page.getByText(item.guide!.theory, { exact: true }),
+          ).toBeVisible();
+          await expect(
+            page.getByText(item.guide!.practical, { exact: true }),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("button", { name: "Check design" }),
+          ).toBeVisible();
+        } else if (item.domain !== "Debugging") {
+          await expect(
+            page.getByRole("heading", { name: "Knowledge check" }),
+          ).toBeVisible();
+          await expect(page.getByPlaceholder("Your prediction")).toBeVisible();
+        }
+        await page.getByText("Finish", { exact: true }).click();
+        await expect(page.getByText("Final results")).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
           item.id,
-        )
-        .toEqual([]);
-  }
-});
+        ).toBeLessThanOrEqual(360);
+        if (["EXP-001", "DEBUG-006", "REACT-003", "EXP-003"].includes(item.id))
+          expect
+            .soft(
+              (await new AxeBuilder({ page }).analyze()).violations.map(
+                (v) => v.id,
+              ),
+              item.id,
+            )
+            .toEqual([]);
+      }
+    },
+  );
+}
+
 test("production response headers and store failure fallback", async ({
   page,
 }) => {
