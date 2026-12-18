@@ -1,3 +1,4 @@
+import { choice } from "../checks/choice";
 import type { Article, Source } from "../sources";
 
 // Topic labels are scoped to a module. “Caching” has different examples
@@ -20,14 +21,9 @@ export function topic(
   explanation: string,
   article: Article,
 ): TopicNote {
-  // Stable ordering across renders without putting every answer first.
-  const correct = prompt.length % 2 === 0 ? 0 : 1;
   return {
     concept,
-    prompt,
-    options: correct === 0 ? [answer, alternative] : [alternative, answer],
-    correct,
-    explanation,
+    ...choice(prompt, answer, alternative, explanation),
     source: { ...article, role: "reference" },
   };
 }
