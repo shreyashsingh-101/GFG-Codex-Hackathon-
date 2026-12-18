@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { cases, labFor } from "../content/cases";
 import { noteFor } from "../content/topics";
@@ -69,4 +70,29 @@ it("matches computed examples for sorting, pagination, service time and capacity
       ),
     ),
   );
+});
+
+it("keeps all topic links and experiment labels in the review inventory in sync", () => {
+  const inventory = readFileSync("docs/evidence/TOPICS.md", "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("| `"))
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, 4)
+        .map((cell) => cell.trim()),
+    );
+  const expected = units
+    .filter((unit) => unit.level !== "Senior")
+    .map((unit) => [
+      "`" + unit.id + "`",
+      labFor(unit.id)!.topic,
+      unit.topics
+        .map(
+          (label) =>
+            "[" + label + "](" + noteFor(unit, label)!.source.url + ")",
+        )
+        .join(" · "),
+    ]);
+  expect(inventory).toEqual(expected);
 });

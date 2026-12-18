@@ -153,7 +153,10 @@ export function Tutorial() {
           </a>{" "}
           and choose one of seven tracks. Expand a module to see the topics,
           prerequisites, sources and available practice. Search across tracks by
-          skill or problem title. Open <strong>Try it yourself</strong> to work
+          skill or problem title. Select a topic for a short lesson and
+          question. Use <strong>Experiment</strong> to compare two settings in
+          an illustrative model. In <strong>Debugging</strong>, choose a repair
+          and check its effect. Open <strong>Try it yourself</strong> to work
           through an example in your own editor, then test your reasoning with a
           separate quick check. You can retry without changing your saved score.
         </p>

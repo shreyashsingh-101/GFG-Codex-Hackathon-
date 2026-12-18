@@ -96,6 +96,26 @@ try {
   const tracks = page.getByRole("group", { name: "Study tracks" });
   await expect(tracks.getByRole("link")).toHaveCount(7);
   await tracks.getByRole("link", { name: /Coding & DSA/ }).click();
+  // Verify lazy-loaded topic assets under the repository prefix.
+  const row = page.locator("#module-dsa-complexity").locator("..");
+  const panel = row.locator(".topic-lesson");
+  await row
+    .getByRole("button", { name: "Time complexity", exact: true })
+    .press("Enter");
+  await panel.getByRole("radio", { name: "It triples" }).check();
+  await panel.getByRole("button", { name: "Check answer" }).click();
+  await expect(panel).toContainText("Correct.");
+  await row.getByRole("button", { name: "Experiment", exact: true }).click();
+  await panel
+    .getByRole("combobox", { name: "Available couriers" })
+    .selectOption({ label: "Five" });
+  await expect(panel).toContainText("30 quotes");
+  await row.getByRole("button", { name: "Debugging", exact: true }).click();
+  await panel
+    .getByRole("radio", { name: /Multiply the product count/ })
+    .check();
+  await panel.getByRole("button", { name: "Check answer" }).click();
+  await expect(panel).toContainText("Correct.");
   await page.getByRole("link", { name: "Interview problems" }).click();
   await expect(page.getByRole("status")).toContainText("3 problems");
   await page
@@ -126,7 +146,7 @@ try {
   await expect(page.getByText(/1 of 21 reviewed/)).toBeVisible();
   expect(errors).toEqual([]);
   console.log(
-    "Passed Pages navigation, 50 experiments, reload, worker, search, cart, curriculum and independent interview review on mobile and desktop at " +
+    "Passed Pages navigation, 50 experiments, reload, worker, search, cart, curriculum, topic checks, experiment, repair and independent interview review on mobile and desktop at " +
       url,
   );
 } finally {

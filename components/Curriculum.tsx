@@ -32,6 +32,7 @@ import {
 import { typeIcons } from "./Library";
 import { Sources } from "./Sources";
 import { Practice } from "./Practice";
+import { ModuleTopics } from "./ModuleTopics";
 
 export const trackIcons = [Braces, Atom, Boxes, Layers, Server, GitFork, Cpu];
 export function StudySearch({
@@ -90,12 +91,14 @@ function ActivityRow({
 }
 
 function ModuleRow({
+  track,
   unit,
   n,
   expanded,
   passed,
   reviews,
 }: {
+  track: string;
   unit: Unit;
   n: number;
   expanded: boolean;
@@ -126,11 +129,6 @@ function ModuleRow({
       </summary>
       <div className="unit-body">
         <p>{unit.overview}</p>
-        <ul className="unit-topics" aria-label="Topics">
-          {unit.topics.map((topic) => (
-            <li key={topic}>{topic}</li>
-          ))}
-        </ul>
         <div className="unit-requires">
           {unit.requires.length ? (
             <>
@@ -152,7 +150,12 @@ function ModuleRow({
             "No prerequisites"
           )}
         </div>
-        <Practice id={unit.id} />
+        {unit.level !== "Senior" && (
+          <>
+            <ModuleTopics unit={unit} track={track} />
+            <Practice id={unit.id} />
+          </>
+        )}
         {unit.activities.length ? (
           unit.activities.map((id) => (
             <ActivityRow key={id} id={id} reviews={reviews} passed={passed} />
@@ -160,7 +163,8 @@ function ModuleRow({
         ) : (
           <p className="sample">
             <BookOpen aria-hidden /> Graded labs are planned for this module.
-            You can practise now with the exercise and quick check above.
+            The activities above are for practice and leave your score
+            unchanged.
           </p>
         )}
         <Sources sources={unit.sources} />
@@ -252,6 +256,7 @@ export function Curriculum({
               {list.map((u) => (
                 <ModuleRow
                   key={u.id + ":" + searching}
+                  track={t.id}
                   unit={u}
                   n={t.modules.indexOf(u) + 1}
                   expanded={searching || u === (focus ?? track.modules[0])}

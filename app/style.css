@@ -1387,11 +1387,71 @@ nav small {
   gap: 6px;
   align-items: baseline;
 }
-.unit-topics li {
+.module-lessons {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.module-lessons svg {
+  margin-right: 4px;
+  color: var(--green);
+}
+.unit-topics button,
+.study-actions button,
+.study-actions a {
   background: var(--bg);
-  padding: 4px 9px;
-  border-radius: 6px;
-  font-size: 13px;
+  min-height: 38px;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.unit-topics button {
+  font-weight: 500;
+}
+.study-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.study-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--violet);
+}
+.study-actions button {
+  background: var(--panel);
+}
+.unit-topics button:is(:hover, [aria-expanded="true"]),
+.study-actions button:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--mint);
+}
+.model-result {
+  background: var(--panel);
+  border-left: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 12px;
+}
+.model-result p {
+  margin-bottom: 0;
+}
+.topic-lesson select {
+  max-width: 100%;
+}
+.unit-topics li,
+.topic-lesson,
+.study-actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.unit-topics button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .unit-requires {
   margin: 14px 0;

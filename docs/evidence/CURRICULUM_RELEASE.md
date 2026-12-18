@@ -24,3 +24,18 @@ The 48-link and 36-overlap figures describe `dfe0574`. At the clean starting poi
 ## Work remaining at 56de63b
 
 Expose the 268 questions, validate and register six batches of inline experiments and repairs, then rerun production and Pages checks. The managed network denied the Playwright browser CDN and the alternate official image pull. The request for two browser download hosts was pending. No updated Firefox or WebKit result, physical-device result, screen-reader speech test, independent educational sign-off or hosted verification can be inferred from the earlier release.
+
+## Practice model batch · aaa147b
+
+All 61 non-senior modules now have a pair of illustrative settings with an authored outcome for each and a separate repair decision. They refer to a named topic in the same module. The six batches cover web, Next.js, backend, design, algorithms and CS. The registry excludes senior interview modules and rejects foreign keys. The 112 graded IDs, stored settings and progress denominators stay unchanged.
+
+`node_modules/.bin/vitest run tests/topics.test.ts tests/cases.test.ts` passed 72 tests. They check all 268 topic records, all 61 case pairs, topic labels, source credits, choices, and selected calculations including sorting, pagination, capacity and latency. Focused ESLint, `tsc --noEmit`, formatting and `git diff --check` passed. Screen integration and full production verification follow.
+
+## Dashboard integration · 18 December
+
+The dashboard now leads to all [268 short lessons and their primary readings](TOPICS.md). In each of the 61 study modules, choose a topic, compare the experiment settings, diagnose a fault, try independent practice or open the senior briefs. The app loads the detailed study material when a learner opens a panel. The seven senior modules still offer standalone briefs without solutions. The dashboard and progress views count the 112 graded activities and 21 independent reviews separately.
+
+- `pnpm check` passed formatting, ESLint, TypeScript and 343 unit tests. After adding the reading inventory check, `vitest run tests/cases.test.ts` passed 64 tests, including every primary link and model label. The production build succeeded.
+- The dashboard tests in `tests/topics.spec.ts` visited all 268 lessons and all 61 models and repairs at alternating 360 and 1280 pixel widths. Six tracks passed on the first development run. Next.js reached the last module during a concurrent build and timed out at 90 seconds. The same test passed in 29.9 seconds in isolation. Both development hydration checks passed and AGENTS.md remained unchanged.
+- `pnpm build:pages` and `CHROMIUM=/usr/bin/chromium node scripts/check-pages.mjs` passed at the local repository prefix. The new checks used the Time complexity lesson, changed the courier count, checked the repair, searched for Top-K products and verified independent review progress at 390 and 1280 pixels.
+- Subsequent keyboard testing reproduced two open issues. Clearing the search sent focus to the body and following a prerequisite pointing to the current URL could leave the target filtered out. The full production browser suite and both keyboard fixes are pending.
