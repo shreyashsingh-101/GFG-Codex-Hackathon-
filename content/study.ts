@@ -11,8 +11,10 @@ export const interviewFor = (id?: string) =>
 export const trackProblems = (track: string) =>
   interviews.filter((problem) => problem.track === track);
 
+const owner = (unit: Unit) => tracks.find((t) => t.modules.includes(unit))!;
+
 export function unitLink(unit: Unit) {
-  const track = tracks.find((t) => t.modules.includes(unit))!;
+  const track = owner(unit);
   return "#Curriculum/" + track.id + "/" + unit.id;
 }
 
@@ -57,32 +59,47 @@ export function matches(query: string, ...fields: string[]) {
     .split(" ")
     .every((term) => value.includes(term));
 }
-export function matchesProblem(problem: Interview, query: string) {
-  return matches(
-    query,
+function problemFields(problem: Interview) {
+  return [
+    "interview",
     problem.title,
     problem.id,
     problem.format,
     problem.brief,
     ...problem.requirements,
+    ...problem.constraints,
     trackFor(problem.track)!.title,
-  );
+  ];
 }
+
+export function matchesProblem(problem: Interview, query: string) {
+  return matches(query, ...problemFields(problem));
+}
+
 export function matchesUnit(unit: Unit, query: string) {
-  return (
-    matches(query, unit.title, unit.level, ...unit.topics, unit.overview) ||
-    unit.activities.some((id) => {
-      const problem = interviewFor(id);
-      if (problem) return matchesProblem(problem, query);
-      const item = byId(id)!;
-      return matches(
-        query,
-        id,
-        item.title,
-        item.objective,
-        item.description,
-        labels[kindOf(item)],
-      );
-    })
-  );
+  const context = [
+    owner(unit).title,
+    unit.id,
+    unit.title,
+    unit.level,
+    ...unit.topics,
+    unit.overview,
+  ];
+  if (matches(query, ...context)) return true;
+  return unit.activities.some((id) => {
+    const problem = interviewFor(id);
+    if (problem) return matches(query, ...context, ...problemFields(problem));
+    const item = byId(id)!;
+    const kind = kindOf(item);
+    return matches(
+      query,
+      ...context,
+      id,
+      item.title,
+      item.objective,
+      item.description,
+      kind,
+      labels[kind],
+    );
+  });
 }

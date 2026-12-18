@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("prediction and persistence", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "JavaScript", exact: true }).click();
+  await page
+    .getByRole("link", { name: "JavaScript 0 / 3 lessons", exact: true })
+    .click();
   await page.getByText("Event loop →").click();
   await page.getByRole("combobox").selectOption("1");
   await page.getByPlaceholder("Your prediction").fill("bad");

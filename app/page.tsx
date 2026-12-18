@@ -24,7 +24,6 @@ import {
 import { open, load, loadLocal, save } from "../components/store";
 import { empty, record, skill, type Activity } from "../engines/progress";
 import { Lab } from "../components/Lab";
-import { categories } from "../content/challenges/case";
 import { byId, kindOf, libraryRoute, topicOf } from "../content/library";
 import { Dashboard, ProgressPage } from "../components/Dashboard";
 import { Library } from "../components/Library";
@@ -93,7 +92,7 @@ export default function Page() {
     ? kindOf(item)
     : page === "Curriculum" && track
       ? track.title
-      : (categories.find((c) => c === route) ?? page);
+      : page;
   const previous = useRef(route);
   const [menu, toggle] = useState(false),
     [p, set] = useState(empty),
@@ -130,10 +129,22 @@ export default function Page() {
       previous.current !== route &&
       !(map && previous.current.startsWith("Knowledge map"));
     previous.current = route;
-    if (!loaded || !changed) return;
+    if (!loaded) return;
+    // A prerequisite or a return from an interview should land on the
+    // expanded module, even when it is far below the track selector.
+    const target =
+      page === "Curriculum" && unit
+        ? document.getElementById("module-" + unit)
+        : null;
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+      if (changed) target.focus({ preventScroll: true });
+      return;
+    }
+    if (!changed) return;
     window.scrollTo(0, 0);
     document.querySelector("main")?.focus({ preventScroll: true });
-  }, [route, loaded, map]);
+  }, [route, loaded, map, page, unit]);
   function update(data: Activity) {
     set((p) => record(p, data));
     save(db, data, () => warn(true));

@@ -19,7 +19,6 @@ import { tracks, type Track, type Unit } from "../content/curriculum";
 import { byId, kindOf, labels } from "../content/library";
 import {
   interviewFor,
-  matches,
   matchesUnit,
   moduleProgress,
   reviewedCount,
@@ -104,7 +103,7 @@ function ModuleRow({
 }) {
   return (
     <details className={"syllabus-unit " + unit.level} open={expanded}>
-      <summary>
+      <summary id={"module-" + unit.id}>
         <span className="unit-number">{String(n).padStart(2, "0")}</span>
         <span className="unit-info">
           <span className="unit-meta">
@@ -184,9 +183,7 @@ export function Curriculum({
   const results = (searching ? tracks : [track])
     .map((t) => ({
       track: t,
-      list: t.modules.filter(
-        (u) => !searching || matches(query, t.title) || matchesUnit(u, query),
-      ),
+      list: t.modules.filter((u) => !searching || matchesUnit(u, query)),
     }))
     .filter((group) => group.list.length);
   const count = results.reduce((n, g) => n + g.list.length, 0);
