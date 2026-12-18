@@ -2,10 +2,20 @@ name: Verify
 on: [push, pull_request]
 permissions:
   contents: read
+
+# Serialise each branch so a slow run cannot publish over a newer release.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -19,19 +29,29 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm evidence --check
-      - run: pnpm audit --prod --audit-level high
+      - name: Check quality, evidence and dependencies
+        if: matrix.browser == 'chromium'
+        run: |
+          pnpm check
+          pnpm evidence --check
+          pnpm audit --prod --audit-level high
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec playwright test --reporter=github,list
-      - run: pnpm build:pages
-      - run: node scripts/check-pages.mjs
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm exec playwright test --browser=${{ matrix.browser }} --workers=2 --retries=1 --reporter=github,list
+      - name: Test the Pages export at the project path
+        if: matrix.browser == 'chromium'
+        run: |
+          pnpm build:pages
+          node scripts/check-pages.mjs
+          cd .next/pages-project/out
+          printf '%s %s\n' "$GITHUB_SHA" "$(sha256sum index.html | cut -d' ' -f1)" > revision.txt
       - uses: actions/upload-pages-artifact@v5.0.1
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: matrix.browser == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: .next/pages-project/out
+
   publish:
+    name: Deploy tested main to GitHub Pages
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -47,3 +67,21 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5.0.1
+      - name: Confirm the live dashboard matches the tested export
+        timeout-minutes: 4
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          root="${PAGES_URL%/}"
+          for attempt in {1..15}; do
+            query="?release=$GITHUB_SHA&attempt=$attempt"
+            if curl -fsSL --max-time 10 "$root/revision.txt$query" -o revision.txt &&
+               curl -fsSL --max-time 10 "$root/$query" -o index.html &&
+               [[ "$(cat revision.txt)" == "$GITHUB_SHA $(sha256sum index.html | cut -d' ' -f1)" ]]; then
+              echo "Verified $GITHUB_SHA at $root/"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::Pages did not serve the tested dashboard for $GITHUB_SHA"
+          exit 1
