@@ -1,5 +1,7 @@
 # Resume Engineering Playground
 
+**18 December 2026 · local interview curriculum.** Read the [current checkpoints, checks and open work](docs/evidence/CURRICULUM_RELEASE.md) first. Use the existing work checkout, preserve local changes and inspect `git log --oneline ccbc43b..HEAD`. The published edition and a new clone omit these local commits. The original instructions below describe the earlier release. Keep this expansion local until separately authorised.
+
 **Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The first verified challenge archive is `a935089`. The graded course and Pages support landed in `5d8f0bd`. Try the [tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial) or [browse all experiments](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Experiments).
 
 ## Get running

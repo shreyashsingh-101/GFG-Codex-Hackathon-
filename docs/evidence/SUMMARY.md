@@ -574,3 +574,15 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-17T12:27:05.809Z · Understand / P2 — Current experiments use a two-level heuristic and GitHub CI builds the dynamic app without publishing a site.
 
 - 2026-12-17T12:41:07.286Z · Test / P2 — Implemented 15 beginner, 21 intermediate and 14 advanced experiments with help for 114 controls. Fixed the sidebar accessibility issue. Both builds, 150 unit tests, 168 browser tests, hydration checks and a Pages smoke test passed. The participant authorised public visibility and Pages. GitHub confirmed settings.
+
+- 2026-12-17T17:48:00.411Z · start / I1 — Audited 112 activities and 48 URLs, reviewed research and confirmed scope
+
+- 2026-12-17T17:55:13.391Z · Review / I1 — 224 explicit reading assignments across 114 reachable articles. Source tests and catalogue regressions passed. Restarted the project dev server after a Turbopack manifest write error and verified both hydration cases.
+
+- 2026-12-17T17:55:13.433Z · Build / I2 — Authored and mapped content
+
+- 2026-12-17T22:44:17.839Z · start / I1 — Clean work branch at ccbc43b
+
+- 2026-12-18T03:48:23.480Z · Review / I3 — Recovered the clean checkpoint plus uncommitted work. The first local pass recorded 270 unit tests, 61 production Chromium tests, and a successful Pages smoke check.
+
+- 2026-12-18T08:51:09.595Z · Plan / I4 — Seven commits after ccbc43b. The repository contains 268 topic questions and 61 module tasks. Six additional scenario files await registration.
