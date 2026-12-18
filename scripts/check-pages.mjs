@@ -90,9 +90,43 @@ try {
   await expect(
     page.getByRole("heading", { name: "Rendering strategies" }),
   ).toBeVisible();
+  // Return through the exported root, then follow the same links as a learner.
+  await page.goto(url);
+  await page.getByRole("link", { name: /Explore the curriculum/ }).click();
+  const tracks = page.getByRole("group", { name: "Study tracks" });
+  await expect(tracks.getByRole("link")).toHaveCount(7);
+  await tracks.getByRole("link", { name: /Coding & DSA/ }).click();
+  await page.getByRole("link", { name: "Interview problems" }).click();
+  await expect(page.getByRole("status")).toContainText("3 problems");
+  await page
+    .getByRole("searchbox", { name: "Search interviews" })
+    .fill("Top-K");
+  await page.getByRole("link", { name: /Top-K products/ }).click();
+  await expect(page).toHaveURL(url + "#INT-017");
+  const checks = page
+    .getByRole("group", { name: "Review criteria" })
+    .getByRole("checkbox");
+  await checks.first().press("Space");
+  await page.getByLabel("Toggle theme").click();
+  await page.reload();
+  await expect(checks.first()).toBeChecked();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(
+    await page.locator("html").evaluate((el) => el.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const box of (await checks.all()).slice(1)) await box.check();
+  await expect(page.getByRole("status")).toContainText("Reviewed ·");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Progress" })
+    .click();
+  await expect(page).toHaveURL(url + "#Progress");
+  await expect(page.getByText("1 of 112", { exact: true })).toBeVisible();
+  await expect(page.getByText(/1 of 21 reviewed/)).toBeVisible();
   expect(errors).toEqual([]);
   console.log(
-    "Passed Pages navigation, 50 experiments, reload, worker, search and cart at " +
+    "Passed Pages navigation, 50 experiments, reload, worker, search, cart, curriculum and independent interview review on mobile and desktop at " +
       url,
   );
 } finally {
