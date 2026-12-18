@@ -31,6 +31,7 @@ import {
 } from "../content/study";
 import { typeIcons } from "./Library";
 import { Sources } from "./Sources";
+import { Practice } from "./Practice";
 
 export const trackIcons = [Braces, Atom, Boxes, Layers, Server, GitFork, Cpu];
 export function StudySearch({
@@ -151,14 +152,15 @@ function ModuleRow({
             "No prerequisites"
           )}
         </div>
+        <Practice id={unit.id} />
         {unit.activities.length ? (
           unit.activities.map((id) => (
             <ActivityRow key={id} id={id} reviews={reviews} passed={passed} />
           ))
         ) : (
           <p className="sample">
-            <BookOpen aria-hidden /> Explore the reading below. Practice for
-            this module is planned.
+            <BookOpen aria-hidden /> Graded labs are planned for this module.
+            You can practise now with the exercise and quick check above.
           </p>
         )}
         <Sources sources={unit.sources} />

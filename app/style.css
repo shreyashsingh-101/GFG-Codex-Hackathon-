@@ -1613,3 +1613,38 @@ nav small {
     padding: 3px 5px;
   }
 }
+
+.practice {
+  margin: 14px 0 18px;
+}
+.practice-toggle {
+  background: var(--mint);
+  color: var(--green);
+  border-color: transparent;
+}
+.practice-toggle:hover {
+  border-color: currentColor;
+}
+.practice > div,
+.topic-lesson {
+  background: var(--bg);
+  border-radius: 10px;
+  margin-top: 12px;
+  padding: 16px;
+  font-size: 15px;
+}
+.practice h3:first-child,
+.topic-lesson h3:first-child {
+  margin-top: 0;
+}
+.practice p,
+.topic-lesson p {
+  color: var(--text);
+  line-height: 1.6;
+}
+.practice .practice-feedback,
+.topic-lesson .practice-feedback {
+  border-left: 3px solid var(--green);
+  padding-left: 12px;
+  margin: 14px 0 0;
+}

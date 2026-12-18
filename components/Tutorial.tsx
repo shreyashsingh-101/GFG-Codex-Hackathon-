@@ -153,7 +153,9 @@ export function Tutorial() {
           </a>{" "}
           and choose one of seven tracks. Expand a module to see the topics,
           prerequisites, sources and available practice. Search across tracks by
-          skill or problem title.
+          skill or problem title. Open <strong>Try it yourself</strong> to work
+          through an example in your own editor, then test your reasoning with a
+          separate quick check. You can retry without changing your saved score.
         </p>
         <div className="grid gap-x-5 md:grid-cols-2">
           {kinds.map((kind) => {

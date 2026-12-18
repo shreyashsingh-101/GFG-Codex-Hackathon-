@@ -31,9 +31,9 @@ export const reviewedCount = (items: Interview[], reviews: Reviews) =>
   items.filter((problem) => reviewState(problem, reviews) === "Reviewed")
     .length;
 
-// A module can be useful reading even before it has assessed practice.
+// Only the catalogue and independent interview rubrics award durable progress.
 export function moduleProgress(unit: Unit, passed: string[], reviews: Reviews) {
-  if (!unit.activities.length) return "Practice planned";
+  if (!unit.activities.length) return "Graded labs planned";
   const count = unit.activities.filter((id) => {
     const problem = interviewFor(id);
     return problem
