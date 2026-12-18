@@ -1,5 +1,11 @@
 # Release backlog
 
+## Interview release
+
+The [release review](evidence/CURRICULUM_RELEASE.md) tracks the six phases, current tests and remaining verification. All 268 topic entries have short lessons with practice. The 28 modules without original catalogue activities still show graded labs as planned. Future graded additions should preserve existing identifiers and progress. Independent educational feedback, real-device and screen-reader walkthroughs remain open.
+
+## Previous releases
+
 See [verification](evidence/VERIFICATION.md) and [lifecycle](evidence/LIFECYCLE_MATRIX.md) for checkpoints.
 
 | ID  | Priority | Depends     | Acceptance                                                                                                | Status                                                                  |

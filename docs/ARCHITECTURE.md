@@ -1,5 +1,13 @@
 # Architecture at 0.2.0
 
+## Curriculum and practice
+
+The hash routes `#Curriculum/{track}/{module}` and `#Interviews/{track}` use the ordered syllabus in content/curriculum.ts. The senior rows lead to stable INT identifiers. The typed readings in content/sources.ts distinguish documentation, further reading and adapted material. components/Sources.tsx renders publisher labels and local icons.
+
+Opening a study panel loads content/topics and content/cases through a lazy import. The module ID and topic label jointly identify the explanation and its decision. Each comparison and repair points to a topic in that module. The controls choose between authored outcomes. Formative answers live in component state. Only the graded course writes activity progress. Interview reviews store selected rubric strings by problem ID, so changing a criterion requires a storage review.
+
+## Course workspace
+
 The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, five topic accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
 
 The dashboard, libraries and map group the same validated registry by activity kind and topic through content/library.ts. Topic bookmarks lead to lessons where available. Full-Stack opens its experiment list. The catalogue order used for recommendations stays independent of presentation. The search and difficulty controls survive a topic change within a library. Switching libraries clears those controls. Initial load leaves focus alone. Internal navigation focuses the named main landmark, with keyboard outlines on interactive controls.

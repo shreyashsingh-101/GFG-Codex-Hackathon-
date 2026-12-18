@@ -1,6 +1,8 @@
 # Resume Engineering Playground
 
-**18 December 2026 · local interview curriculum.** Read the [current checkpoints, checks and open work](docs/evidence/CURRICULUM_RELEASE.md) first. Use the existing work checkout, preserve local changes and inspect `git log --oneline ccbc43b..HEAD`. The published edition and a new clone omit these local commits. The original instructions below describe the earlier release. Keep this expansion local until separately authorised.
+**18 December 2026 · interview curriculum.** Read the [release review](docs/evidence/CURRICULUM_RELEASE.md) for local checkpoints, tests and open work. The participant authorised a tested push to main and GitHub Pages deployment. Check [Verify](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for the current result. Keep the hackathon submission separate.
+
+Run `pnpm dev`, open the [dashboard](http://localhost:3000/) and choose **Explore the curriculum**. Open **Coding & DSA**, choose **Time complexity**, change the courier count under **Experiment**, then try **Debugging**. Under **Senior briefs**, search for **Top-K products**. Tick a criterion, reload and check **Progress**. Reviews persist separately from graded passes. For all tracks see the [syllabus](docs/evidence/SYLLABUS.md), [topic reading list](docs/evidence/TOPICS.md) and [interview review](docs/evidence/INTERVIEWS.md).
 
 **Start here on a different computer.** The project runs without keys or a hosted database. The working release is 0.2.0. The first verified challenge archive is `a935089`. The graded course and Pages support landed in `5d8f0bd`. Try the [tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial) or [browse all experiments](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Experiments).
 

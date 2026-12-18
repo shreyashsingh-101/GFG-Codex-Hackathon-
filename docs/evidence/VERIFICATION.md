@@ -1,5 +1,9 @@
 # Verification record
 
+## Interview curriculum · 18 December 2026
+
+Use the [release review](CURRICULUM_RELEASE.md) for the new inventory, automated checks, desktop and phone coverage, publication path and outstanding checks. Browser results below refer to earlier releases.
+
 ## Graded course and tutorial • 17 December 2026
 
 Local app revision `5d8f0bd` has 15 Beginner, 21 Intermediate and 14 Advanced experiments. The full course and five topic paths retain the same activity IDs. All 114 controls have explanatory text associated with their accessible names. The checks ensure a contiguous 1–10 order within each topic, verify the full course progresses by difficulty, and check earlier prerequisites, guide keys and distinct objectives. Full-Stack steps 1–7 now point to foundational material. The tutorial uses the real first adapter without saving an attempt.

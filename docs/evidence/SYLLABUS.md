@@ -1,5 +1,11 @@
 # Seven-track syllabus and coverage audit
 
+## Current study coverage
+
+All 61 study modules now have short lessons, a practice assignment, a comparison, a fault to diagnose and an assessment. The [topic inventory](TOPICS.md) lists each lesson and its primary reading. The 28 rows without graded catalogue work retain their planned label. See the [release review](CURRICULUM_RELEASE.md) for evidence and limitations.
+
+## Original inventory
+
 Reviewed 17 December 2026 UTC against the clean checkpoint `ccbc43b`. This inventory follows the [curriculum definitions](../../content/curriculum.ts). See the [research comparison](INTERVIEW_RESEARCH.md), [catalogue](CATALOGUE.md), [legacy source audit](SOURCES.md) and [interview review](INTERVIEWS.md). Open a module locally with `/#Curriculum/{track}/{module}`, for example `/#Curriculum/nextjs/next-cache`.
 
 ## What the counts mean

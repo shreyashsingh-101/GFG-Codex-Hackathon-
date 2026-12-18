@@ -1,5 +1,11 @@
 # 0.2.0 • runnable source release
 
+## Interview release
+
+Follow the [current checks and phase review](evidence/CURRICULUM_RELEASE.md). Verify runs for pushes and pull requests. Only a push to main can deploy the tested Pages export. The production suite runs in Chromium, Firefox and WebKit on separate runners. The Chromium job also verifies unit tests, dependencies, evidence and the local static build. All three jobs must succeed before deployment. The publish job compares the served revision and the SHA-256 of the live dashboard with the tested artifact. Check [Actions](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for release status.
+
+## Earlier releases
+
 **Local correction after 9edb3ac.** The dashboard now opens ten experiments per category. The three original Full-Stack experiments and 47 new exercises bring the total to 112 activities including 12 lessons and 50 repairs. Prior progress remains keyed by ID, so the percentage can fall. The previously pushed release and older ZIP files do not include this correction.
 
 The local catalogue pass separates predictions, design experiments and repair cases. All 50 experiments include a concept explanation and a practical comparison. NEXT-003 now checks product visibility timing. Earlier passes carry forward. Check the theme and a completed activity after a reload on the same origin. See [verification](evidence/VERIFICATION.md).

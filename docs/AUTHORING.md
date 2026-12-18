@@ -1,5 +1,13 @@
 # Register an activity
 
+## Add curriculum material
+
+Keep the [syllabus](evidence/SYLLABUS.md) and [topic inventory](evidence/TOPICS.md) aligned with content/curriculum.ts. Check one progression per track and require earlier modules only. Give every study topic a short mechanism, an original Orbit decision, two plausible choices, feedback and a reviewed primary article. The topic helper accepts additional related readings. Each study module needs an independent exercise and check in content/checks plus a comparison and repair in content/cases. Use JavaScript for algorithm work and synthetic data throughout.
+
+Keep senior briefs separate. Supply the task, constraints, unambiguous example, expected behaviour, review criteria and readings. Leave out scaffolding, hints and solutions. Preserve existing IDs, settings and stored rubric labels. Check keyboard and small-screen behaviour through the dashboard and the local Pages export. The instructions below refer to the graded catalogue.
+
+## Graded activities
+
 See JS-001 in content/index.ts and its matching tests/core.test.ts. Use define with the next stable ID, a title, registered adapter key, prerequisite IDs, concept explanation, ordered controls (range or choice), measurable objective, escalating hints and explanation. Never reuse an ID or change control order without migrating stored values. Reuse an adapter with the same inputs and objective. For new behaviour, supply a pure Adapter in engines that returns bounded ordered trace rows, final metrics and an expected prediction or behavioural pass flag. Register it beside loop. Test defaults, limits and an alternate outcome. Check keyboard access, replay and reset before shipping.
 
 For each Orbit activity, add its ID to the readings in [sources.ts](../content/sources.ts). Choose a primary reference for the mechanism and a distinct article for further reading. Verify each article title, publisher and direct HTTPS link. Record the review in [SOURCES.md](evidence/SOURCES.md). Mark any separately adapted material with the adapted role and identify its actual source.

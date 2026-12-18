@@ -1,4 +1,10 @@
-# Handover • 2026-12-17 UTC
+# Project handover
+
+## 18 December 2026 · interview curriculum
+
+See the [handoff](../HANDOFF.md) and [phase review](evidence/CURRICULUM_RELEASE.md) for changes after ccbc43b. All seven tracks progress through the 61 study modules and seven senior sections. The 112 graded activities keep their identifiers and settings. The 21 rubric reviews use separate local storage. Use [Verify](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for the latest publication result.
+
+## Earlier course checkpoints
 
 **Graded course and GitHub Pages support at 5d8f0bd.** Start with [HANDOFF.md](../HANDOFF.md). Open [Experiments](http://localhost:3000/#Experiments) to see 50 activities in five labs. The earlier archive checkpoint a935089 and the [verified remote commit 9edb3ac](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50010615940) predate this change. Inspect Git status before editing.
 

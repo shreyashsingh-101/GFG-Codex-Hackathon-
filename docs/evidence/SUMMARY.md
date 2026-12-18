@@ -31,6 +31,14 @@ Start at JS-001 and compare a prediction with browser callbacks. Correct an out-
 
 # Architecture at 0.2.0
 
+## Curriculum and practice
+
+The hash routes `#Curriculum/{track}/{module}` and `#Interviews/{track}` use the ordered syllabus in content/curriculum.ts. The senior rows lead to stable INT identifiers. The typed readings in content/sources.ts distinguish documentation, further reading and adapted material. components/Sources.tsx renders publisher labels and local icons.
+
+Opening a study panel loads content/topics and content/cases through a lazy import. The module ID and topic label jointly identify the explanation and its decision. Each comparison and repair points to a topic in that module. The controls choose between authored outcomes. Formative answers live in component state. Only the graded course writes activity progress. Interview reviews store selected rubric strings by problem ID, so changing a criterion requires a storage review.
+
+## Course workspace
+
 The Next App Router serves a statically prepared shell with one interactive workspace at /. Hash links preserve browser history without server requests. app/page.tsx composes the filtered catalogue, focused prerequisite graph, recommendations and progress views. The dashboard uses a neutral high-contrast shell, green actions, five topic accents and a single illustration. CSS collapses columns on narrow screens. Playback changes records on demand without motion effects.
 
 The dashboard, libraries and map group the same validated registry by activity kind and topic through content/library.ts. Topic bookmarks lead to lessons where available. Full-Stack opens its experiment list. The catalogue order used for recommendations stays independent of presentation. The search and difficulty controls survive a topic change within a library. Switching libraries clears those controls. Initial load leaves focus alone. Internal navigation focuses the named main landmark, with keyboard outlines on interactive controls.
@@ -167,6 +175,10 @@ Windows P1 used the disclosed GPT-6 family with effort unavailable. Parallel Cod
 Windows P2 used GPT-6 with effort unavailable. Parallel Codex agents reviewed the five topic tracks, wrote descriptions for the controls and helped build the interactive tutorial. The main session assembled the ordered course, reviewed the static export documentation, tested the production and Pages builds and used Git and GitHub to prepare publication.
 
 # Verification record
+
+## Interview curriculum · 18 December 2026
+
+Use the [release review](CURRICULUM_RELEASE.md) for the new inventory, automated checks, desktop and phone coverage, publication path and outstanding checks. Browser results below refer to earlier releases.
 
 ## Graded course and tutorial • 17 December 2026
 
@@ -395,6 +407,12 @@ See [selected runner output](artifacts/a935089.txt), [logic checks](../../tests/
 
 # 0.2.0 • runnable source release
 
+## Interview release
+
+Follow the [current checks and phase review](evidence/CURRICULUM_RELEASE.md). Verify runs for pushes and pull requests. Only a push to main can deploy the tested Pages export. The production suite runs in Chromium, Firefox and WebKit on separate runners. The Chromium job also verifies unit tests, dependencies, evidence and the local static build. All three jobs must succeed before deployment. The publish job compares the served revision and the SHA-256 of the live dashboard with the tested artifact. Check [Actions](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for release status.
+
+## Earlier releases
+
 **Local correction after 9edb3ac.** The dashboard now opens ten experiments per category. The three original Full-Stack experiments and 47 new exercises bring the total to 112 activities including 12 lessons and 50 repairs. Prior progress remains keyed by ID, so the percentage can fall. The previously pushed release and older ZIP files do not include this correction.
 
 The local catalogue pass separates predictions, design experiments and repair cases. All 50 experiments include a concept explanation and a practical comparison. NEXT-003 now checks product visibility timing. Earlier passes carry forward. Check the theme and a completed activity after a reload on the same origin. See [verification](evidence/VERIFICATION.md).
@@ -592,3 +610,9 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-18T09:03:50.685Z · Test / I6 — All seven development track paths passed including an isolated Next.js rerun. Both builds and the Pages smoke passed. Reproduced and repaired lost search focus and hidden same-URL prerequisites at 375 pixels.
 
 - 2026-12-18T09:08:26.762Z · Review / I7 — 344 Vitest checks passed and the original GitHub formatting failure is resolved. Release requested after local testing.
+
+- 2026-12-18T09:13:44.453Z · Test / I8 — Production and Pages builds passed. Pages smoke passed on an unchanged rerun. Tested the workflow checks against matching and mismatched revisions and content.
+
+- 2026-12-18T09:33:00.598Z · Test / I9 — All 74 unique Chromium test titles passed across two runs, including every mobile replay. No missing titles. The 50-test serial run took 11.3 minutes. Peer checks and both high-severity audits passed.
+
+- 2026-12-18T09:33:59.389Z · Document / I10 — Seven widths passed for lesson, experiment, debugging and interview. No reported axe violations on the sampled panels. The local release review includes the 74 test outcomes.

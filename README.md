@@ -6,7 +6,13 @@ Why would changing a React handler reduce database load? Follow a search in a sy
 
 [Open Engineering Playground](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/) · [Try the tutorial](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Tutorial) · [Start the course](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Course/EXP-004)
 
-![Orbit Shop course dashboard](docs/evidence/course-home.png)
+![Orbit Shop course dashboard](docs/evidence/curriculum-home.png)
+
+## Interview curriculum
+
+Choose [Curriculum](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Curriculum) for a path from fundamentals to senior practice in JavaScript, React, Next.js, Full-Stack, System Design, Coding & DSA or CS Foundations. Each of the 61 study modules has topic lessons, a comparison, a debugging decision and an independent exercise. These checks provide feedback without changing your score. The [syllabus](docs/evidence/SYLLABUS.md) maps 268 topic entries to their modules.
+
+The [21 senior briefs](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/#Interviews) are original Orbit Shop problems. Work independently in your own editor and use the rubric to review your work. The browser saves reviews separately from the 112 graded activities. See the [release review](docs/evidence/CURRICULUM_RELEASE.md) for checks and limitations.
 
 ## How to learn
 
