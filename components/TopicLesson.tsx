@@ -66,7 +66,7 @@ export default function TopicLesson({
           )}
         </>
       )}
-      <Sources sources={[note.source]} original />
+      <Sources sources={note.sources} original />
     </div>
   );
 }

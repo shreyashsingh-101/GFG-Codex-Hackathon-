@@ -56,10 +56,11 @@ for (const [index, track] of tracks.entries()) {
             await open(label);
             await expect(panel).toContainText(note.concept);
             await expect(panel).toContainText(note.prompt);
-            await expect(panel.getByRole("link").first()).toHaveAttribute(
-              "href",
-              note.source.url,
-            );
+            const readings = panel.getByRole("link");
+            await expect(readings).toHaveCount(note.sources.length);
+            for (const [i, source] of note.sources.entries()) {
+              await expect(readings.nth(i)).toHaveAttribute("href", source.url);
+            }
             if (n === 0 && label === unit.topics[0]) {
               await retryWithKeyboard(panel, note);
             } else {

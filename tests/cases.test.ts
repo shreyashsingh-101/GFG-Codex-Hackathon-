@@ -22,7 +22,7 @@ for (const unit of units.filter((unit) => unit.level !== "Senior")) {
     () => {
       const lab = labFor(unit.id)!;
       const note = noteFor(unit, lab.topic)!;
-      expect(note.source.url).toMatch(/^https:\/\//);
+      expect(note.sources[0].url).toMatch(/^https:\/\//);
       expect(lab.control.trim()).toBeTruthy();
       expect(lab.setup.trim().length).toBeGreaterThan(30);
       expect(lab.settings).toHaveLength(2);
@@ -90,7 +90,7 @@ it("keeps all topic links and experiment labels in the review inventory in sync"
       unit.topics
         .map(
           (label) =>
-            "[" + label + "](" + noteFor(unit, label)!.source.url + ")",
+            "[" + label + "](" + noteFor(unit, label)!.sources[0].url + ")",
         )
         .join(" · "),
     ]);

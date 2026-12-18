@@ -1,6 +1,6 @@
-# Interview curriculum · local review
+# Interview curriculum · release review
 
-The submission target is 21 December 2026 IST. This work stays on the local work branch. No push, publication, deployment or submission is part of this review. The published course can differ.
+The submission target is 21 December 2026 IST. The initial review stayed local. The participant subsequently requested a tested release to GitHub Pages. Check the [Verify runs](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for the published revision.
 
 ## Starting point and local checkpoints
 
@@ -43,3 +43,9 @@ The dashboard now leads to all [268 short lessons and their primary readings](TO
 ## Keyboard follow-up to eebc014
 
 The two issues above were reproduced through the development app and fixed. At 375 pixels the new test in `tests/interviews.spec.ts` confirms that following Web fundamentals from a filtered list restores the destination and keyboard focus even on the same URL. It also covers a manually collapsed row and both Clear buttons. The isolated Chromium test, focused ESLint, Prettier and strict TypeScript passed. The first production browser run was interrupted after five passes to rebuild with the fixes. It provides no full-suite result.
+
+## Reading and interface checks after 5a62374
+
+Topic cards can credit more than one article. Seven decisions add a second reading on combined promises, React state snapshots, Next.js revalidation, failed HTTP preconditions, retries, prefix sums or transaction isolation. These pairings use existing reviewed references. The [topic inventory](TOPICS.md) lists the primary reading on each card. Tests check every link, role and publication credit. The app has 235 distinct primary topic readings and 347 distinct destinations across the registry, modules, interviews and lessons.
+
+`pnpm format` and `pnpm check` passed with 344 tests across 16 files, including the reading inventory. GitHub's previous [Verify run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50120454719) stopped on formatting in `content/checks/systems.ts` at ccbc43b. That file now passes formatting. The participant authorised a tested push and Pages deployment on 18 December. Hackathon submission remains separate.

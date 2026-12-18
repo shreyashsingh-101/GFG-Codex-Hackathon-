@@ -9,7 +9,7 @@ export type TopicNote = {
   options: [string, string];
   correct: 0 | 1;
   explanation: string;
-  source: Source;
+  sources: [Source, ...Source[]];
 };
 export type TopicNotes = Record<string, Record<string, TopicNote>>;
 
@@ -20,10 +20,14 @@ export function topic(
   alternative: string,
   explanation: string,
   article: Article,
+  ...further: Article[]
 ): TopicNote {
   return {
     concept,
     ...choice(prompt, answer, alternative, explanation),
-    source: { ...article, role: "reference" },
+    sources: [
+      { ...article, role: "reference" },
+      ...further.map((reading): Source => ({ ...reading, role: "further" })),
+    ],
   };
 }

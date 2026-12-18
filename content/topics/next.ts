@@ -258,6 +258,7 @@ export const next: TopicNotes = {
       "It serves the stale entry while refreshing it",
       "Immediate expiry prevents that stale response. In a Route Handler, updateTag is unavailable and the server must use a supported revalidation API.",
       refs.update,
+      refs.revalidate,
     ),
   },
   "next-access": {

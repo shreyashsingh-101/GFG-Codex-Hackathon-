@@ -118,6 +118,7 @@ export const react: TopicNotes = {
       "6 items",
       "Both calls calculate five from the same snapshot. The second replacement writes five again instead of incrementing the pending value.",
       articles.queue,
+      articles.snapshot,
     ),
     Reconciliation: topic(
       "React matches component types at positions in a tree. Replacing an ancestor with a different element type recreates the subtree beneath it.",

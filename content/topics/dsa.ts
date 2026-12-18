@@ -179,6 +179,7 @@ export const dsa: TopicNotes = {
       "0",
       "Monday and Tuesday raise the running total to five. Wednesday removes three, so the second group remains until Thursday.",
       guide("More on Prefix Sums", "silver/more-prefix-sums"),
+      prefixes,
     ),
   },
   "dsa-linear": {

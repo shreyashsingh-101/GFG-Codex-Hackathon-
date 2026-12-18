@@ -400,6 +400,7 @@ export const cs: TopicNotes = {
       "A plain SELECT of product A",
       "The competing update needs a conflicting row lock. The plain read can use the visible version without acquiring that lock.",
       refs.locks,
+      articles.isolation,
     ),
     "Query optimisation": topic(
       "The query planner estimates costs and row counts before execution. PostgreSQL EXPLAIN ANALYZE runs the query and adds observed counts and timings to the plan.",

@@ -35,16 +35,26 @@ for (const [index, track] of tracks.entries()) {
             key,
           ).toBe(true);
           expect([0, 1], key).toContain(note.correct);
-          expect(note.source.role, key).toBe("reference");
-          const url = new URL(note.source.url);
-          expect(url.protocol, key).toBe("https:");
-          expect(url.hostname, key).toContain(".");
-          expect(url.username + url.password, key).toBe("");
-          expect(url.pathname, key).not.toBe("/");
-          expect(note.source.publisher.trim(), key).toBeTruthy();
-          expect(note.source.title.trim(), key).toBeTruthy();
+          expect(new Set(note.sources.map((s) => s.url)).size, key).toBe(
+            note.sources.length,
+          );
+          for (const [i, source] of note.sources.entries()) {
+            expect(source.role, key).toBe(i === 0 ? "reference" : "further");
+            const url = new URL(source.url);
+            expect(url.protocol, key).toBe("https:");
+            expect(url.hostname, key).toContain(".");
+            expect(url.username + url.password, key).toBe("");
+            expect(url.pathname, key).not.toBe("/");
+            expect(source.publisher.trim(), key).toBeTruthy();
+            expect(source.title.trim(), key).toBeTruthy();
+          }
         }
       }
+      expect(
+        Object.values(batch).some((group) =>
+          Object.values(group).some((note) => note.sources.length > 1),
+        ),
+      ).toBe(true);
       const senior = track.modules.at(-1)!;
       expect(noteFor(senior, senior.topics[0])).toBeUndefined();
     },
@@ -61,7 +71,7 @@ it("uses unique questions and consistent publications across every format", () =
     ...Object.values(articles),
     ...interviews.flatMap((problem) => problem.sources),
     ...units.flatMap((unit) => unit.sources),
-    ...all.map((note) => note.source),
+    ...all.flatMap((note) => note.sources),
   ]) {
     const credit = publisher + " · " + title;
     expect.soft(credits.get(url) ?? credit, url).toBe(credit);

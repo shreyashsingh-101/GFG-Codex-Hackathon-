@@ -287,6 +287,7 @@ export const systems: TopicNotes = {
       "Send the identical request with a fresh key",
       "The original key links the repeated request to its stored purchase. A fresh key can represent another purchase of the same amount.",
       articles.idempotency,
+      articles.backoff,
     ),
     "Delivery guarantees": topic(
       "At-least-once delivery allows a message to arrive more than once. A consumer can finish its side effect before a broker records the acknowledgement.",

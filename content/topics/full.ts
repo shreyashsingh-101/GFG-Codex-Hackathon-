@@ -224,6 +224,7 @@ export const full: TopicNotes = {
       "Accept the edit because the address still exists",
       "Existence alone cannot satisfy a specific tag. Rejecting the stale edit lets the client retrieve the current address and decide what to change.",
       articles.ifMatch,
+      articles.failedPrecondition,
     ),
     Validation: topic(
       "A syntactically valid value can violate a business constraint. The server must check both the data type and the permitted range.",

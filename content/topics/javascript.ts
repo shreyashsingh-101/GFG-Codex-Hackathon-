@@ -251,6 +251,7 @@ export const javascript: TopicNotes = {
       "It stops at 30 ms with the combined promise",
       "The combined result fails early. A separate observer can still receive the reviews because the read itself keeps running.",
       articles.all,
+      articles.allSettled,
     ),
   },
   "js-browser": {
