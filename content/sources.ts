@@ -1,12 +1,22 @@
-export type Source = {
+export type Article = {
   title: string;
   publisher: string;
   url: string;
-  role?: "reference" | "further" | "adapted";
 };
 
+export type Source = Article & {
+  role: "reference" | "further" | "adapted";
+};
+
+export function readings(reference: Article, further: Article): Source[] {
+  return [
+    { ...reference, role: "reference" },
+    { ...further, role: "further" },
+  ];
+}
+
 // Share publication metadata without inheriting a prerequisite's reading list.
-const articles = {
+export const articles = {
   microtasks: {
     title: "Using microtasks in JavaScript with queueMicrotask()",
     publisher: "MDN Web Docs",
@@ -578,10 +588,10 @@ const articles = {
     publisher: "Vercel",
     url: "https://vercel.com/docs/regions",
   },
-} satisfies Record<string, Source>;
+} as const satisfies Record<string, Article>;
 
-type Article = keyof typeof articles;
-const readings = {
+type ArticleKey = keyof typeof articles;
+export const activityReadings = {
   "JS-001": ["microtasks", "eventLoop"],
   "JS-002": ["closures", "declaring"],
   "JS-003": ["promises", "all"],
@@ -694,15 +704,12 @@ const readings = {
   "DEBUG-048": ["ifMatch", "failedPrecondition"],
   "DEBUG-049": ["mergePatch", "jsonPatch"],
   "DEBUG-050": ["idempotent", "redelivery"],
-} as const satisfies Record<string, readonly [Article, Article]>;
+} as const satisfies Record<string, readonly [ArticleKey, ArticleKey]>;
 
 const sources = new Map<string, readonly Source[]>(
-  Object.entries(readings).map(([id, [primary, further]]) => [
+  Object.entries(activityReadings).map(([id, [primary, further]]) => [
     id,
-    [
-      { ...articles[primary], role: "reference" },
-      { ...articles[further], role: "further" },
-    ],
+    readings(articles[primary], articles[further]),
   ]),
 );
 

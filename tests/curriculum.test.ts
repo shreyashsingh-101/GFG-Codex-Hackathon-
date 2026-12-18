@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { catalogue } from "../content";
 import { tracks } from "../content/curriculum";
 import { interviews } from "../content/interviews";
+import { articles } from "../content/sources";
 import { topicOf } from "../content/library";
 
 const outline = [
@@ -42,6 +44,18 @@ it("preserves all seven paths and progresses from beginner through one senior mo
         ).toBe(true);
       prior.add(unit.id);
     }
+  }
+});
+
+it("connects every earlier module to senior practice", () => {
+  for (const track of tracks) {
+    const required = new Set(track.modules.flatMap((unit) => unit.requires));
+    expect(
+      track.modules
+        .filter((unit) => !required.has(unit.id))
+        .map((unit) => unit.id),
+      track.title,
+    ).toEqual([track.modules.at(-1)!.id]);
   }
 });
 
@@ -91,7 +105,7 @@ it("gives every module teaching material and direct HTTPS readings, including mo
     expect(unit.topics.length).toBeGreaterThan(0);
     expect(unit.topics.every((topic) => topic.trim().length > 0)).toBe(true);
     expect(new Set(unit.topics).size).toBe(unit.topics.length);
-    expect(unit.sources.length, unit.id).toBeGreaterThan(0);
+    expect(unit.sources.length, unit.id).toBeGreaterThanOrEqual(2);
     expect(new Set(unit.sources.map((s) => s.url)).size).toBe(
       unit.sources.length,
     );
@@ -108,5 +122,54 @@ it("gives every module teaching material and direct HTTPS readings, including mo
         /(^|\.)(example\.(com|net|org)|localhost)$/,
       );
     }
+  }
+});
+
+it("credits the same article consistently across all learning formats", () => {
+  const credits = new Map<string, string>();
+  for (const { url, publisher, title } of [
+    ...Object.values(articles),
+    ...interviews.flatMap((problem) => problem.sources),
+    ...units.flatMap((unit) => unit.sources),
+  ]) {
+    const credit = publisher + " · " + title;
+    expect(credits.get(url) ?? credit, url).toBe(credit);
+    credits.set(url, credit);
+  }
+});
+
+it("matches the reviewed topic, prerequisite, activity and reading inventory", () => {
+  const audit = readFileSync("docs/evidence/SYLLABUS.md", "utf8");
+  const links = new Map(
+    Array.from(
+      audit.matchAll(/^\[(r\d+)\]: (https:\/\/\S+)/gm),
+      ([, key, url]) => [key, url] as const,
+    ),
+  );
+  const rows = audit.split(/\r?\n/).filter((line) => line.startsWith("| `"));
+  expect(rows).toHaveLength(units.length);
+  for (const [i, unit] of units.entries()) {
+    const cells = rows[i]
+      .split("|")
+      .slice(1, -1)
+      .map((s) => s.trim());
+    expect(cells.slice(0, 6), unit.id).toEqual([
+      "`" + unit.id + "`",
+      unit.level,
+      String(unit.minutes),
+      unit.topics.join(", "),
+      unit.requires.join(", ") || "—",
+      unit.activities.join(", ") || "—",
+    ]);
+    const readings = Array.from(
+      cells[6].matchAll(/\[([^\]]+)\]\[(r\d+)\]/g),
+      ([, label, key]) => [
+        label.replaceAll("&lt;", "<").replaceAll("&gt;", ">"),
+        links.get(key),
+      ],
+    );
+    expect(readings, unit.id).toEqual(
+      unit.sources.map((s) => [s.title, s.url]),
+    );
   }
 });
