@@ -81,3 +81,9 @@ Local development hydration passed on both a clean page and a page with an extra
 [Dashboard](curriculum-home.png) · [Time complexity lesson](curriculum-lesson.png) · [Mobile experiment](curriculum-phone.png) · [SQL interview review after reload](curriculum-review.png)
 
 On the local static export, a second pass through the dashboard exercised the lesson, experiment, repair and SQL review at 320, 360, 390, 768, 1024, 1280 and 1440 CSS pixels. Each page fit its viewport without horizontal page scrolling. Axe reported no violations in the selected lesson, comparison or repair states. The first SQL criterion remained checked after reload. This run produced no page errors or HTTP error responses. These are Chromium viewport checks using synthetic data.
+
+## GitHub verification of 62beec5
+
+The [first expanded release run](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50267680671) succeeded on 18 December 2026 UTC. The Firefox and WebKit jobs each passed all 74 tests on the first attempt. Chromium passed 73 on the first attempt and the 61-module practice check on retry. The Chromium runner also passed the local Pages smoke test. At 09:39:46 UTC the [publish job](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50267680671/job/155043808415) confirmed the served revision and compared the live HTML checksum with the export at the [project root](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/).
+
+The retry occurred on the first JavaScript practice panel. The default curriculum and the explicit JavaScript URL display identical topic buttons, and the route change remounts the list. The follow-up browser tests wait for the app to focus the main landmark after navigation before interacting with a module. Product code and course data are unchanged. Check [Verify](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for subsequent releases.

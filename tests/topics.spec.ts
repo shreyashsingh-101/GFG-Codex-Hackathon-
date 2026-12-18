@@ -37,11 +37,15 @@ for (const [index, track] of tracks.entries()) {
       await page
         .getByRole("link", { name: /Explore the curriculum/ })
         .press("Enter");
+      const main = page.getByRole("main");
+      await expect(main).toBeFocused();
       await page
         .getByRole("group", { name: "Study tracks" })
         .getByRole("link", { name: track.title })
         .press("Enter");
 
+      // The default list and the JavaScript track have identical topic buttons.
+      await expect(main).toBeFocused();
       for (const [n, unit] of track.modules.entries()) {
         if (unit.level === "Senior") continue;
         await test.step(unit.id, async () => {

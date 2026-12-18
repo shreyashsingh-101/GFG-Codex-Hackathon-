@@ -10,11 +10,16 @@ test("exercise, retry and reset are isolated in all 61 non-senior modules", asyn
   await page.setViewportSize({ width: 360, height: 810 });
   await page.goto("/");
   await page.getByRole("link", { name: /Explore the curriculum/ }).click();
+  const main = page.getByRole("main");
+  await expect(main).toBeFocused();
   for (const track of tracks) {
     await page
       .getByRole("group", { name: "Study tracks" })
       .getByRole("link", { name: track.title })
-      .click();
+      .press("Enter");
+    // JavaScript is already visible before the explicit track route mounts.
+    // Wait for the navigation focus handoff before opening its first panel.
+    await expect(main).toBeFocused();
     for (const [n, unit] of track.modules.entries()) {
       const summary = page.locator("#module-" + unit.id);
       const panel = summary.locator("..");

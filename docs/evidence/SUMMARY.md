@@ -616,3 +616,7 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-18T09:33:00.598Z · Test / I9 — All 74 unique Chromium test titles passed across two runs, including every mobile replay. No missing titles. The 50-test serial run took 11.3 minutes. Peer checks and both high-severity audits passed.
 
 - 2026-12-18T09:33:59.389Z · Document / I10 — Seven widths passed for lesson, experiment, debugging and interview. No reported axe violations on the sampled panels. The local release review includes the 74 test outcomes.
+
+- 2026-12-18T09:40:50.916Z · Ship / I11 — Verify run 50267680671 passed on all three engines, including one Chromium retry. GitHub Pages returned the expected revision and dashboard checksum at 09:39:46 UTC.
+
+- 2026-12-18T09:45:46.545Z · Test / I12 — The revised practice and topic tests passed first try across all seven tracks in 3.2 minutes. All 344 unit tests, types, formatting and lint passed again. No application code changed after the three-engine run.
