@@ -25,14 +25,14 @@ export function Sources({
         <BookOpen aria-hidden />
         Sources
       </h3>
-      {original && (
+      {original && !sources.some((s) => s.role === "adapted") && (
         <p>
           Original Orbit Shop activity. These readings explain the concepts
           behind the scenario.
         </p>
       )}
       <ul className="grid grid-cols-1 gap-3">
-        {sources.map(({ title, publisher, url, role = "reference" }) => (
+        {sources.map(({ title, publisher, url, role }) => (
           <li key={url} className="min-w-0">
             <small>
               {roles[role]} · {publisher}

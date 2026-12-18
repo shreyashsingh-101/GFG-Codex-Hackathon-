@@ -2,11 +2,23 @@
 
 Reviewed 17 December 2026. This covers 12 prediction lessons, 50 experiments and 50 debugging challenges. The 112 original Orbit activities have 224 reading assignments across 114 distinct articles. Curriculum modules and interview briefs maintain their own attributions.
 
+## Checkpoint review at `ccbc43b`
+
+Loaded the historical catalogue at `dfe0574` from Git with Node 24.22.3. Its 112 activities pointed to 48 distinct URLs. Of 50 experiments, 36 shared a URL with a direct prerequisite, including EXP-045 pointing to Closures. Explicit reading pairs arrived in `a9b55cc`.
+
+Compared each question, expected result and mechanism at `ccbc43b` with the ordered readings below. The audit found no unrelated inherited readings. Among 50 experiments, 27 share at least one URL with a direct prerequisite, 18 share the same primary reference, nine share both URLs and six share the same ordered pair. Counts overlap.
+
+The repeated pairs teach the same mechanism in different settings. EXP-002 and EXP-026 cover progressive server reads, EXP-004 covers captured bindings, EXP-005 covers concurrent promises, EXP-014 covers queued updates, EXP-016 covers memoised props, EXP-034 and EXP-036 cover expiry, and EXP-040 compares rate limits. EXP-045 lists JS-002 as a prerequisite. Its [debounce][debounce] and [queue management][queueLoad] readings explain the input and service controls.
+
+Opened all 114 distinct destinations directly through the web reader in batches of six. Each produced a matching title or article heading and page content, including both Stripe Markdown pages and the RFC text. Confirmed the [Redis article][token] includes the sliding window log. This reader can serve indexed copies. The fresh check does not measure live HTTP status, regional availability, assistive technology support or uptime. The earlier HTTP check is recorded separately below.
+
+Orbit links to these publications by publisher and title. The exercises use original synthetic scenarios, examples and tests. The review found no external problem statements, solutions, diagrams or publisher icons reproduced in the activities. The interface renders its link icons locally from Lucide. No publisher licence is assumed for republishing an article or adapting a question. Check the terms for any future reuse and credit the original under **Adapted from**.
+
 ## Scope and checks
 
 - Reviewed each activity's question, solution and teaching mechanism against its reading pair in [the registry](../../content/sources.ts). The first link covers the central concept. Further reading provides a complementary technique, API or implementation example. None of these 112 activities is labeled as an adaptation.
-- A local Node 24.14.1 check fetched each distinct HTTPS destination with GET and inspected its final URL, status and document heading or title. All 114 selected destinations returned HTTP 200 without a redirect at the time of the check. This is point-in-time reachability evidence. External sites can change.
-- [Registry tests](../../tests/sources.test.ts) check coverage, credit consistency, distinct HTTPS URLs, selected topic matches and the source labels. [Repair browser tests](../../tests/challenge-matrix.spec.ts) check displayed publishers, titles and destinations. A separate isolated Chromium rendering of all 112 source panels at 248 CSS pixels wide showed no horizontal overflow.
+- At `a9b55cc`, a local Node 24.14.1 check fetched each distinct HTTPS destination with GET and inspected its final URL, status and document heading or title. All 114 selected destinations returned HTTP 200 without a redirect at the time of the check. This is point-in-time reachability evidence. External sites can change.
+- Run `pnpm exec vitest run tests/sources.test.ts` to compare all 112 rows, ordered article keys, titles, publishers and destinations with the catalogue and registry. These offline tests also check distinct HTTPS URLs, selected topic matches, local icons and attribution labels. [Repair browser tests](../../tests/challenge-matrix.spec.ts) check displayed publishers, titles and destinations. A separate isolated Chromium rendering of all 112 source panels at 248 CSS pixels wide showed no horizontal overflow at the earlier checkpoint.
 - Documentation supports mechanisms. Workload sizes, tie-breaking, service times, pass criteria and Orbit policies are authored examples. A technology named in a reading does not imply that Orbit runs that service. Independent educational review remains open.
 
 ## Important distinctions
