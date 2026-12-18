@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import {
   ArrowRight,
   Atom,
@@ -35,6 +35,15 @@ import { Practice } from "./Practice";
 import { ModuleTopics } from "./ModuleTopics";
 
 export const trackIcons = [Braces, Atom, Boxes, Layers, Server, GitFork, Cpu];
+export function revealModule(id: string, focus: boolean) {
+  const target = document.getElementById("module-" + id);
+  const row = target?.closest("details");
+  if (!target || !row) return;
+  row.open = true;
+  target.scrollIntoView({ block: "start" });
+  if (focus) target.focus({ preventScroll: true });
+}
+
 export function StudySearch({
   query,
   update,
@@ -46,17 +55,28 @@ export function StudySearch({
   label: string;
   placeholder: string;
 }) {
+  const input = useRef<HTMLInputElement>(null);
   return (
     <div className="study-search">
       <Search aria-hidden />
       <input
+        ref={input}
         type="search"
         aria-label={label}
         value={query}
         placeholder={placeholder}
         onChange={(e) => update(e.target.value)}
       />
-      {query && <button onClick={() => update("")}>Clear</button>}
+      {query && (
+        <button
+          onClick={() => {
+            update("");
+            input.current?.focus();
+          }}
+        >
+          Clear
+        </button>
+      )}
     </div>
   );
 }
@@ -91,6 +111,7 @@ function ActivityRow({
 }
 
 function ModuleRow({
+  follow,
   track,
   unit,
   n,
@@ -98,6 +119,7 @@ function ModuleRow({
   passed,
   reviews,
 }: {
+  follow: (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
   track: string;
   unit: Unit;
   n: number;
@@ -139,6 +161,7 @@ function ModuleRow({
                   <a
                     key={id}
                     href={unitLink(required)}
+                    onClick={(event) => follow(event, id)}
                     className="link underline"
                   >
                     {required.title}
@@ -194,6 +217,22 @@ export function Curriculum({
     .filter((group) => group.list.length);
   const count = results.reduce((n, g) => n + g.list.length, 0);
   const focus = track.modules.find((u) => u.id === selected);
+
+  function follow(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    // A link to the current module emits no hashchange. Restore the list first
+    // in case the search has hidden the target or the learner closed its row.
+    if (
+      id !== selected ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey
+    )
+      return;
+    event.preventDefault();
+    search("");
+    requestAnimationFrame(() => revealModule(id, true));
+  }
   return (
     <>
       <p>
@@ -256,6 +295,7 @@ export function Curriculum({
               {list.map((u) => (
                 <ModuleRow
                   key={u.id + ":" + searching}
+                  follow={follow}
                   track={t.id}
                   unit={u}
                   n={t.modules.indexOf(u) + 1}

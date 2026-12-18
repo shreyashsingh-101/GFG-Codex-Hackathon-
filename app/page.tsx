@@ -1,6 +1,6 @@
 "use client";
 import { KnowledgeMap } from "../components/KnowledgeMap";
-import { Curriculum, trackIcons } from "../components/Curriculum";
+import { Curriculum, revealModule, trackIcons } from "../components/Curriculum";
 import { InterviewLibrary, ProblemPage } from "../components/Interviews";
 import { useReviews } from "../components/reviews";
 import { interviewFor, trackFor } from "../content/study";
@@ -132,13 +132,8 @@ export default function Page() {
     if (!loaded) return;
     // A prerequisite or a return from an interview should land on the
     // expanded module, even when it is far below the track selector.
-    const target =
-      page === "Curriculum" && unit
-        ? document.getElementById("module-" + unit)
-        : null;
-    if (target) {
-      target.scrollIntoView({ block: "start" });
-      if (changed) target.focus({ preventScroll: true });
+    if (page === "Curriculum" && unit) {
+      revealModule(unit, changed);
       return;
     }
     if (!changed) return;

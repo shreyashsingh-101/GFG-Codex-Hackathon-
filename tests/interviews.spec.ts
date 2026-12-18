@@ -272,3 +272,38 @@ test("blocked storage warns and keeps self-review usable until reload", async ({
   await expect(first).toBeVisible();
   await expect(first).not.toBeChecked();
 });
+
+test("returning to the same prerequisite clears filters, reopens it and restores keyboard focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#Curriculum/cs/cs-web");
+  const search = page.getByRole("searchbox", { name: "Search curriculum" });
+  const destination = page.locator("#module-cs-web");
+  const row = destination.locator("..");
+  const prerequisite = page.getByRole("link", {
+    name: "Web fundamentals",
+    exact: true,
+  });
+  await expect(row).toHaveJSProperty("open", true);
+  await search.fill("Software lifecycle");
+  await expect(destination).toHaveCount(0);
+  await prerequisite.press("Enter");
+  await expect(search).toHaveValue("");
+  await expect(destination).toBeFocused();
+  await expect(destination).toBeInViewport();
+  await destination.press("Enter");
+  await expect(row).toHaveJSProperty("open", false);
+  await page.locator("#module-cs-engineering").press("Enter");
+  await prerequisite.press("Enter");
+  await expect(row).toHaveJSProperty("open", true);
+  await expect(destination).toBeFocused();
+  await search.fill("unknown");
+  await page.getByRole("button", { name: "Clear" }).press("Enter");
+  await expect(search).toBeFocused();
+  await page.goto("/#Interviews");
+  const filter = page.getByRole("searchbox", { name: "Search interviews" });
+  await filter.fill("unknown");
+  await page.getByRole("button", { name: "Clear" }).press("Enter");
+  await expect(filter).toBeFocused();
+});
