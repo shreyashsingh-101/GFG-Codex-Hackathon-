@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { interviews } from "../content/interviews";
 
@@ -57,6 +58,24 @@ it("preserves the independently reviewed interview inventory in curriculum order
   expect(coverage).toHaveLength(interviews.length);
 });
 
+it("keeps every interview's reference and further reading aligned with the review", () => {
+  const notes = readFileSync("docs/evidence/INTERVIEWS.md", "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("- **INT-"));
+  expect(notes).toHaveLength(interviews.length);
+  interviews.forEach(({ id, title, sources }, index) => {
+    const line = notes[index];
+    expect(line).toContain(`**${id} · ${title}**`);
+    expect(
+      Array.from(
+        line.matchAll(/\]\((https:\/\/[^)]+)\)/g),
+        (match) => match[1],
+      ),
+      id,
+    ).toEqual(sources.map(({ url }) => url));
+  });
+});
+
 for (const [index, item] of interviews.entries()) {
   it(item.id + " is a self-contained brief with a review checklist", () => {
     expect(item.id).toBe("INT-" + String(index + 1).padStart(3, "0"));
@@ -87,19 +106,27 @@ for (const [index, item] of interviews.entries()) {
     expect(new Set(text).size).toBe(text.length);
     for (const line of text) {
       expect(line.trim().length).toBeGreaterThan(30);
-      expect(line).not.toMatch(/\b(starter code|hint|solution|answer key)\b/i);
+      expect(line).not.toMatch(
+        /\b(starter code|hints?|solutions?|answer key)\b|=>|```/i,
+      );
     }
     expect(item.example).toContain(coverage[index][0]);
     expect(item.rubric.join(" ").toLowerCase()).toContain(
       coverage[index][1].toLowerCase(),
     );
     for (const criterion of item.rubric) expect(criterion).toMatch(/\?$/);
-    expect(item.sources.length).toBeGreaterThan(0);
+    expect(item.sources.map((s) => s.role)).toEqual(["reference", "further"]);
+    expect(new Set(item.sources.map((s) => s.url)).size).toBe(
+      item.sources.length,
+    );
     for (const source of item.sources) {
       expect(source.title.trim()).toBeTruthy();
       expect(source.publisher.trim()).toBeTruthy();
-      expect(new URL(source.url).protocol).toBe("https:");
-      expect(source.role).toBe("reference");
+      const target = new URL(source.url);
+      expect(target.protocol).toBe("https:");
+      expect(target.hostname).toContain(".");
+      expect(target.username + target.password).toBe("");
+      expect(target.pathname).not.toBe("/");
     }
   });
 }
@@ -107,6 +134,88 @@ for (const [index, item] of interviews.entries()) {
 function example(id: string) {
   return interviews.find((item) => item.id === id)!.example;
 }
+
+it("accounts for a failed task releasing its slot immediately", () => {
+  const text = example("INT-001");
+  const [limit, first, second, third, start, finish] = text
+    .match(/\d+/g)!
+    .map(Number);
+  expect(limit).toBe(2);
+  expect(start).toBe(Math.min(first, second));
+  expect(finish).toBe(Math.max(first, second, start + third));
+  expect(text).toContain("A success, B failure and C success in that order");
+});
+
+it("reconciles visible positions and the focused product after the grid resize", () => {
+  const grid = interviews.find((item) => item.id === "INT-005")!;
+  const [row, height] = grid.constraints[0].match(/\d+/g)!.map(Number);
+  const [width, scroll, first, last, , focused, resized] = grid.example
+    .match(/\d+/g)!
+    .map(Number);
+  expect(width).toBeGreaterThanOrEqual(800);
+  expect(resized).toBeLessThan(800);
+  expect(first).toBe(1 + 4 * Math.floor(scroll / row));
+  expect(last).toBe(4 * Math.ceil((scroll + height) / row));
+  expect(focused).toBeGreaterThanOrEqual(first);
+  expect(focused).toBeLessThanOrEqual(last);
+  // The second layout must scroll to reveal the same SKU.
+  expect(Math.floor((focused - 1) / 2) * row).toBeGreaterThanOrEqual(
+    scroll + height,
+  );
+});
+
+it("counts the accepted cart operation only once", () => {
+  const text = example("INT-006").replaceAll(",", "");
+  const [initial, price, first, second, pending, final, subtotal] = text
+    .match(/\d+/g)!
+    .map(Number);
+  expect(pending).toBe(initial + first + second);
+  expect(final).toBe(initial + second);
+  expect(subtotal).toBe(final * price);
+});
+
+it("checks the shareable catalogue URL against the decoded example", () => {
+  const text = example("INT-007");
+  const query = new URL(text.match(/\/products\?\S+/)![0], "https://orbit.test")
+    .searchParams;
+  expect(query.getAll("brand")).toEqual(["Ash", "Bay", "Ash"]);
+  expect(query.has("sort")).toBe(false);
+  expect(query.get("page")).toBe("0");
+  expect(query.get("q")).toBe("A&B");
+  expect(text).toContain("A&B, both brands, newest first and page 1");
+});
+
+it("gives version conflicts priority over insufficient stock", () => {
+  const inventory = interviews.find((item) => item.id === "INT-010")!;
+  const [debit, initial, version, remaining, next, retry] = inventory.example
+    .match(/\d+/g)!
+    .map(Number);
+  expect(remaining).toBe(initial - debit);
+  expect(next).toBe(version + 1);
+  expect(remaining - retry).toBeLessThan(0);
+  expect(inventory.requirements.join(" ")).toContain(
+    "stale version takes priority",
+  );
+});
+
+it("specifies the checkout replay window and expiry outcome", () => {
+  const checkout = interviews.find((item) => item.id === "INT-011")!;
+  expect(checkout.constraints.join(" ")).toContain(
+    "Keys expire 24 hours after first use. Reject expired keys",
+  );
+  expect(checkout.example).toContain("a minute later");
+});
+
+it("makes the tracking gap larger than the entire history", () => {
+  const problem = interviews.find((item) => item.id === "INT-012")!;
+  const [retained] = problem.constraints[0].match(/\d+/g)!.map(Number);
+  const [before, after, shown, delayed] = problem.example
+    .match(/\d+/g)!
+    .map(Number);
+  expect(after - before).toBeGreaterThan(retained);
+  expect(shown).toBe(after);
+  expect(delayed).toBeLessThan(shown);
+});
 
 it("checks the repeated and negative peaks against every complete window", () => {
   const input = [4, 4, -2, -5, -3, 6];
@@ -192,8 +301,8 @@ it("reconciles successful reservations and replays for either deadlock victim", 
     for (const stock of [1, 2]) {
       const accepted = new Set<string>();
       const remaining = [2, stock];
-      for (const id of order) {
-        if (remaining.includes(0)) continue;
+      for (const id of [order[0], order[0], order[1], "X"]) {
+        if (accepted.has(id) || remaining.includes(0)) continue;
         accepted.add(id);
         remaining[0]--;
         remaining[1]--;

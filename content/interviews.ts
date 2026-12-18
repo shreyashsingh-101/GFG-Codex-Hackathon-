@@ -1,4 +1,4 @@
-import type { Source } from "./sources";
+import { articles, readings, type Source } from "./sources";
 
 export type Interview = {
   id: string;
@@ -24,7 +24,7 @@ export const interviews: Interview[] = [
     brief:
       "Orbit checks delivery quotes from several carriers. Implement a JavaScript batch runner that accepts an ordered list of task functions and a concurrency limit, then returns one promise for the entire batch.",
     requirements: [
-      "Start tasks in input order whenever capacity is available. Each function starts its work when called.",
+      "Start tasks in input order whenever capacity is available. A task starts when called and can return either a value or a promise.",
       "Return one success or failure per input in original order, preserving each value or error.",
       "Keep processing after a synchronous throw or rejection. An empty batch produces an empty list.",
     ],
@@ -33,21 +33,21 @@ export const interviews: Interview[] = [
       "Use no scheduling library. A pending task occupies one slot until it settles.",
     ],
     example:
-      "With limit 2, A succeeds after 30 ms, B fails after 10 ms and C succeeds after 5 ms. C starts at 10 ms. The batch finishes at 30 ms with A success, B failure and C success in that order.",
+      "Assume exact timings and no scheduling overhead. With limit 2, A succeeds after 30 ms, B fails after 10 ms and C succeeds after 5 ms. C starts at 10 ms. The batch finishes at 30 ms with A success, B failure and C success in that order.",
     rubric: [
       "Can I show that the active count never exceeds the limit and that a free slot never waits for an unrelated task?",
       "Do my tests cover throwing tasks, immediate values, invalid limits and a limit larger than the batch?",
       "Can I explain the scheduling cost and memory use separately from the output?",
       "Is the contract clear enough for a caller to handle every failure without losing successful results?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Promise",
         publisher: "MDN Web Docs",
         url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
-        role: "reference",
       },
-    ],
+      articles.promises,
+    ),
   },
   {
     id: "INT-002",
@@ -74,14 +74,14 @@ export const interviews: Interview[] = [
       "Does every caller settle once without unhandled failures or retained listeners?",
       "Can I explain cancellation costs and why aborting local work cannot guarantee a remote rollback?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "AbortSignal",
         publisher: "MDN Web Docs",
         url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal",
-        role: "reference",
       },
-    ],
+      articles.abort,
+    ),
   },
   {
     id: "INT-003",
@@ -108,14 +108,14 @@ export const interviews: Interview[] = [
       "Can I justify the operation costs, including eviction, against the behaviour of my chosen data structures?",
       "Can another engineer check the cache’s size and recency invariants after each operation?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Equality comparisons and sameness",
         publisher: "MDN Web Docs",
         url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
-        role: "reference",
       },
-    ],
+      articles.lru,
+    ),
   },
   {
     id: "INT-004",
@@ -124,7 +124,7 @@ export const interviews: Interview[] = [
     minutes: 50,
     format: "JavaScript",
     brief:
-      "Implement an editable React search box for Orbit’s parts catalogue. A supplied asynchronous lookup returns up to eight SKU and label pairs. Only an explicit selection adds a part to the order.",
+      "Implement an editable React search box for Orbit’s parts catalogue. Simulate an asynchronous lookup that returns up to eight SKU and label pairs. Only an explicit selection adds a part to the order.",
     requirements: [
       "Show suggestions for at least two non-space characters. Distinguish loading, no matches and lookup failure, with a way to retry.",
       "Support keyboard and pointer selection. Arrow keys navigate suggestions, Enter chooses the active item and Escape dismisses the list without deleting text.",
@@ -142,14 +142,18 @@ export const interviews: Interview[] = [
       "Do tests cover duplicate labels, failed lookups, clearing, late results and unmounting?",
       "Can I explain how request ownership and selection state stay separate as the component changes?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Combobox Pattern",
         publisher: "W3C",
         url: "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
-        role: "reference",
       },
-    ],
+      {
+        title: "<input>",
+        publisher: "React",
+        url: "https://react.dev/reference/react-dom/components/input",
+      },
+    ),
   },
   {
     id: "INT-005",
@@ -161,7 +165,7 @@ export const interviews: Interview[] = [
       "Orbit’s warehouse console must browse 100,000 products on a low-memory tablet. Implement a React grid with a fixed-height viewport, responsive columns and keyboard navigation through the full collection.",
     requirements: [
       "Show visible rows in source order with at most two extra rows on each side. Preserve full scroll range and handle a partially filled last row.",
-      "Use four columns at widths of at least 800 px and two otherwise. Keep the focused SKU visible when the column count changes.",
+      "Use four columns for a grid viewport at least 800 px wide and two otherwise. Keep the focused SKU visible when the column count changes.",
       "Support arrow-key movement without wrapping across row edges. Expose each product’s position and the full row count to assistive technology.",
     ],
     constraints: [
@@ -176,14 +180,18 @@ export const interviews: Interview[] = [
       "Can I verify the rendered row limit and explain work per scroll and resize?",
       "Can I test row calculations independently and check position announcements with assistive technology?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Grid and Table Properties",
         publisher: "W3C",
         url: "https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/",
-        role: "reference",
       },
-    ],
+      {
+        title: "Grid (Interactive Tabular Data and Layout Containers) Pattern",
+        publisher: "W3C",
+        url: "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+      },
+    ),
   },
   {
     id: "INT-006",
@@ -203,21 +211,14 @@ export const interviews: Interview[] = [
       "Replies may repeat or arrive out of order. Each operation has one definitive outcome.",
     ],
     example:
-      "A mug starts at 2 units costing 450 cents each. Two separate additions of 1 and 3 show 6 units. The second succeeds twice and the first fails. The final quantity is 5 and the subtotal is 2,250 cents.",
+      "A mug starts at 2 units costing 450 cents each. Two separate additions of 1 and 3 show 6 units. The second addition’s confirmation arrives twice and the first addition fails. The final quantity is 5 and the subtotal is 2,250 cents.",
     rubric: [
       "Does each reply affect only its own change, even on a line with several pending edits?",
       "Do tests cover duplicate replies, reverse completion, rejected decreases and edits across multiple lines?",
       "Can a shopper discover pending and failed operations without relying on colour?",
       "Can I justify the cost of each update and explain how long I retain completed operation IDs?",
     ],
-    sources: [
-      {
-        title: "Updating Arrays in State",
-        publisher: "React",
-        url: "https://react.dev/learn/updating-arrays-in-state",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.arrays, articles.queue),
   },
   {
     id: "INT-007",
@@ -226,14 +227,14 @@ export const interviews: Interview[] = [
     minutes: 50,
     format: "JavaScript",
     brief:
-      "Build Orbit’s catalogue with the Next.js App Router. Direct visits, refreshes and browser history navigation should return the same products for a shared search, set of brands, sort order and page.",
+      "Build Orbit’s catalogue with the Next.js 16 App Router. Direct visits, refreshes and browser history navigation should return the same products for a shared search, set of brands, sort order and page.",
     requirements: [
-      "Use q for trimmed text, repeated brand values for an inclusive brand filter, sort for price or newest and page for a positive page number.",
-      "Ignore unknown brands and duplicate brand values. Default an invalid sort to newest and an invalid or out-of-range page to 1.",
+      "Use q for trimmed text, repeated brand values to match any selected brand, sort for price (lowest first) or newest and page for a positive decimal integer.",
+      "Ignore unknown brands and duplicate brand values. With no recognised brands, show all brands. Default a missing or invalid sort to newest and a missing, invalid or out-of-range page to 1.",
       "Render the correct results on the first response. Changing a filter resets the page and Back restores the previous controls and products.",
     ],
     constraints: [
-      "The store supplies a deterministic product search with 20 items per page and two supported brands, Ash and Bay.",
+      "Simulate a deterministic product search with 20 items per page and two supported brands, Ash and Bay.",
       "Allow empty results and repeated scalar parameters. For scalars use the first value. Preserve punctuation in search text.",
     ],
     example:
@@ -244,14 +245,14 @@ export const interviews: Interview[] = [
       "Can a keyboard user navigate results and understand that a filter changed the list?",
       "Can I explain the request cost of navigation and how I keep server and client interpretation consistent?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "page.js",
         publisher: "Next.js",
         url: "https://nextjs.org/docs/app/api-reference/file-conventions/page",
-        role: "reference",
       },
-    ],
+      articles.getAll,
+    ),
   },
   {
     id: "INT-008",
@@ -260,9 +261,9 @@ export const interviews: Interview[] = [
     minutes: 50,
     format: "JavaScript",
     brief:
-      "Implement a Next.js App Router order update for Orbit shoppers editing the delivery note on their own pending order. Treat a direct request as possible even when the edit form is hidden.",
+      "Implement a Next.js 16 App Router order update for Orbit shoppers editing the delivery note on their own pending order. Treat a direct request as possible even when the edit form is hidden.",
     requirements: [
-      "Use the supplied server session to determine who is acting. Reject unauthenticated requests and give the same response for a missing order and another shopper’s order.",
+      "Use a simulated server session to determine who is acting. Reject unauthenticated requests and give the same response for a missing order and another shopper’s order.",
       "Accept only a note and expected order version in the update body. Accept an empty note to clear it and reject more than 240 Unicode code points.",
       "Only a pending order at the expected version may change. A successful edit increments the version once and refreshes the owner’s view.",
     ],
@@ -278,14 +279,18 @@ export const interviews: Interview[] = [
       "Does every rejection preserve the stored fields and avoid exposing private data?",
       "Can I explain how validation, write conflicts and the owner’s refreshed view fit together?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Mutating Data",
         publisher: "Next.js",
         url: "https://nextjs.org/docs/app/getting-started/mutating-data",
-        role: "reference",
       },
-    ],
+      {
+        title: "How to implement authentication in Next.js",
+        publisher: "Next.js",
+        url: "https://nextjs.org/docs/app/guides/authentication",
+      },
+    ),
   },
   {
     id: "INT-009",
@@ -294,7 +299,7 @@ export const interviews: Interview[] = [
     minutes: 45,
     format: "System design",
     brief:
-      "Design a Next.js App Router caching policy for Orbit product pages, category listings and the private basket. A catalogue editor can change a price, rename an item or move it between categories.",
+      "Design a Next.js 16 App Router caching policy for Orbit product pages, category listings and the private basket. A catalogue editor can change a price, rename an item or move it between categories.",
     requirements: [
       "Identify which responses may be shared and define a freshness guarantee for each view, including an open browser tab.",
       "Show how the editor sees an accepted change immediately and how new public requests see it within 30 seconds under healthy conditions.",
@@ -302,7 +307,7 @@ export const interviews: Interview[] = [
     ],
     constraints: [
       "Orbit serves three locales across two regions. Public descriptions differ by locale. Basket prices can include personal discounts.",
-      "A promotion can change 5,000 products in a minute. Estimate origin work and specify which cache layers and runtime assumptions your design needs.",
+      "A promotion can change 5,000 products in a minute. Estimate origin work and specify your cache layers, runtime assumptions and whether Cache Components are enabled.",
     ],
     example:
       "At noon SKU P moves from Hats to Sale and falls from 900 to 700 cents. By 12:00:30 a new visitor in either region must see the current category and price. Another buyer’s discount must never appear.",
@@ -312,14 +317,14 @@ export const interviews: Interview[] = [
       "Can I bound the work of a large promotion and explain the cost of tighter freshness?",
       "Do my failure and recovery policies keep checkout prices and private responses safe?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Revalidating",
         publisher: "Next.js",
         url: "https://nextjs.org/docs/app/getting-started/revalidating",
-        role: "reference",
       },
-    ],
+      articles.cache,
+    ),
   },
   {
     id: "INT-010",
@@ -331,11 +336,11 @@ export const interviews: Interview[] = [
       "Implement a JavaScript HTTP service for Orbit’s warehouse staff and a small client that adjusts available units of one SKU. A stocktake and a dispatch can change the same record at the same time.",
     requirements: [
       "Return the quantity and a version on read. Accept a signed integer adjustment against an expected version and return the new quantity and version on success.",
-      "Distinguish missing SKU, malformed input, stale version and insufficient stock. Failed adjustments must leave the record unchanged.",
+      "Distinguish missing SKU, malformed input, stale version, insufficient stock and exceeding the stock limit. A stale version takes priority over either stock error. Failed adjustments must leave the record unchanged.",
       "Show how the client presents a conflict and obtains fresh stock without silently repeating the adjustment.",
     ],
     constraints: [
-      "The supplied persistent store supports atomic conditional writes across multiple service instances. Start at version 1 and increment it once per accepted adjustment.",
+      "Assume a synthetic persistent store with atomic conditional writes across service instances. Start at version 1 and increment it once per accepted adjustment.",
       "Quantities must stay between 0 and 1,000,000 inclusive. Adjustments must be nonzero and in that same magnitude range.",
     ],
     example:
@@ -346,14 +351,7 @@ export const interviews: Interview[] = [
       "Can the client recover without misleading staff or losing an intended adjustment?",
       "Can I explain the cost of contention on a popular SKU and how the API contract stays stable across store changes?",
     ],
-    sources: [
-      {
-        title: "If-Match header",
-        publisher: "MDN Web Docs",
-        url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.ifMatch, articles.failedPrecondition),
   },
   {
     id: "INT-011",
@@ -364,30 +362,23 @@ export const interviews: Interview[] = [
     brief:
       "Implement a JavaScript checkout endpoint for Orbit. An order may be paid successfully even when the shopper never receives the response. A retry of that purchase must never create a second order or charge.",
     requirements: [
-      "Scope each request key to the authenticated buyer. A retry with identical cart contents must recover the original order and result.",
+      "Scope each request key to the authenticated buyer. A retry with a valid key and identical cart contents must recover the original order and result.",
       "Reject key reuse for a different cart. Define what an overlapping caller sees while the first outcome is unknown.",
       "Account for a process crash between payment and order completion. Allow a retry to reach a definitive outcome after recovery.",
     ],
     constraints: [
-      "Use a synthetic durable order store and a payment provider that can look up the outcome of a unique merchant reference. Repeated charges with that reference have one effect.",
-      "Keys are valid for 24 hours. Several service instances can receive the same key. Cart contents are immutable product and quantity snapshots.",
+      "Simulate a durable order store and a payment provider that can look up payment by merchant reference. Repeated charges with that reference have one effect.",
+      "Keys expire 24 hours after first use. Reject expired keys without creating a new purchase. Several service instances can receive the same key. Carts are immutable SKU and quantity snapshots.",
     ],
     example:
-      "Buyer A submits cart C with key K. Payment succeeds but the connection drops. Two retries arrive together. Both must converge on the same paid order. Buyer B can separately use K without seeing A’s order.",
+      "Buyer A submits cart C with key K. Payment succeeds but the connection drops. Two retries arrive together a minute later. Both must converge on the same paid order. Buyer B can separately use K without seeing A’s order.",
     rubric: [
       "Can I trace every durable outcome before and after the simulated crash?",
       "Do tests distinguish a retry, a changed cart, a key collision between buyers and an expired key?",
       "Can I account for every provider call and prove there is one charge and one order?",
       "Have I explained retention cost and the trade-off between waiting and returning a pending response?",
     ],
-    sources: [
-      {
-        title: "Idempotent requests",
-        publisher: "Stripe",
-        url: "https://docs.stripe.com/api/idempotent_requests",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.idempotency, articles.constraints),
   },
   {
     id: "INT-012",
@@ -414,14 +405,18 @@ export const interviews: Interview[] = [
       "Are status changes and a prolonged disconnect understandable without repeated screen-reader announcements?",
       "Can I estimate connection and recovery costs and defend the transport choice?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "EventSource",
         publisher: "MDN Web Docs",
         url: "https://developer.mozilla.org/en-US/docs/Web/API/EventSource",
-        role: "reference",
       },
-    ],
+      {
+        title: "WebSocket",
+        publisher: "MDN Web Docs",
+        url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+      },
+    ),
   },
   {
     id: "INT-013",
@@ -438,7 +433,7 @@ export const interviews: Interview[] = [
     ],
     constraints: [
       "The catalogue has 20 million products in four markets and receives 2,000 changes per second at peak.",
-      "Support 15,000 searches per second with a 200 ms p95 response target. Ordinary updates must appear within 60 seconds. Withdrawals must take effect before acknowledgement.",
+      "Support 15,000 searches per second with a 200 ms p95 response target. Ordinary updates must appear within 60 seconds. Any search started after withdrawal acknowledgement must exclude the withdrawn product in that market.",
     ],
     example:
       "A red mug sells in two markets at different prices. One market withdraws it while the other changes the price. After withdrawal acknowledgement the first market must omit it, and the new price must appear in the second within 60 seconds.",
@@ -448,14 +443,14 @@ export const interviews: Interview[] = [
       "Can my design meet the withdrawal rule during a partial failure, and what availability does that cost?",
       "Do my tests detect wrong-market prices, disappearing results, slow queries and changes in relevance?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Query DSL overview",
         publisher: "Elastic",
         url: "https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl",
-        role: "reference",
       },
-    ],
+      articles.slo,
+    ),
   },
   {
     id: "INT-014",
@@ -482,14 +477,7 @@ export const interviews: Interview[] = [
       "Can I explain the fairness and availability costs of the admission policy?",
       "Could a load test and a failure drill reveal duplicate charges, overselling or stranded holds?",
     ],
-    sources: [
-      {
-        title: "Handling Overload",
-        publisher: "Google SRE",
-        url: "https://sre.google/sre-book/handling-overload/",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.overload, articles.queueLoad),
   },
   {
     id: "INT-015",
@@ -506,7 +494,7 @@ export const interviews: Interview[] = [
     ],
     constraints: [
       "Process 800 new orders per second at peak. Messages may be delivered more than once. There is no transaction spanning services.",
-      "The carrier can confirm a shipment by merchant reference. Carrier downtime may last 15 minutes while checkout remains available.",
+      "The carrier accepts at most one shipment per merchant reference and can confirm its status. Carrier downtime may last 15 minutes while checkout remains available.",
     ],
     example:
       "An order has confirmed payment and stock. The carrier accepts a parcel but its response is lost. The dispatch event arrives again, then the buyer asks to cancel. The final state must reflect the original dispatch and one parcel only.",
@@ -516,14 +504,14 @@ export const interviews: Interview[] = [
       "Have I estimated backlog size and drain time and explained the impact on new orders?",
       "Do my failure tests distinguish delayed work from an unknown external outcome and define when an operator must act?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Amazon SQS standard queues",
         publisher: "AWS",
         url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
-        role: "reference",
       },
-    ],
+      articles.queueBurst,
+    ),
   },
   {
     id: "INT-016",
@@ -550,14 +538,18 @@ export const interviews: Interview[] = [
       "Can I justify total time and peak memory for increasing and decreasing streams?",
       "Does the implementation work on a single-use iterable and document its error behaviour?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Iteration protocols",
         publisher: "MDN Web Docs",
         url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
-        role: "reference",
       },
-    ],
+      {
+        title: "Number.isSafeInteger()",
+        publisher: "MDN Web Docs",
+        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger",
+      },
+    ),
   },
   {
     id: "INT-017",
@@ -569,7 +561,7 @@ export const interviews: Interview[] = [
       "Orbit receives a daily stream of sold product codes. Implement a JavaScript function that returns the k most frequent SKUs and the number of units sold for each.",
     requirements: [
       "Each occurrence counts as one unit. Return pairs of SKU and count in descending count order.",
-      "Break equal counts by ascending lexicographical SKU order, including a tie at the cutoff.",
+      "Break equal counts by ascending lexicographical SKU order using ASCII values, including a tie at the cutoff.",
       "For k = 0 or an empty feed return an empty list. If k exceeds the number of distinct SKUs, return all distinct SKUs in ranked order.",
     ],
     constraints: [
@@ -584,14 +576,14 @@ export const interviews: Interview[] = [
       "Can I defend the time and space costs when almost every sale has a distinct SKU?",
       "Is there one consistent ranking rule across selection and output, independent of arrival order?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Lexicographical order",
         publisher: "NIST",
         url: "https://xlinux.nist.gov/dads/HTML/lexicgrphcl.html",
-        role: "reference",
       },
-    ],
+      articles.strings,
+    ),
   },
   {
     id: "INT-018",
@@ -607,7 +599,7 @@ export const interviews: Interview[] = [
       "If any component contains a cycle, return a closed sequence of task IDs showing a real cycle instead of a partial schedule.",
     ],
     constraints: [
-      "Up to 100,000 distinct task IDs and 300,000 input pairs may include self-dependencies and disconnected components.",
+      "Allow up to 100,000 distinct task IDs (strings of 1 to 32 characters) and 300,000 input pairs. Self-dependencies and disconnected components are possible.",
       "Target O(V + E) time and space for V tasks and E pairs, even on a chain of 100,000 tasks.",
     ],
     example:
@@ -618,14 +610,18 @@ export const interviews: Interview[] = [
       "Have I tested isolated tasks, duplicate edges, unknown IDs, self-dependencies and a very deep chain?",
       "Can I explain why work and storage remain linear and how callers distinguish invalid data from a cycle?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Directed acyclic graph",
         publisher: "NIST",
         url: "https://xlinux.nist.gov/dads/HTML/directAcycGraph.html",
-        role: "reference",
       },
-    ],
+      {
+        title: "Directed graph",
+        publisher: "NIST",
+        url: "https://xlinux.nist.gov/dads/HTML/directedGraph.html",
+      },
+    ),
   },
   {
     id: "INT-019",
@@ -652,14 +648,11 @@ export const interviews: Interview[] = [
       "Does the query preserve an inactive store and allow a negative daily net?",
       "Can I explain the expected row counts, query plan and cost of the indexes I propose?",
     ],
-    sources: [
-      {
-        title: "Aggregate Functions",
-        publisher: "PostgreSQL",
-        url: "https://www.postgresql.org/docs/current/functions-aggregate.html",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.percentDisc, {
+      title: "Date/Time Functions and Operators",
+      publisher: "PostgreSQL",
+      url: "https://www.postgresql.org/docs/current/functions-datetime.html",
+    }),
   },
   {
     id: "INT-020",
@@ -686,14 +679,11 @@ export const interviews: Interview[] = [
       "Does a retry after a competing commit recheck the rule and report the right result?",
       "Can I test unrelated stores concurrently and explain the cost of the stronger guarantee?",
     ],
-    sources: [
-      {
-        title: "Transaction Isolation",
-        publisher: "PostgreSQL",
-        url: "https://www.postgresql.org/docs/current/transaction-iso.html",
-        role: "reference",
-      },
-    ],
+    sources: readings(articles.isolation, {
+      title: "Concurrency Control",
+      publisher: "PostgreSQL",
+      url: "https://www.postgresql.org/docs/current/mvcc.html",
+    }),
   },
   {
     id: "INT-021",
@@ -720,13 +710,17 @@ export const interviews: Interview[] = [
       "Can I show that each accepted order deducts exactly once and failed orders leave no partial reservation?",
       "Can I justify the contention, retry cost and operational signals of the revised contract?",
     ],
-    sources: [
+    sources: readings(
       {
         title: "Explicit Locking",
         publisher: "PostgreSQL",
         url: "https://www.postgresql.org/docs/current/explicit-locking.html",
-        role: "reference",
       },
-    ],
+      {
+        title: "Transactions",
+        publisher: "PostgreSQL",
+        url: "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      },
+    ),
   },
 ];
