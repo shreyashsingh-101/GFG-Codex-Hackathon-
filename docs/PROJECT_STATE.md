@@ -1,5 +1,9 @@
 # Project handover
 
+## 21 December 2026 · local final review
+
+The [published curriculum](evidence/CURRICULUM_RELEASE.md) passed hosted checks at `ae15c8a`. The local [storage recovery changes](evidence/VERIFICATION.md) let learners continue when another tab blocks a database open or requests a database change. The 112 activity IDs, assessment criteria, stored format and dependency versions are unchanged. Publishing this revision and submitting the project remain separate decisions.
+
 ## 18 December 2026 · interview curriculum
 
 See the [handoff](../HANDOFF.md) and [phase review](evidence/CURRICULUM_RELEASE.md) for changes after ccbc43b. All seven tracks progress through the 61 study modules and seven senior sections. The 112 graded activities keep their identifiers and settings. The 21 rubric reviews use separate local storage. Use [Verify](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for the latest publication result.
@@ -18,7 +22,7 @@ See the [handoff](../HANDOFF.md) and [phase review](evidence/CURRICULUM_RELEASE.
 - C4 clean archive verification passed on Linux, Node 24.22.3, pnpm 11.25.0, Next 16.5.2 and system Chromium. Frozen install with a shared package store, peer and audit checks, formatting, lint, types, 95 Vitest tests, production build and 35 Playwright tests passed. The [matrix](evidence/CHALLENGE_VERIFICATION.md) records three logic runs and three browser widths per case. No known failing local checks. Evidence and release instructions are in Git.
 
 - C5 uncovered a loss of progress on immediate reload in hosted CI. A bounded session recovery list now protects in-flight writes. [GitHub Verify run 3](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667) succeeded for ace1c05.
-- Windows continuation through 68d13b7. Fixed line-ending portability, required topic references and closed mobile navigation when keyboard focus moves beyond its trigger. Frozen install, dev smoke, peer and advisory checks, 95 Vitest tests, production build and 117 Playwright tests passed locally. See [regression evidence](evidence/VERIFICATION.md). No new activities, storage changes or dependencies. The participant's local prompt stays untracked.
+- Windows continuation through 68d13b7. Fixed line-ending portability, required topic references and closed mobile navigation when keyboard focus moves beyond its trigger. Frozen install, dev smoke, peer and advisory checks, 95 Vitest tests, production build and 117 Playwright tests passed locally. See [regression evidence](evidence/VERIFICATION.md). No new activities, storage changes or dependencies. The participant's prompt was later tracked in ccbc43b.
 - G2 reviewed 13 peer products and all 46 final reference destinations. G1 verified the public rules and judging weights. The participant's workshop day remains unknown.
 
 ## Next work

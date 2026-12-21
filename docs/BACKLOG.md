@@ -1,5 +1,9 @@
 # Release backlog
 
+## Final review · 21 December 2026
+
+The [hosted checks](evidence/CURRICULUM_RELEASE.md) for `ae15c8a` are complete. The [local storage fix](evidence/VERIFICATION.md) covers queued database opens, disconnects and recovery of offline checks. Verify the new commit in CI if publication is approved. Physical devices, screen-reader speech, independent educational feedback and the [participant checklist](evidence/SUBMISSION.md) remain open.
+
 ## Interview release
 
 The [release review](evidence/CURRICULUM_RELEASE.md) tracks the six phases, current tests and remaining verification. All 268 topic entries have short lessons with practice. The 28 modules without original catalogue activities still show graded labs as planned. Future graded additions should preserve existing identifiers and progress. Independent educational feedback, real-device and screen-reader walkthroughs remain open.

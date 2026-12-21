@@ -106,14 +106,24 @@ export default function Page() {
       .then(async (d) => {
         conn = d;
         if (gone) return d.close();
+        function disconnect() {
+          d.close();
+          conn = undefined;
+          if (gone) return;
+          connect(undefined);
+          warn(true);
+        }
+        d.onversionchange = disconnect;
+        d.onclose = disconnect;
         const data = await load(d);
         if (!gone) {
           set(data);
-          connect(d);
+          connect(conn);
           ready(true);
         }
       })
       .catch(() => {
+        conn?.close();
         if (gone) return;
         set(loadLocal());
         warn(true);
@@ -236,7 +246,7 @@ export default function Page() {
           {error && (
             <p role="alert">
               Storage unavailable for drafts. Progress can still be saved if
-              local storage is enabled.
+              local storage is enabled. Reload to retry.
             </p>
           )}
           {!loaded ? (

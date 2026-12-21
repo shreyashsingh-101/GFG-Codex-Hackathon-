@@ -1,5 +1,13 @@
 # Verification record
 
+## Local storage recovery · 21 December 2026
+
+On Windows, two [browser regressions](../../tests/workspace.spec.ts) failed before the fix. A competing tab held a connection open during deletion. A new workspace then waited beyond ten seconds without showing a fallback. Separately, an active workspace blocked a database deletion. Both tests passed after bounding the open wait at four seconds and releasing the connection on a version change. The first test also verifies that an offline prediction is recovered once across two reloads. A separate Chromium run held the worker script request during a database disconnect, released it and observed ADCB with the Run button enabled again.
+
+Node 24.14.1 and pnpm 11.25.0 passed the frozen installation, peer check, full and production high-severity audits, formatting, lint, strict TypeScript and 344 Vitest checks across 16 files. The existing `pnpm dev` server passed hydration checks on clean and modified roots. The SHA-256 of AGENTS.md stayed unchanged. The Next production build and local Pages export passed. The Pages smoke test covered the project subpath at desktop and mobile widths, including progress, worker, search, cart, curriculum, repairs and interview review.
+
+The [hosted results](CURRICULUM_RELEASE.md) apply to the earlier commit `ae15c8a`. No physical-device, screen-reader speech or independent teaching review was performed in this pass.
+
 ## Interview curriculum · 18 December 2026
 
 Use the [release review](CURRICULUM_RELEASE.md) for the new inventory, automated checks, desktop and phone coverage, publication path and outstanding checks. Browser results below refer to earlier releases.

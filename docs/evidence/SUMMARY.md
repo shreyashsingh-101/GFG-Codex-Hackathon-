@@ -62,6 +62,8 @@ The root layout sets the theme from the allowlisted localStorage preference `pla
 
 IndexedDB playground/progress v1 stores passed IDs, most recently modified activities and validated settings. A readwrite transaction merges achievements and updates only the current activity. Same-activity settings are last writer wins. Reload to see another tab’s changes. After a successful transaction a validated copy of progress and recent receipts goes to `playground:progress:v1` in localStorage. This can seed a missing database. If IndexedDB fails, the workspace loads the copy and records a compact per-activity batch in `playground:offline`. Recovery merges the batch into the database with a receipt and removes the saved batch on completion. The existing sessionStorage journal still covers interrupted writes. If storage is blocked, the workspace warns and remains usable in memory. No application telemetry. Valid editor drafts are stored locally under a separate key. No user-authored source is evaluated. See SECURITY.md.
 
+If opening IndexedDB takes more than four seconds, the workspace uses the same local fallback for the rest of the page session. A pending open can finish after this deadline. Its connection closes immediately so it cannot take over from newer offline edits. A version change or unexpected close also switches an open workspace to fallback storage. Reload to reconnect and merge saved attempts. The worker can finish a run even if draft storage disconnects.
+
 ## Release 0.1.0 changes
 
 The simulation clock now inserts scheduled work in timestamp order after ties, consumes pending events exactly once and supports step, drain and seed reset with a 1,000-event budget. The registry declares safe tuple bounds for each adapter. The progress reducer records each attempt inside the IndexedDB transaction. It imports older passes without inferring attempts or mastery. A correct prediction after starting playback, or a correct answer after requesting a hint, earns a pass. Independent success demonstrates a skill. Two distinct independently solved configurations earn mastery. Some repairs have only one valid configuration. A later failure flags practice without deleting a completed check. These are transparent practice signals, not certification.
@@ -150,6 +152,8 @@ P2 (5d8f0bd) covers the requested ordering, control explanations, tutorial and P
 
 # Model and capability matrix
 
+The Windows final review on 21 December used GPT-6 with effort unavailable. The GitHub connector confirmed the workflow result for the published revision. Terminal commands checked the dashboard digest, dependency inventory and both builds. Playwright reproduced blocked storage in separate browser tabs, exercised offline recovery and checked keyboard navigation. See [verification](VERIFICATION.md).
+
 E1–E2 used the disclosed GPT-6 family, with effort unknown. Local logs, the installed Next.js documentation and a Playwright injection isolated the hydration warning. Typed models, Vitest, browser regression tests and screenshot review checked the experiment correction. The GitHub connector checked the preceding remote commit and web browsing verified two new source links. See [verification](VERIFICATION.md).
 
 The environment describes Codex as based on GPT-6. Exact serving build and actual effort were not exposed. No model switches or manual effort selections claimed. These are recommended levels only. Session summaries replace unavailable raw transcripts.
@@ -175,6 +179,14 @@ Windows P1 used the disclosed GPT-6 family with effort unavailable. Parallel Cod
 Windows P2 used GPT-6 with effort unavailable. Parallel Codex agents reviewed the five topic tracks, wrote descriptions for the controls and helped build the interactive tutorial. The main session assembled the ordered course, reviewed the static export documentation, tested the production and Pages builds and used Git and GitHub to prepare publication.
 
 # Verification record
+
+## Local storage recovery · 21 December 2026
+
+On Windows, two [browser regressions](../../tests/workspace.spec.ts) failed before the fix. A competing tab held a connection open during deletion. A new workspace then waited beyond ten seconds without showing a fallback. Separately, an active workspace blocked a database deletion. Both tests passed after bounding the open wait at four seconds and releasing the connection on a version change. The first test also verifies that an offline prediction is recovered once across two reloads. A separate Chromium run held the worker script request during a database disconnect, released it and observed ADCB with the Run button enabled again.
+
+Node 24.14.1 and pnpm 11.25.0 passed the frozen installation, peer check, full and production high-severity audits, formatting, lint, strict TypeScript and 344 Vitest checks across 16 files. The existing `pnpm dev` server passed hydration checks on clean and modified roots. The SHA-256 of AGENTS.md stayed unchanged. The Next production build and local Pages export passed. The Pages smoke test covered the project subpath at desktop and mobile widths, including progress, worker, search, cart, curriculum, repairs and interview review.
+
+The [hosted results](CURRICULUM_RELEASE.md) apply to the earlier commit `ae15c8a`. No physical-device, screen-reader speech or independent teaching review was performed in this pass.
 
 ## Interview curriculum · 18 December 2026
 
@@ -442,6 +454,7 @@ On pushes to main, Verify runs the full build, Chromium checks, Pages export and
 - Automated accessibility checks sample Playwright Chromium, Firefox and WebKit. Screen-reader speech, Safari, touch devices and hosted streaming still require direct testing. No independent penetration testing or external review. Production requires host-level abuse limits.
 - The participant authorised publication and GitHub Pages deployment. The Pages edition uses static product responses and a prebuilt catalogue. It does not run live API handlers, custom server headers, streaming or incremental regeneration. These remain available in the standard Next.js build. No competition submission is claimed.
 - Recovery of in-flight writes on reload depends on sessionStorage. It is bounded to 128 pending actions and 256 recent receipts. Closing the tab, disabling storage, clearing site data or exceeding these bounds can lose pending changes or affect deduplication. IndexedDB remains the primary store. localStorage carries a validated backup and an offline batch when possible. Multiple tabs editing the fallback concurrently can overwrite one another. Editor drafts require IndexedDB.
+- When progress storage takes longer than four seconds to open or disconnects, the workspace warns that drafts are unavailable. Copy any unsaved schedule before reloading to reconnect. New checks can persist through localStorage if it is enabled.
 - The development log showed a browser-added class on the HTML element. The layout tolerates root attribute mismatches, including future differences on that element. The exact injector is unknown. The development check covers clean and modified documents. Body and descendant diagnostics remain enabled.
 - EXP-004 to EXP-050 model finite two-control scenarios. Their timings and operation counts illustrate assumptions in each exercise. No new live browser instrumentation or real backend workloads were added.
 
@@ -477,6 +490,7 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [x] Check the public judging criteria, deliverables and deadline rule. Review [peer products](../PRODUCT_SPEC.md) and activity references.
 - [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
+- [x] Verify the [published curriculum at ae15c8a](CURRICULUM_RELEASE.md), including its dashboard digest, dependency notices, mobile and desktop smoke checks and sampled axe scans.
 - [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
 - [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
 - [x] Participant authorised the public [source repository](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-) and Pages deployment. Private vulnerability reporting is enabled.
@@ -620,3 +634,5 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-18T09:40:50.916Z · Ship / I11 — Verify run 50267680671 passed on all three engines, including one Chromium retry. GitHub Pages returned the expected revision and dashboard checksum at 09:39:46 UTC.
 
 - 2026-12-18T09:45:46.545Z · Test / I12 — The revised practice and topic tests passed first try across all seven tracks in 3.2 minutes. All 344 unit tests, types, formatting and lint passed again. No application code changed after the three-engine run.
+
+- 2026-12-21T08:07:28.367Z · validation / FINAL-START — Started with clean main at ae15c8a

@@ -2,7 +2,7 @@
 
 Captured from pnpm licenses list --prod --json on Linux x64. Includes resolved optional peers. Recheck per platform. This is a metadata inventory, not a substitute for upstream copyright and license notices. The release archive distributes project source only. Keep applicable notices if redistributing dependencies or compiled assets. Inspect libvips terms before redistributing any native binaries.
 
-Windows x64 inventory on 17 December 2026 returned 68 package names with the same lockfile. The following platform packages replace the two Linux Next.js binaries and the Linux sharp and libvips packages below.
+The Windows x64 inventory on 21 December 2026 matched all 68 package names, resolved versions and declared licenses in the tables below. The following platform packages replace the two Linux Next.js binaries and the Linux sharp and libvips packages below.
 
 | Windows package                              | Version | Declared license                 |
 | -------------------------------------------- | ------- | -------------------------------- |

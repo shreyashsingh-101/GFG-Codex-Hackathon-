@@ -30,6 +30,7 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - [x] Provide working source, tests, local release instructions and eight-stage evidence.
 - [x] Check the public judging criteria, deliverables and deadline rule. Review [peer products](../PRODUCT_SPEC.md) and activity references.
 - [x] Verify [GitHub Actions on ace1c05](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/49874429667).
+- [x] Verify the [published curriculum at ae15c8a](CURRICULUM_RELEASE.md), including its dashboard digest, dependency notices, mobile and desktop smoke checks and sampled axe scans.
 - [ ] Participant confirms workshop date, eligibility of the recorded start, individual status and submission format. Check model settings only if independently available.
 - [ ] Review applicable third-party notices, private reporting setup and evidence privacy before publication.
 - [x] Participant authorised the public [source repository](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-) and Pages deployment. Private vulnerability reporting is enabled.

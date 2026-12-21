@@ -64,6 +64,68 @@ test("local storage recovers progress while IndexedDB is unavailable", async ({
   await recovered.reload();
   await expect(recovered.getByText(/Checks attempted 1/)).toBeVisible();
 });
+test("a queued database open falls back and replays the offline check once", async ({
+  page,
+  context,
+}) => {
+  const blocker = await context.newPage();
+  await blocker.goto("/orbit/static");
+  await blocker.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("playground", 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          // Keep the connection alive until this tab closes. Opens queue
+          // behind the delete without receiving their own blocked event.
+          window.addEventListener("pagehide", () => request.result.close());
+          const deletion = indexedDB.deleteDatabase("playground");
+          deletion.onblocked = () => resolve();
+          deletion.onerror = () => reject(deletion.error);
+        };
+      }),
+  );
+  await page.goto("/#JS-001");
+  await expect(page.getByText(/Storage unavailable/)).toBeVisible({
+    timeout: 10000,
+  });
+  await page.getByPlaceholder("Your prediction").fill("ADCB");
+  await page.getByText("Check answer").click();
+  await expect(page.getByRole("status")).toContainText("Passed");
+  await blocker.close();
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Passed");
+  await expect(page.getByText(/Storage unavailable/)).toHaveCount(0);
+  await page.goto("/#Progress");
+  await page.reload();
+  await expect(page.getByText(/Checks attempted 1\b/)).toBeVisible();
+  expect(
+    await page.evaluate(() => localStorage.getItem("playground:offline")),
+  ).toBeNull();
+});
+
+test("an open workspace releases the database and keeps lessons usable", async ({
+  page,
+}) => {
+  await page.goto("/#Progress");
+  await expect(page.getByText("Skills demonstrated")).toBeVisible();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const deletion = indexedDB.deleteDatabase("playground");
+        deletion.onblocked = () => reject(Error("Workspace blocked deletion"));
+        deletion.onerror = () => reject(deletion.error);
+        deletion.onsuccess = () => resolve();
+      }),
+  );
+  await expect(page.getByText(/Storage unavailable/)).toBeVisible();
+  await page.goto("/#JS-001");
+  await page.getByPlaceholder("Your prediction").fill("ADCB");
+  await page.getByText("Check answer").click();
+  await page.reload();
+  await expect(page.locator("main > small")).toContainText("Passed");
+});
+
 test("a local backup can restore a missing database and ignores invalid saved values", async ({
   page,
 }) => {

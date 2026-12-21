@@ -17,6 +17,7 @@ export function LoopEditor({
     [saved, mark] = useState(false);
   const cancel = useRef<() => void>(() => {}),
     revision = useRef(0);
+  useEffect(() => () => cancel.current(), []);
   useEffect(() => {
     let active = true;
     if (db) {
@@ -43,7 +44,6 @@ export function LoopEditor({
     }
     return () => {
       active = false;
-      cancel.current();
     };
   }, [db]);
   function change(value: string) {

@@ -1,5 +1,13 @@
 # Interview curriculum · release review
 
+## Hosted verification on 21 December 2026
+
+[Verify run 50269322064](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/runs/50269322064) succeeded for `ae15c8a`. The [published revision](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/revision.txt) identified that commit. The downloaded dashboard matched the recorded SHA-256 digest `365fade9d341f12090e634d5fdeb7926d3927e2ec0985148df38414f80e281a7`. The [notices file](https://shreyashsingh-101.github.io/GFG-Codex-Hackathon-/notices.txt) included Next.js, React, React DOM, Lucide React and Zod.
+
+The first hosted smoke check timed out at the initial ten-second navigation deadline. An unchanged retry passed the mobile and desktop paths in `scripts/check-pages.mjs`. At 390 CSS pixels, automated Chromium axe scans of Overview, Curriculum, Interviews and JS-001 reported zero violations. Each page fit the viewport. These checks cover the published version before the [local storage recovery fix](VERIFICATION.md).
+
+## Earlier review
+
 The submission target is 21 December 2026 IST. The initial review stayed local. The participant subsequently requested a tested release to GitHub Pages. Check the [Verify runs](https://github.com/shreyashsingh-101/GFG-Codex-Hackathon-/actions/workflows/ci.yml) for the published revision.
 
 ## Starting point and local checkpoints

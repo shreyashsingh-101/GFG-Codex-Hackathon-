@@ -11,9 +11,23 @@ import {
 export function open() {
   return new Promise<IDBDatabase>((resolve, reject) => {
     const r = indexedDB.open("playground", 1);
+    // An open queued behind another tab's blocked delete gets no event.
+    // The request can't be cancelled, so release any late connection.
+    let expired = false;
+    const timeout = setTimeout(() => {
+      expired = true;
+      reject(new Error("Timed out opening progress storage"));
+    }, 4000);
     r.onupgradeneeded = () => r.result.createObjectStore("progress");
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
+    r.onsuccess = () => {
+      clearTimeout(timeout);
+      if (expired) r.result.close();
+      else resolve(r.result);
+    };
+    r.onerror = () => {
+      clearTimeout(timeout);
+      reject(r.error);
+    };
   });
 }
 

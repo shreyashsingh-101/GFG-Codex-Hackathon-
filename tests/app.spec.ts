@@ -361,14 +361,15 @@ test("traverse prerequisite graph and open a lesson with the keyboard", async ({
   page,
 }) => {
   await page.goto("/#Knowledge%20map/JS-001");
+  const topic = page.getByRole("combobox", { name: "Focus topic" });
   await page.getByRole("link", { name: /JS-003.*Promises/ }).press("Enter");
-  await expect(page.getByRole("combobox")).toHaveValue("JS-003");
+  await expect(topic).toHaveValue("JS-003");
   await page.getByRole("link", { name: /Open activity/ }).press("Enter");
   await expect(
     page.getByRole("heading", { name: /Promises and async/ }),
   ).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("combobox")).toHaveValue("JS-003");
+  await expect(topic).toHaveValue("JS-003");
   expect(
     (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
   ).toEqual([]);
