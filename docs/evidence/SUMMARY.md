@@ -186,6 +186,12 @@ On Windows, two [browser regressions](../../tests/workspace.spec.ts) failed befo
 
 Node 24.14.1 and pnpm 11.25.0 passed the frozen installation, peer check, full and production high-severity audits, formatting, lint, strict TypeScript and 344 Vitest checks across 16 files. The existing `pnpm dev` server passed hydration checks on clean and modified roots. The SHA-256 of AGENTS.md stayed unchanged. The Next production build and local Pages export passed. The Pages smoke test covered the project subpath at desktop and mobile widths, including progress, worker, search, cart, curriculum, repairs and interview review.
 
+The initial production browser run passed 227 of 228 checks. During a WebKit history transition the keyboard test matched two lesson selectors before the map rendered. The [navigation check](../../tests/app.spec.ts) now looks up the “Focus topic” combobox by accessible name and still verifies JS-003 before opening the activity and after returning.
+
+The full rerun of `pnpm e2e --browser=all --workers=5 --reporter=list` passed 228 of 228 production checks in 9.2 minutes with no retries. Chromium, Firefox and WebKit each passed all 76 checks, including the keyboard navigation test, both new database regressions and the accessibility scans.
+
+For a clean-source check, a Git archive of the tree committed as `ac7ee8e` was extracted to a temporary directory. The evidence check, frozen offline install using the existing pnpm store, peer check and production build passed there. The browser suite used the main checkout.
+
 The [hosted results](CURRICULUM_RELEASE.md) apply to the earlier commit `ae15c8a`. No physical-device, screen-reader speech or independent teaching review was performed in this pass.
 
 ## Interview curriculum · 18 December 2026
@@ -636,3 +642,5 @@ The participant plans to submit on 21 December 2026. The organiser’s exact dea
 - 2026-12-18T09:45:46.545Z · Test / I12 — The revised practice and topic tests passed first try across all seven tracks in 3.2 minutes. All 344 unit tests, types, formatting and lint passed again. No application code changed after the three-engine run.
 
 - 2026-12-21T08:07:28.367Z · validation / FINAL-START — Started with clean main at ae15c8a
+
+- 2026-12-21T08:24:33.207Z · Test / FINAL-RESULT — Fixed queued database opens, connection release and the WebKit map locator. All 344 unit and 228 production browser tests passed on the final runs. Both builds, local static smoke, clean archive build and hosted ae15c8a checks passed.
